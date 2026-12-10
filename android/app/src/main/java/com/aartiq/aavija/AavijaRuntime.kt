@@ -32,19 +32,24 @@ class AavijaRuntime private constructor(context: Context) {
             }
     }
 
-    val advertiser = BonjourAdvertiser(context)
-    val macDiscovery = MacDiscovery(context)
-    val peerDiscovery = PeerDiscovery(context, DeviceIdentity.id(context)) {
+    private val appContext = context.applicationContext
+    val settingsStore = AavijaSettingsStore.get(appContext)
+    val advertiser = BonjourAdvertiser(appContext)
+    val macDiscovery = MacDiscovery(appContext)
+    val peerDiscovery = PeerDiscovery(appContext, DeviceIdentity.id(appContext)) {
         advertiser.state.value.port
     }
-    val peerConnector = PeerConnector(context, advertiser, peerDiscovery)
-    val gestureCamera = GestureCameraController(context)
-    val screenCapture = ScreenCaptureController(context)
+    val peerConnector = PeerConnector(appContext, advertiser, peerDiscovery)
+    val gestureCamera = GestureCameraController(appContext)
+    val screenCapture = ScreenCaptureController(appContext)
 
     private val lock = Any()
 
     @Volatile
     private var networkStarted = false
+
+    @Volatile
+    private var discoveryStarted = false
 
     @Volatile
     var uiVisible = false
@@ -54,6 +59,9 @@ class AavijaRuntime private constructor(context: Context) {
 
     @Volatile
     private var gestureSessionActive = false
+
+    @Volatile
+    private var pendingExternalPrompt = false
 
     /** A received image waiting to be shown when the UI returns. */
     val pendingReceivedImage = kotlinx.coroutines.flow.MutableStateFlow<BonjourAdvertiser.ReceivedImage?>(null)
@@ -66,7 +74,8 @@ class AavijaRuntime private constructor(context: Context) {
     private var latestLocalGesture: HandGestureMachine.EventType? = null
 
     init {
-        AavijaSounds.init(context)
+        AavijaSounds.init(appContext)
+        AavijaSounds.enabled = settingsStore.state.value.soundEffectsEnabled
         gestureCamera.onEvent = { event ->
             // The controller already posts this on the main thread.
             onLocalGesture(event)
@@ -76,9 +85,23 @@ class AavijaRuntime private constructor(context: Context) {
 
     // MARK: - lifecycle
 
+    /**
+     * Call immediately before launching a system prompt (MediaProjection consent,
+     * permission dialog, file picker, or Google Sign-In) so the brief background
+     * transition does not trigger [autoStopOnBackground].
+     */
+    fun beginExternalPrompt() {
+        pendingExternalPrompt = true
+    }
+
+    fun endExternalPrompt() {
+        pendingExternalPrompt = false
+    }
+
     /** The activity is visible again. */
     fun onUiStarted() {
         uiVisible = true
+        pendingExternalPrompt = false
         ensureNetworkStarted()
         // Reattach to a gesture session that the service kept alive while the
         // activity was gone (the camera never stopped).
@@ -88,9 +111,28 @@ class AavijaRuntime private constructor(context: Context) {
         }
     }
 
-    /** The activity went to the background. Keep everything when the service runs. */
-    fun onUiStopped() {
+    /**
+     * The activity went to the background. By default (when [AavijaSettings.autoStopOnBackground]
+     * is true), automatically stop camera & screen capture unless we are only
+     * rotating or waiting on a system permission/picker dialog.
+     */
+    fun onUiStopped(isChangingConfigurations: Boolean = false) {
         uiVisible = false
+        if (!isChangingConfigurations && !pendingExternalPrompt && settingsStore.state.value.autoStopOnBackground) {
+            if (gestureSessionActive || serviceActive || screenCapture.isActive() || gestureCamera.isRunning) {
+                GestureShareService.stop(appContext)
+                stopGestureSession()
+            }
+        }
+        if (!serviceActive) stopNetworkIfIdle()
+    }
+
+    /** Called when MainActivity is destroyed (not due to configuration change). */
+    fun onAppClosing() {
+        if (settingsStore.state.value.autoStopOnBackground) {
+            GestureShareService.stop(appContext)
+            stopGestureSession()
+        }
         if (!serviceActive) stopNetworkIfIdle()
     }
 
@@ -110,33 +152,98 @@ class AavijaRuntime private constructor(context: Context) {
 
     private fun ensureNetworkStarted() {
         synchronized(lock) {
-            if (networkStarted) return
-            networkStarted = true
+            if (!networkStarted) {
+                networkStarted = true
+                try {
+                    advertiser.start()
+                    peerConnector.start()
+                } catch (e: Exception) {
+                    Log.e(TAG, "Could not start networking", e)
+                }
+            }
+        }
+        if (settingsStore.state.value.autoDiscoveryEnabled) {
+            startDiscovery()
+        }
+    }
+
+    private fun startDiscovery() {
+        synchronized(lock) {
+            if (discoveryStarted) return
+            discoveryStarted = true
         }
         try {
-            advertiser.start()
             macDiscovery.start()
             peerDiscovery.start()
-            peerConnector.start()
         } catch (e: Exception) {
-            Log.e(TAG, "Could not start networking", e)
+            Log.e(TAG, "Could not start discovery", e)
+        }
+    }
+
+    private fun stopDiscovery() {
+        synchronized(lock) {
+            if (!discoveryStarted) return
+            discoveryStarted = false
+        }
+        try {
+            peerDiscovery.stop()
+            macDiscovery.stop()
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not stop discovery cleanly", e)
         }
     }
 
     private fun stopNetworkIfIdle() {
         if (uiVisible || serviceActive) return
+        stopDiscovery()
         synchronized(lock) {
             if (!networkStarted) return
             networkStarted = false
         }
         try {
             peerConnector.stop()
-            peerDiscovery.stop()
-            macDiscovery.stop()
             advertiser.stop()
         } catch (e: Exception) {
             Log.w(TAG, "Could not stop networking cleanly", e)
         }
+    }
+
+    // MARK: - settings hooks
+
+    fun applySettingsChange(updated: AavijaSettings) {
+        AavijaSounds.enabled = updated.soundEffectsEnabled
+        gestureCamera.applySettings(updated.cameraLens, updated.gestureSensitivity)
+        if (!updated.screenCaptureEnabled && screenCapture.isActive()) {
+            screenCapture.stop()
+            if (serviceActive) {
+                GestureShareService.start(appContext)
+            }
+        }
+        if (updated.autoDiscoveryEnabled) {
+            if (uiVisible || serviceActive) startDiscovery()
+        } else {
+            stopDiscovery()
+        }
+    }
+
+    /** Clears temporary screenshot/outgoing caches and returns total bytes freed. */
+    fun clearTemporaryCache(): Long {
+        var freed = 0L
+        val dirs = listOf(
+            java.io.File(appContext.cacheDir, "screenshots"),
+            java.io.File(appContext.filesDir, "outgoing"),
+        )
+        dirs.forEach { dir ->
+            if (dir.exists()) {
+                dir.walkBottomUp().forEach { file ->
+                    if (file.isFile) {
+                        val len = file.length()
+                        if (file.delete()) freed += len
+                    }
+                }
+            }
+        }
+        return freed
     }
 
     // MARK: - gestures
@@ -182,6 +289,12 @@ class AavijaRuntime private constructor(context: Context) {
      */
     fun onLocalGesture(type: HandGestureMachine.EventType) {
         latestLocalGesture = type
+
+        // The grab/release halves each get their own whoosh cue.
+        when (type) {
+            HandGestureMachine.EventType.GRAB -> AavijaSounds.grab()
+            HandGestureMachine.EventType.RELEASE -> AavijaSounds.release()
+        }
 
         // The local matcher must see the gesture immediately.
         peerConnector.onLocalGesture(type)
@@ -255,6 +368,7 @@ class AavijaRuntime private constructor(context: Context) {
 
     private fun shouldCaptureScreenshot(): Boolean {
         if (!gestureSessionActive) return false
+        if (!settingsStore.state.value.screenCaptureEnabled) return false
         if (!hasGestureTarget()) return false
         if (advertiser.state.value.isSending) return false
         // A file the user picked is already held: send that instead of

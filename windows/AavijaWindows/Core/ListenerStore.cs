@@ -12,7 +12,25 @@ public class ListenerStore
     private readonly Dictionary<string, string> _tokens = new(); // tokenHex -> clientName
     private string? _pairedName;
     private string? _pin;
+    private DateTimeOffset _pinExpiresUtc = DateTimeOffset.MinValue;
+
     public string? Pin { get => _pin; set => _pin = value; }
+    public bool HasValidPin => !string.IsNullOrEmpty(_pin) && _pin.Length == 6 && DateTimeOffset.UtcNow < _pinExpiresUtc;
+
+    /// <summary>Generate a new PIN only when there is no active one. Returns (pin, isNew).</summary>
+    public (string pin, bool isNew) GetOrCreatePin(TimeSpan? ttl = null)
+    {
+        if (HasValidPin) return (_pin!, false);
+        _pin = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
+        _pinExpiresUtc = DateTimeOffset.UtcNow.Add(ttl ?? TimeSpan.FromMinutes(2));
+        return (_pin, true);
+    }
+
+    public void ClearPin()
+    {
+        _pin = null;
+        _pinExpiresUtc = DateTimeOffset.MinValue;
+    }
 
     public ListenerStore()
     {

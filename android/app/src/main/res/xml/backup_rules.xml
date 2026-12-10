@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="aavija_auth_prefs.xml" />
+    <exclude domain="sharedpref" path="aavija_pairing.xml" />
+    <exclude domain="sharedpref" path="aavija_identity.xml" />
+    <exclude domain="sharedpref" path="aavija_tls.xml" />
+    <exclude domain="file" path="google_avatar.png" />
+    <exclude domain="file" path="outgoing/" />
+</full-backup-content>

@@ -1,12 +1,13 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Security;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Aavija.Core;
@@ -14,19 +15,32 @@ namespace Aavija.Core;
 public class DesktopListener : IDisposable
 {
     private readonly ListenerStore _store;
+    private readonly Func<string> _downloadFolder;
     private readonly X509Certificate2 _cert;
     private readonly string _fingerprint;
     private TcpListener? _listener;
     private CancellationTokenSource? _cts;
 
     public int Port { get; private set; }
-    public event Action<string>? StatusChanged;
+    public bool IsRunning => _listener is not null;
 
-    public DesktopListener(ListenerStore store)
+    public event Action<string>? StatusChanged;
+    public event Action<TransferRecord>? FileReceived;
+    /// <summary>Raised when a phone asks to pair (poll/pair). UI should show the PIN.</summary>
+    public event Action<string, string>? PairPinRequested; // (peerName, pin)
+
+    public DesktopListener(ListenerStore store, Func<string>? downloadFolder = null)
     {
         _store = store;
-        using var rsa = System.Security.Cryptography.RSA.Create(2048);
-        var req = new System.Security.Cryptography.X509Certificates.CertificateRequest("CN=Aavija", rsa, System.Security.Cryptography.HashAlgorithmName.SHA256, System.Security.Cryptography.RSASignaturePadding.Pkcs1);
+        _downloadFolder = downloadFolder ?? (() =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "GestureShare"));
+
+        using var rsa = RSA.Create(2048);
+        var req = new CertificateRequest(
+            "CN=Aavija",
+            rsa,
+            HashAlgorithmName.SHA256,
+            RSASignaturePadding.Pkcs1);
         _cert = req.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(10));
         _fingerprint = PairingCrypto.Fingerprint(_cert.RawData);
     }
@@ -38,7 +52,7 @@ public class DesktopListener : IDisposable
         _listener = new TcpListener(IPAddress.Any, port);
         _listener.Start();
         Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
-        StatusChanged?.Invoke($"Listener started on port {Port}");
+        StatusChanged?.Invoke($"Listener running on port {Port}");
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
     }
 
@@ -47,6 +61,7 @@ public class DesktopListener : IDisposable
         try { _cts?.Cancel(); } catch { }
         try { _listener?.Stop(); } catch { }
         _listener = null;
+        Port = 0;
     }
 
     private async Task AcceptLoopAsync(CancellationToken ct)
@@ -56,7 +71,7 @@ public class DesktopListener : IDisposable
             try
             {
                 var client = await _listener.AcceptTcpClientAsync(ct);
-                _ = Task.Run(() => HandleClientAsync(client, ct));
+                _ = Task.Run(() => HandleClientAsync(client, ct), ct);
             }
             catch (OperationCanceledException) { break; }
             catch { }
@@ -74,38 +89,58 @@ public class DesktopListener : IDisposable
                 using (stream)
                 {
                     var salt = Guid.NewGuid().ToByteArray();
-                    // Send challenge
-                    await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "challenge", salt = PairingCrypto.ToHex(salt) }));
+                    await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "challenge", salt = PairingCrypto.ToHex(salt) }), ct);
 
-                    var line = await ReadLineAsync(stream);
+                    var line = await Protocol.ReadLineExactAsync(stream, ct);
                     if (string.IsNullOrWhiteSpace(line)) return;
 
                     using var doc = JsonDocument.Parse(line);
-                    var type = doc.RootElement.GetProperty("type").GetString();
+                    var type = doc.RootElement.TryGetProperty("type", out var tp) ? tp.GetString() : null;
+
+                    if (type == "poll")
+                    {
+                        var name = doc.RootElement.TryGetProperty("name", out var n) ? n.GetString() ?? "Phone" : "Phone";
+                        // Reuse the active PIN for its TTL so retries don't invalidate it.
+                        var (pin, isNew) = _store.GetOrCreatePin(TimeSpan.FromMinutes(2));
+                        if (isNew || !_store.HasValidPin)
+                            PairPinRequested?.Invoke(name, pin);
+                        StatusChanged?.Invoke($"Pair request from {name} — enter PIN on phone.");
+                        await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "poll", action = "pair" }), ct);
+                        return;
+                    }
 
                     if (type == "pair")
                     {
-                        var name = doc.RootElement.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "";
+                        var name = doc.RootElement.TryGetProperty("name", out var n) ? n.GetString() ?? "Peer" : "Peer";
                         var proofHex = doc.RootElement.TryGetProperty("proof", out var p) ? p.GetString() ?? "" : "";
-                        var combinedSalt = salt;
-                        // verify PIN
-                        var pin = _store.Pin;
-                        if (string.IsNullOrEmpty(pin) || pin.Length != 6)
+                        if (!_store.HasValidPin)
                         {
-                            await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "no pin entered" }));
+                            // No active PIN: generate one and show it, then ask phone to retry.
+                            var (newPin, _) = _store.GetOrCreatePin(TimeSpan.FromMinutes(2));
+                            PairPinRequested?.Invoke(name, newPin);
+                            await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "no pin entered" }), ct);
                             return;
                         }
+                        var pin = _store.Pin!;
                         byte[] proof;
-                        try { proof = PairingCrypto.FromHex(proofHex); } catch { await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "proof not hex" })); return; }
+                        try { proof = PairingCrypto.FromHex(proofHex); }
+                        catch
+                        {
+                            await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "proof not hex" }), ct);
+                            return;
+                        }
+                        // Must match Android/Mac: salt + fingerprint string bytes (UTF-8), not hex-decoded.
+                        var combinedSalt = salt.Concat(System.Text.Encoding.UTF8.GetBytes(_fingerprint)).ToArray();
                         var expected = PairingCrypto.ComputeProof(pin, combinedSalt);
                         if (!CryptographicOperations.FixedTimeEquals(expected, proof))
                         {
-                            await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "wrong pin" }));
+                            await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "wrong pin" }), ct);
                             return;
                         }
                         var token = _store.MintToken(name);
-                        await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "paired", token }));
-                        StatusChanged?.Invoke($"Paired with {name}");
+                        _store.ClearPin(); // consume PIN after successful pairing
+                        await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "paired", token }), ct);
+                        StatusChanged?.Invoke($"Paired with {name} ✓");
                         return;
                     }
 
@@ -114,60 +149,67 @@ public class DesktopListener : IDisposable
                         var tokenHex = doc.RootElement.TryGetProperty("token", out var t) ? t.GetString() ?? "" : "";
                         if (!_store.IsPairedToken(tokenHex))
                         {
-                            await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "unknown token" }));
+                            await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "rejected", reason = "unknown token" }), ct);
                             return;
                         }
-                        await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "authenticated" }));
-                        // Handle receive/file
-                        var next = await ReadLineAsync(stream);
-                        if (string.IsNullOrWhiteSpace(next)) return;
-                        using var doc2 = JsonDocument.Parse(next);
-                        if (doc2.RootElement.TryGetProperty("type", out var t2) && t2.GetString() == "receive")
+                        await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "authenticated" }), ct);
+
+                        var next = await Protocol.ReadLineExactAsync(stream, ct);
+                        var (header, isIdle, error) = Protocol.ParseIncomingHeader(next);
+                        if (isIdle || string.IsNullOrWhiteSpace(next))
                         {
-                            // No queued file in this minimal listener.
-                            await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "idle" }));
+                            await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "idle" }), ct);
+                            return;
                         }
-                        else if (doc2.RootElement.TryGetProperty("type", out var t3) && t3.GetString() == "file")
+                        if (header is null)
                         {
-                            // Receive file into Downloads/Aavija
-                            var filename = doc2.RootElement.GetProperty("filename").GetString()!;
-                            var size = doc2.RootElement.GetProperty("size").GetInt64();
-                            var sha = doc2.RootElement.GetProperty("sha256").GetString()!;
-                            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "Aavija");
-                            Directory.CreateDirectory(dir);
-                            var path = Path.Combine(dir, filename);
-                            var buf = new byte[size];
-                            int read = 0;
-                            while (read < size)
+                            await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "failed", reason = error ?? "bad header" }), ct);
+                            return;
+                        }
+
+                        var dir = _downloadFolder();
+                        Directory.CreateDirectory(dir);
+                        var partPath = Path.Combine(dir, $".{Guid.NewGuid():N}.part");
+                        string gotHash;
+                        try
+                        {
+                            await using (var fs = File.Create(partPath))
                             {
-                                int n = await stream.ReadAsync(buf, read, (int)(size - read));
-                                if (n == 0) throw new IOException("eof");
-                                read += n;
+                                gotHash = await Protocol.ReceiveToFileWithSha256Async(stream, fs, header.Size, ct: ct);
                             }
-                            var got = PairingCrypto.ToHex(SHA256.HashData(buf));
-                            if (got.Equals(sha, StringComparison.OrdinalIgnoreCase))
+                            if (gotHash.Equals(header.Sha256Hex, StringComparison.OrdinalIgnoreCase))
                             {
-                                await File.WriteAllBytesAsync(path, buf);
-                                await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "received" }));
-                                StatusChanged?.Invoke($"Received {filename}");
+                                var finalPath = Protocol.EnsureUniquePath(dir, header.Filename);
+                                File.Move(partPath, finalPath);
+                                await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "received" }), ct);
+                                StatusChanged?.Invoke($"Received {Path.GetFileName(finalPath)} ✓");
+                                FileReceived?.Invoke(new TransferRecord(
+                                    Guid.NewGuid().ToString("N"),
+                                    TransferDirection.Received,
+                                    Path.GetFileName(finalPath),
+                                    header.Size,
+                                    _store.PairedName ?? "LAN Peer",
+                                    finalPath,
+                                    DateTimeOffset.UtcNow,
+                                    true));
                             }
                             else
                             {
-                                await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "failed", reason = "hash mismatch" }));
+                                try { File.Delete(partPath); } catch { }
+                                await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "failed", reason = "hash mismatch" }), ct);
                             }
+                        }
+                        catch
+                        {
+                            try { File.Delete(partPath); } catch { }
+                            throw;
                         }
                         return;
                     }
 
                     if (type == "ping")
                     {
-                        // Only trusted if token present
-                        var tokenHex = doc.RootElement.TryGetProperty("token", out var tp) ? tp.GetString() ?? "" : "";
-                        if (_store.IsPairedToken(tokenHex))
-                            await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "pong", outgoing = 0, gestureGate = false }));
-                        else
-                            await WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "pong", outgoing = 0, gestureGate = false }));
-                        return;
+                        await Protocol.WriteLineAsync(stream, JsonSerializer.Serialize(new { type = "pong", outgoing = 0, gestureGate = false }), ct);
                     }
                 }
             }
@@ -177,23 +219,6 @@ public class DesktopListener : IDisposable
             }
         }
     }
-
-    private static async Task<string?> ReadLineAsync(Stream stream)
-    {
-        var sb = new StringBuilder();
-        var buf = new byte[1];
-        while (true)
-        {
-            int n = await stream.ReadAsync(buf, 0, 1);
-            if (n == 0) return null;
-            if (buf[0] == (byte)'\n') return sb.ToString().TrimEnd('\r');
-            sb.Append((char)buf[0]);
-            if (sb.Length > 4096) return null;
-        }
-    }
-
-    private static Task WriteLineAsync(Stream stream, string line) =>
-        stream.WriteAsync(System.Text.Encoding.UTF8.GetBytes(line + "\n")).AsTask();
 
     public void Dispose() => Stop();
 }

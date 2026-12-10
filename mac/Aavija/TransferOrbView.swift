@@ -16,6 +16,18 @@ struct TransferOrbView: View {
     var body: some View {
         ZStack {
             Color.black.opacity(0.42)
+            RadialGradient(
+                colors: [
+                    Color(red: 0.07, green: 0.29, blue: 0.35).opacity(0.72),
+                    Color(red: 0.02, green: 0.06, blue: 0.11).opacity(0.96),
+                    .clear,
+                ],
+                center: .center,
+                startRadius: 12,
+                endRadius: 300
+            )
+            .scaleEffect(x: 1.35, y: 0.82)
+            .ignoresSafeArea()
 
             VStack(spacing: 10) {
                 ZStack {

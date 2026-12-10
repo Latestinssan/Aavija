@@ -155,8 +155,11 @@ class MainActivity : ComponentActivity() {
         val scheme = uri.scheme?.lowercase()
         val host = uri.host?.lowercase()
 
-        if (scheme == "aavija" || (scheme == "https" && host == "aavija.app")) {
-            val targetHost = if (scheme == "aavija") host else uri.path?.removePrefix("/")?.lowercase()
+        val isCustomScheme = scheme == "aavija"
+        val isVerifiedWebLink = scheme == "https" && host == "aavija.ponsrischool.in"
+
+        if (isCustomScheme || isVerifiedWebLink) {
+            val targetHost = if (isCustomScheme) host else uri.path?.removePrefix("/")?.lowercase()
             val query = uri.getQueryParameter("q") ?: uri.getQueryParameter("query") ?: uri.getQueryParameter("prompt")
             val device = uri.getQueryParameter("device") ?: uri.getQueryParameter("target")
 
@@ -177,11 +180,14 @@ class MainActivity : ComponentActivity() {
                 "settings" -> {
                     deepLinkFlow.value = DeepLinkAction(openSettings = true)
                 }
-                "devices", "radar" -> {
-                    deepLinkFlow.value = DeepLinkAction(
-                        openGemini = true,
-                        geminiQuery = "Which devices are connected?"
-                    )
+                "devices", "radar", "", null -> {
+                    // Open the app (radar/home). "radar"/"devices" can also show status.
+                    if (targetHost == "devices" || targetHost == "radar") {
+                        deepLinkFlow.value = DeepLinkAction(
+                            openGemini = true,
+                            geminiQuery = "Which devices are connected?"
+                        )
+                    }
                 }
             }
         }
@@ -210,10 +216,20 @@ class MainActivity : ComponentActivity() {
         handleIntentData(intent)
 
         setContent {
-            var themeMode by rememberSaveable { mutableStateOf(AppThemeMode.SYSTEM) }
+            val appSettings by runtime.settingsStore.state.collectAsState()
+            val themeMode = appSettings.themeMode
             val isDirectAction = intent.getBooleanExtra("enter_blackout", false) ||
                 intent.getStringExtra("show_image_uri") != null
             var showSplash by rememberSaveable { mutableStateOf(!isDirectAction) }
+
+            DisposableEffect(appSettings.keepScreenAwake) {
+                if (appSettings.keepScreenAwake) {
+                    window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+                onDispose {}
+            }
 
             AavijaAppTheme(themeMode = themeMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -229,10 +245,10 @@ class MainActivity : ComponentActivity() {
                         initialImageName = intent.getStringExtra("show_image_name"),
                         themeMode = themeMode,
                         onThemeToggle = {
-                            themeMode = themeMode.next()
+                            runtime.settingsStore.setThemeMode(themeMode.next())
                         },
                         onThemeSelect = {
-                            themeMode = it
+                            runtime.settingsStore.setThemeMode(it)
                         },
                     )
 
@@ -268,16 +284,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        // If the foreground service is running this deliberately does nothing
-        // to the camera/network; otherwise the runtime stops the Wi-Fi session.
-        runtime.onUiStopped()
+        runtime.onUiStopped(isChangingConfigurations)
         super.onStop()
     }
 
     override fun onDestroy() {
-        // Never shutdown() the peer connector here: the service may still be
-        // running and would lose its heartbeat job forever. The runtime lives
-        // as long as the process, exactly like the service.
+        if (!isChangingConfigurations) {
+            runtime.onAppClosing()
+        }
         super.onDestroy()
     }
 }
@@ -311,16 +325,15 @@ fun AdvertiserScreen(
     val prefs = remember(context) {
         context.getSharedPreferences("aavija_prefs", Context.MODE_PRIVATE)
     }
-    val hasSeenGuide = remember(prefs) {
-        prefs.getBoolean("has_seen_startup_guide_v120", false)
+    val hasCompletedOnboarding = remember(prefs) {
+        // Existing installs that already saw the old guide are not forced
+        // through the new walkthrough. New installs start at zero.
+        prefs.getBoolean(
+            "has_completed_onboarding_v130",
+            prefs.getBoolean("has_seen_startup_guide_v120", false),
+        )
     }
-    var showGuide by rememberSaveable { mutableStateOf(!hasSeenGuide) }
-
-    LaunchedEffect(hasSeenGuide) {
-        if (!hasSeenGuide) {
-            prefs.edit().putBoolean("has_seen_startup_guide_v120", true).apply()
-        }
-    }
+    var showGuide by rememberSaveable { mutableStateOf(!hasCompletedOnboarding) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var showGemini by rememberSaveable { mutableStateOf(false) }
     var geminiQuery by remember { mutableStateOf<String?>(null) }
@@ -330,9 +343,11 @@ fun AdvertiserScreen(
     }
 
     val authManager = remember { AavijaAuthManager(context) }
+    val appSettings by runtime.settingsStore.state.collectAsState()
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
+        runtime.endExternalPrompt()
         authManager.handleSignInResult(result.data) { _, _ -> }
     }
 
@@ -451,30 +466,34 @@ fun AdvertiserScreen(
             )
         }
     }
-    LaunchedEffect(state.receivedImage?.eventId) {
+    LaunchedEffect(state.receivedImage?.eventId, appSettings.autoOpenReceivedPhotos) {
         val image = state.receivedImage ?: return@LaunchedEffect
         if (image.eventId > lastShownImageId) {
             lastShownImageId = image.eventId
-            openImage = image
+            if (appSettings.autoOpenReceivedPhotos) {
+                openImage = image
+            }
         }
     }
 
     val pendingImageFromRuntime by runtime.pendingReceivedImage.collectAsState()
-    LaunchedEffect(pendingImageFromRuntime) {
+    LaunchedEffect(pendingImageFromRuntime, appSettings.autoOpenReceivedPhotos) {
         val img = pendingImageFromRuntime ?: return@LaunchedEffect
-        openImage = img
+        if (appSettings.autoOpenReceivedPhotos) {
+            openImage = img
+        }
         runtime.pendingReceivedImage.value = null
     }
 
     // Buzz on wrong PIN
     LaunchedEffect(state.wrongPinCount) {
-        if (state.wrongPinCount > 0) buzzWrongPin(context)
+        if (state.wrongPinCount > 0 && appSettings.hapticsEnabled) buzzWrongPin(context)
     }
 
     var isBlackoutMode by rememberSaveable { mutableStateOf(initialBlackout) }
     var showExitWarning by remember { mutableStateOf(false) }
 
-    BackHandler(enabled = state.gestureMode) {
+    BackHandler(enabled = state.gestureMode && !appSettings.autoStopOnBackground) {
         showExitWarning = true
     }
     var showBlackoutHint by remember { mutableStateOf(false) }
@@ -512,22 +531,23 @@ fun AdvertiserScreen(
     val blackoutCameraPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
+        runtime.endExternalPrompt()
         blackoutCameraGranted = granted
     }
-    val requestBlackoutProjection = rememberScreenCaptureRequester(context) {
+    val requestBlackoutProjection = rememberScreenCaptureRequester(context, runtime) {
         blackoutCaptureProblem = it
     }
 
     LaunchedEffect(isBlackoutMode, blackoutCameraGranted) {
         if (isBlackoutMode) {
             if (!blackoutCameraGranted) {
+                runtime.beginExternalPrompt()
                 blackoutCameraPermission.launch(Manifest.permission.CAMERA)
                 return@LaunchedEffect
             }
-            // The service owns the camera now, so blackout mode survives a
-            // screen-off or app switch just like normal gesture mode.
+            // The service owns the camera now; screen capture is requested only if enabled in Settings.
             GestureShareService.start(context)
-            if (!runtime.screenCapture.isActive()) {
+            if (appSettings.screenCaptureEnabled && !runtime.screenCapture.isActive()) {
                 requestBlackoutProjection()
             }
         }
@@ -622,7 +642,7 @@ fun AdvertiserScreen(
     // Both a Mac AND a phone can ask us to pair. `pairingRequestActive` is the
     // honest "a prompt is live" flag: `isPaired` only means we have SOME token,
     // so it must not suppress a new phone's prompt.
-    if (selectedMac != null && state.pairingRequestActive && !peerState.isPairing) {
+    if (!showGuide && selectedMac != null && state.pairingRequestActive && !peerState.isPairing) {
         PinEntryPopup(
             deviceName = selectedMac,
             pin = pin,
@@ -736,6 +756,7 @@ fun AdvertiserScreen(
                 val pickLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.OpenDocument()
                 ) { uri: Uri? ->
+                    runtime.endExternalPrompt()
                     if (uri == null) return@rememberLauncherForActivityResult
                     try {
                         context.contentResolver.takePersistableUriPermission(
@@ -779,7 +800,10 @@ fun AdvertiserScreen(
                     file = stagedFile,
                     targetName = targetName,
                     gestureMode = state.gestureMode,
-                    onChooseFile = { pickLauncher.launch(arrayOf("*/*")) },
+                    onChooseFile = {
+                        runtime.beginExternalPrompt()
+                        pickLauncher.launch(arrayOf("*/*"))
+                    },
                 )
 
                 Spacer(Modifier.height(20.dp))
@@ -836,13 +860,23 @@ fun AdvertiserScreen(
         }
 
         if (showGuide) {
-            StartupGuideSheet(
-                onDismiss = { showGuide = false }
+            FirstLaunchOnboarding(
+                runtime = runtime,
+                advertiser = advertiser,
+                macDiscovery = macDiscovery,
+                onComplete = {
+                    prefs.edit()
+                        .putBoolean("has_completed_onboarding_v130", true)
+                        .putBoolean("has_seen_startup_guide_v120", true)
+                        .apply()
+                    showGuide = false
+                },
             )
         }
 
         if (showSettings) {
             SettingsSheet(
+                runtime = runtime,
                 themeMode = themeMode,
                 onThemeSelect = onThemeSelect,
                 onOpenGuide = { showGuide = true },
@@ -867,6 +901,7 @@ fun AdvertiserScreen(
                 onSignInGoogle = {
                     val intent = authManager.getGoogleSignInIntent()
                     if (intent != null) {
+                        runtime.beginExternalPrompt()
                         googleSignInLauncher.launch(intent)
                     }
                 },
@@ -940,6 +975,7 @@ private fun AmbientAuroraBackdrop(modifier: Modifier = Modifier) {
 @Composable
 private fun rememberScreenCaptureRequester(
     context: Context,
+    runtime: AavijaRuntime,
     onProblem: (String?) -> Unit,
 ): () -> Unit {
     val manager = remember(context) {
@@ -948,6 +984,7 @@ private fun rememberScreenCaptureRequester(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
+        runtime.endExternalPrompt()
         val data = result.data
         if (result.resultCode == Activity.RESULT_OK && data != null) {
             GestureShareService.grantProjection(context, result.resultCode, data)
@@ -956,10 +993,14 @@ private fun rememberScreenCaptureRequester(
             onProblem("Screen capture permission is needed to share screenshots.")
         }
     }
-    return remember(launcher, manager) {
+    return remember(launcher, manager, runtime) {
         {
+            runtime.beginExternalPrompt()
             runCatching { launcher.launch(manager.createScreenCaptureIntent()) }
-                .onFailure { onProblem("Couldn't open the screen-capture dialog.") }
+                .onFailure {
+                    runtime.endExternalPrompt()
+                    onProblem("Couldn't open the screen-capture dialog.")
+                }
         }
     }
 }
@@ -1833,22 +1874,26 @@ private fun GestureModeSection(
 
     val screenCaptureActive by runtime.screenCapture.active.collectAsState()
     val screenCaptureError by runtime.screenCapture.lastError.collectAsState()
+    val settings by runtime.settingsStore.state.collectAsState()
     var captureProblem by remember { mutableStateOf<String?>(null) }
-    val requestProjection = rememberScreenCaptureRequester(context) { captureProblem = it }
+    val requestProjection = rememberScreenCaptureRequester(context, runtime) { captureProblem = it }
 
     val notificationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { }
+    ) {
+        runtime.endExternalPrompt()
+    }
 
     val startGestureMode: () -> Unit = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
         ) {
+            runtime.beginExternalPrompt()
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         GestureShareService.start(context)
-        if (!screenCaptureActive) {
+        if (settings.screenCaptureEnabled && !screenCaptureActive) {
             requestProjection()
         }
     }
@@ -1856,6 +1901,7 @@ private fun GestureModeSection(
     val cameraPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
+        runtime.endExternalPrompt()
         cameraGranted = granted
         if (!granted) {
             cameraProblem = "Camera permission is needed for gesture mode."
@@ -1925,6 +1971,7 @@ private fun GestureModeSection(
                         cameraProblem = null
                         captureProblem = null
                         if (on && !cameraGranted) {
+                            runtime.beginExternalPrompt()
                             cameraPermission.launch(Manifest.permission.CAMERA)
                         }
                         wantGestureMode = on
@@ -2242,6 +2289,10 @@ private fun PinEntryPopup(
     onDismiss: () -> Unit,
 ) {
     val colors = LocalAavijaColors.current
+    val context = LocalContext.current
+    val hapticsEnabled by remember(context) {
+        AavijaSettingsStore.get(context).state
+    }.collectAsState()
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
     var isSubmitting by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
@@ -2269,7 +2320,9 @@ private fun PinEntryPopup(
 
     val triggerSubmit = {
         if (!locked && pin.length == 6 && !isSubmitting) {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            if (hapticsEnabled.hapticsEnabled) {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            }
             isSubmitting = true
             onSubmit()
         }
@@ -2318,7 +2371,9 @@ private fun PinEntryPopup(
                             onPinChange(newPin)
                             val clean = newPin.filter { it.isDigit() }.take(6)
                             if (clean.length == 6 && !locked) {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                if (hapticsEnabled.hapticsEnabled) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                }
                                 isSubmitting = true
                                 onSubmit()
                             }

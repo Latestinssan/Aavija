@@ -1,0 +1,4 @@
+• Added a cinematic first launch guide with on device camera gesture practice.
+• Improved GRAB and RELEASE gesture feedback, camera permission handling, and reduced motion support.
+• Added an animated arrival when received images open.
+• Improved setup guidance and visual polish across Android, macOS, and Windows.

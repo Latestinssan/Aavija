@@ -8,9 +8,15 @@ struct ContentView: View {
     @ObservedObject var browser: Browser
     @ObservedObject var connector: Connector
     @ObservedObject var gesture: GestureController
+    @AppStorage("aavija.mac.setupGuideComplete") private var setupGuideComplete = false
+    @State private var guideStep = 0
 
     var body: some View {
         VStack(spacing: 10) {
+            if !setupGuideComplete {
+                MacSetupGuide(step: $guideStep, onFinish: { setupGuideComplete = true })
+                Divider()
+            }
             Image("Logo")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -317,6 +323,51 @@ struct ContentView: View {
             .spring(response: 0.35, dampingFraction: 0.68),
             value: connector.isTransferring
         )
+    }
+}
+
+private struct MacSetupGuide: View {
+    @Binding var step: Int
+    let onFinish: () -> Void
+    @State private var drift = false
+    private let pages: [(String, String, String)] = [
+        ("Come here.", "Aavija brings files to you over your local Wi-Fi.", "Let’s begin"),
+        ("Find your phone.", "Keep both devices on the same Wi-Fi. Open Aavija on your phone and tap this Mac.", "Next"),
+        ("Confirm the PIN.", "A secure one-time PIN appears here. Enter it on your phone to pair.", "Next"),
+        ("Share with a gesture.", "Enable Gesture mode when you want it. A fist grabs; an open palm releases within ten seconds.", "Finish setup"),
+    ]
+    var body: some View {
+        VStack(spacing: 10) {
+            ZStack {
+                RadialGradient(colors: [Color(red: 0.12, green: 0.56, blue: 0.66).opacity(0.48), Color(red: 0.02, green: 0.06, blue: 0.11)], center: .center, startRadius: 4, endRadius: 135)
+                    .scaleEffect(x: 1.4, y: 0.68)
+                ForEach(0..<22, id: \.self) { i in
+                    Circle().fill(Color.cyan.opacity(0.55))
+                        .frame(width: i % 4 == 0 ? 3 : 2, height: i % 4 == 0 ? 3 : 2)
+                        .offset(x: drift ? CGFloat((i * 31) % 126 - 63) : CGFloat((i * 19) % 92 - 46), y: drift ? CGFloat((i * 17) % 54 - 27) : CGFloat((i * 13) % 42 - 21))
+                }
+                Circle().fill(.white.opacity(0.82)).frame(width: 25, height: 25).shadow(color: .cyan, radius: 20)
+            }
+            .frame(height: 90).clipped()
+            .animation(.easeInOut(duration: 4).repeatForever(autoreverses: true), value: drift)
+            Text("\(step + 1) / \(pages.count)").font(.caption2).foregroundStyle(.cyan)
+            Text(pages[step].0).font(.system(size: 19, weight: .bold, design: .rounded))
+            Text(pages[step].1).font(.caption).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                if step > 0 { Button("Back") { withAnimation(.easeInOut) { step -= 1 } }.buttonStyle(.borderless) }
+                Spacer()
+                Button(pages[step].2) {
+                    withAnimation(.easeInOut) {
+                        if step == pages.count - 1 { onFinish() } else { step += 1 }
+                    }
+                }.buttonStyle(.borderedProminent).tint(Color(red: 0.18, green: 0.72, blue: 0.82))
+                Button("Skip") { onFinish() }.buttonStyle(.borderless)
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.02, green: 0.08, blue: 0.13).opacity(0.78)))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(.cyan.opacity(0.24)))
+        .onAppear { drift = true }
     }
 }
 

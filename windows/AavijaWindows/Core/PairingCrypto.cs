@@ -7,11 +7,8 @@ public static class PairingCrypto
 {
     public const int Pbkdf2Iterations = 210000;
 
-    public static byte[] DeriveKey(string pin, byte[] salt)
-    {
-        using var pbkdf2 = new Rfc2898DeriveBytes(pin, salt, Pbkdf2Iterations, HashAlgorithmName.SHA256);
-        return pbkdf2.GetBytes(32);
-    }
+    public static byte[] DeriveKey(string pin, byte[] salt) =>
+        Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(pin), salt, Pbkdf2Iterations, HashAlgorithmName.SHA256, 32);
 
     public static byte[] Hmac(byte[] key, byte[] message)
     {

@@ -72,11 +72,41 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
     private val _pose = MutableStateFlow(HandPose.UNKNOWN)
     val pose: StateFlow<HandPose> = _pose.asStateFlow()
 
+    /**
+     * Centre of the palm (MediaPipe landmark 9), normalised to the camera frame.
+     * Only read by the onboarding practice light; it is never recorded or sent.
+     */
+    private val _palm = MutableStateFlow<HandPoint?>(null)
+    val palm: StateFlow<HandPoint?> = _palm.asStateFlow()
+
+    /** True while MediaPipe currently sees a hand. */
+    private val _handPresent = MutableStateFlow(false)
+    val handPresent: StateFlow<Boolean> = _handPresent.asStateFlow()
+
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
+    /**
+     * Read-only practice mode for the first-launch walkthrough.
+     *
+     * While true the camera feeds the pose streams but settled GRAB/RELEASE
+     * events are NOT delivered to [onEvent], so practice can never capture a
+     * screenshot, touch the network, or write a file. Smoothing becomes the
+     * walkthrough's 4-frame / 3-agreement rule.
+     */
+    @Volatile
+    var practiceMode: Boolean = false
+        private set
+
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val machine = HandGestureMachine()
+    private val settingsStore = AavijaSettingsStore.get(context)
+    private val machine = HandGestureMachine().apply {
+        val sens = settingsStore.state.value.gestureSensitivity
+        configure(sens.windowSize, sens.minStableFrames, sens.minHoldMs)
+    }
+
+    @Volatile
+    private var preferredLens: CameraLensPreference = settingsStore.state.value.cameraLens
 
     private var analysisExecutor: ExecutorService? = null
     private var cameraProvider: ProcessCameraProvider? = null
@@ -132,6 +162,53 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
 
     val isRunning: Boolean get() = running
 
+    /** Apply updated camera lens and sensitivity preferences. Restarts camera if lens changed while running. */
+    @Synchronized
+    fun applySettings(lens: CameraLensPreference, sensitivity: GestureSensitivity) {
+        applyMachineSmoothing()
+        val lensChanged = !practiceMode && preferredLens != lens
+        if (!practiceMode) preferredLens = lens
+        if (lensChanged && running) {
+            val savedSurface = previewSurface
+            release()
+            previewSurface = savedSurface
+            start()
+        }
+    }
+
+    /**
+     * Enter or leave the onboarding's read-only practice mode. Idempotent.
+     *
+     * In practice mode the machine is tuned to 4 frames / 3 agreement and no
+     * GRAB/RELEASE event ever reaches [onEvent]. The camera itself is owned by
+     * the caller (the walkthrough), which starts and releases it around the
+     * two practice scenes.
+     */
+    @Synchronized
+    fun setPracticeMode(enabled: Boolean) {
+        if (practiceMode == enabled) return
+        practiceMode = enabled
+        applyMachineSmoothing()
+        machine.reset()
+        _pose.value = HandPose.UNKNOWN
+        _palm.value = null
+        _handPresent.value = false
+        if (enabled) _error.value = null
+    }
+
+    private fun applyMachineSmoothing() {
+        if (practiceMode) {
+            machine.configure(4, 3, 0L)
+        } else {
+            val sensitivity = settingsStore.state.value.gestureSensitivity
+            machine.configure(
+                sensitivity.windowSize,
+                sensitivity.minStableFrames,
+                sensitivity.minHoldMs,
+            )
+        }
+    }
+
     /** Start the camera + landmarker. Idempotent. */
     @Synchronized
     fun start() {
@@ -139,8 +216,13 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
         running = true
         val gen = ++generation
         _error.value = null
+        val currentSettings = settingsStore.state.value
+        preferredLens = if (practiceMode) CameraLensPreference.FRONT else currentSettings.cameraLens
+        applyMachineSmoothing()
         machine.reset()
         _pose.value = HandPose.UNKNOWN
+        _palm.value = null
+        _handPresent.value = false
         analysisExecutor = Executors.newSingleThreadExecutor()
         registry = LifecycleRegistry(this).also {
             it.currentState = Lifecycle.State.STARTED
@@ -217,6 +299,8 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
 
         machine.reset()
         _pose.value = HandPose.UNKNOWN
+        _palm.value = null
+        _handPresent.value = false
         Log.i(TAG, "Gesture camera stopped")
     }
 
@@ -242,9 +326,9 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
 
         try {
             landmarker = HandLandmarker.createFromOptions(context, options)
-        } catch (e: Exception) {
-            Log.e(TAG, "Could not load the hand model", e)
-            postError("Gesture model failed to load: ${e.message}")
+        } catch (t: Throwable) {
+            Log.e(TAG, "Could not load the hand model", t)
+            postError("Gesture model failed to load: ${t.message}")
         }
     }
 
@@ -270,20 +354,27 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
 
                 previewUseCase = preview
                 provider.unbindAll()
+                val primarySelector = when (preferredLens) {
+                    CameraLensPreference.FRONT -> CameraSelector.DEFAULT_FRONT_CAMERA
+                    CameraLensPreference.BACK -> CameraSelector.DEFAULT_BACK_CAMERA
+                }
+                val fallbackSelector = when (preferredLens) {
+                    CameraLensPreference.FRONT -> CameraSelector.DEFAULT_BACK_CAMERA
+                    CameraLensPreference.BACK -> CameraSelector.DEFAULT_FRONT_CAMERA
+                }
                 try {
                     provider.bindToLifecycle(
                         this,
-                        CameraSelector.DEFAULT_FRONT_CAMERA,
+                        primarySelector,
                         preview,
                         analysis,
                     )
-                } catch (frontError: Exception) {
-                    // A device without a selfie camera (or with it in use) should
-                    // still get gesture mode from the rear lens.
-                    Log.w(TAG, "Front camera unavailable, trying the back one", frontError)
+                } catch (primaryError: Exception) {
+                    // Fallback to the opposite lens if the chosen camera is unavailable.
+                    Log.w(TAG, "Preferred camera unavailable, trying fallback lens", primaryError)
                     provider.bindToLifecycle(
                         this,
-                        CameraSelector.DEFAULT_BACK_CAMERA,
+                        fallbackSelector,
                         preview,
                         analysis,
                     )
@@ -330,17 +421,26 @@ class GestureCameraController(private val context: Context) : LifecycleOwner {
                 lastHandAt = 0L
                 machine.reset()
                 _pose.value = HandPose.UNKNOWN
+                _palm.value = null
+                _handPresent.value = false
             }
             return
         }
 
         lastHandAt = now
         val points = hand.map { HandPoint(it.x(), it.y(), it.z()) }
+        _handPresent.value = true
+        // Palm centre: landmark 9 (middle-finger MCP). Read-only HUD input.
+        _palm.value = points.getOrNull(9)
         val event = machine.onFrame(points, now)
         if (event != null) {
             Log.i(TAG, "Gesture: ${event.type}")
-            mainHandler.post {
-                if (running) onEvent(event.type)
+            // Practice mode is deliberately silent: the walkthrough must not
+            // trigger screenshots or transfers.
+            if (!practiceMode) {
+                mainHandler.post {
+                    if (running) onEvent(event.type)
+                }
             }
         }
         _pose.value = machine.currentPose

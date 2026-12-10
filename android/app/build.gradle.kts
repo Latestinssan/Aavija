@@ -8,14 +8,14 @@ plugins {
 
 android {
     namespace = "com.aartiq.aavija"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.aartiq.aavija"
         minSdk = 26          // Android 8.0 — matches the plan
-        targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.0"
+        targetSdk = 36
+        versionCode = 9
+        versionName = "1.2.3"
     }
 
     signingConfigs {
@@ -32,7 +32,15 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             val keystoreFile = rootProject.file("aavija-release.jks")
             if (keystoreFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")

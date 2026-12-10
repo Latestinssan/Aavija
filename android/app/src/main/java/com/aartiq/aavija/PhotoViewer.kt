@@ -18,6 +18,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -47,6 +48,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -56,8 +58,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -74,8 +79,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 /**
  * Full-screen edge-to-edge photo viewer without glowing borders.
@@ -117,6 +124,24 @@ fun ReceivedPhotoViewer(
     // Toggle controls visibility on single tap
     var showControls by remember { mutableStateOf(true) }
 
+    // Arrival animation: the cinematic field behind the photo plus one burst
+    // and a word-by-word "આવતું છે" the moment the preview opens. The picture
+    // itself is held back for a beat so the animation is seen first, then the
+    // burst blooms as the photo lands.
+    val reduceMotion = remember { !android.animation.ValueAnimator.areAnimatorsEnabled() }
+    var photoArrived by remember { mutableStateOf(false) }
+    var arrivalBurst by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        if (reduceMotion) {
+            photoArrived = true
+            arrivalBurst = 1
+        } else {
+            delay(1100)
+            photoArrived = true
+            arrivalBurst = 1
+        }
+    }
+
     // Pinch-to-zoom and pan state
     var scale by remember { mutableFloatStateOf(1f) }
     var panOffset by remember { mutableStateOf(Offset.Zero) }
@@ -135,7 +160,7 @@ fun ReceivedPhotoViewer(
     }
 
     val entranceProgress by animateFloatAsState(
-        targetValue = if (isVisible) 1f else 0f,
+        targetValue = if (isVisible && photoArrived) 1f else 0f,
         animationSpec = spring(
             dampingRatio = 0.80f,
             stiffness = Spring.StiffnessMediumLow,
@@ -158,6 +183,19 @@ fun ReceivedPhotoViewer(
             .background(Color.Black.copy(alpha = backdropAlpha)),
         contentAlignment = Alignment.Center,
     ) {
+        // Cinematic field behind the photo: visible while the picture eases in
+        // and around its edges, so the preview arrives out of the same light
+        // the onboarding taught.
+        CinematicBackdrop(
+            palm = null,
+            held = false,
+            burst = arrivalBurst,
+            quiet = false,
+            holdProgress = 0f,
+            reduceMotion = reduceMotion,
+            modifier = Modifier.fillMaxSize(),
+        )
+
         // Full screen edge-to-edge photograph with pinch, zoom, and pan
         Box(
             modifier = Modifier
@@ -225,26 +263,45 @@ fun ReceivedPhotoViewer(
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                 )
-            } else {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    CircularProgressIndicator(
-                        color = Color.White,
-                        strokeWidth = 2.5.dp,
-                        modifier = Modifier.size(36.dp),
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        "Loading screenshot…",
-                        color = Color.White.copy(alpha = 0.80f),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
             }
         }
+
+        // Decode spinner, shown immediately (not gated by the photo's delayed
+        // entrance) so a slow decode never looks like a dead screen.
+        if (bitmap == null) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.align(Alignment.Center),
+            ) {
+                CircularProgressIndicator(
+                    color = Color.White,
+                    strokeWidth = 2.5.dp,
+                    modifier = Modifier.size(36.dp),
+                )
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "Loading screenshot…",
+                    color = Color.White.copy(alpha = 0.80f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
+        }
+
+        // Arrival burst over the picture: light, rings and particles bloom
+        // once as the photo lands.
+        ArrivalBurstOverlay(
+            reduceMotion = reduceMotion,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        // The headline the walkthrough promised, word by word: "આવતું છે".
+        ArrivalCaption(
+            trigger = photoArrived,
+            reduceMotion = reduceMotion,
+            modifier = Modifier.align(Alignment.Center),
+        )
 
         // Floating UI Controls on top of the image
         AnimatedVisibility(
@@ -305,9 +362,10 @@ fun ReceivedPhotoViewer(
             }
         }
 
-        // Bottom Floating Action Pill on top of the image
+        // Bottom Floating Action Pill on top of the image — it waits for the
+        // photo so it never floats alone over the empty field.
         AnimatedVisibility(
-            visible = showControls,
+            visible = showControls && photoArrived,
             enter = fadeIn(tween(180)) + slideInVertically(initialOffsetY = { it / 2 }),
             exit = fadeOut(tween(150)) + slideOutVertically(targetOffsetY = { it / 2 }),
             modifier = Modifier.align(Alignment.BottomCenter),
@@ -386,6 +444,149 @@ fun ReceivedPhotoViewer(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * One-shot arrival burst over the incoming photo: a light bloom, three
+ * expanding rings and a fan of particle streaks, all fading together. It draws
+ * from time only — never from the picture itself — and is skipped entirely
+ * when the user asked for reduced motion.
+ */
+@Composable
+private fun ArrivalBurstOverlay(
+    reduceMotion: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    if (reduceMotion) return
+
+    val progress = remember { Animatable(1f) }
+    LaunchedEffect(Unit) {
+        progress.snapTo(1f)
+        progress.animateTo(0f, tween(1500, easing = FastOutSlowInEasing))
+    }
+
+    Canvas(modifier = modifier) {
+        val t = progress.value
+        if (t <= 0.02f) return@Canvas
+
+        val cx = size.width / 2f
+        val cy = size.height * 0.44f
+        val minDim = minOf(size.width, size.height)
+        val grown = 1f - t
+
+        // Light bloom behind the words.
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    Color(0xFFEAF6FB).copy(alpha = 0.46f * t),
+                    Color(0xFF6FE0F2).copy(alpha = 0.20f * t),
+                    Color.Transparent,
+                ),
+            ),
+            center = Offset(cx, cy),
+            radius = minDim * (0.18f + 0.55f * grown),
+        )
+
+        // Three rings racing outward, staggered.
+        repeat(3) { i ->
+            drawCircle(
+                color = Color(0xFFEAF6FB).copy(alpha = (t * (0.62f - i * 0.16f)).coerceAtLeast(0f)),
+                radius = minDim * (0.12f + 0.70f * grown + i * 0.10f),
+                center = Offset(cx, cy),
+                style = Stroke(width = 1.5f + t * 4f, cap = StrokeCap.Round),
+            )
+        }
+
+        // Particle streaks fanning out from the light.
+        repeat(120) { i ->
+            val angle = i * 2.3999632f
+            val spread = 0.35f + ((i * 37) % 100) / 100f
+            val r = minDim * (0.10f + 0.72f * grown * spread)
+            val px = cx + cos(angle) * r
+            val py = cy + sin(angle) * r
+            val len = (3f + ((i * 7) % 5) * 2f) * t
+            val color = if (i % 7 == 0) {
+                Color(0xFFBEAAFF).copy(alpha = 0.72f * t)
+            } else {
+                Color(0xFF6FE0F2).copy(alpha = 0.66f * t)
+            }
+            drawLine(
+                color = color,
+                start = Offset(px, py),
+                end = Offset(px + cos(angle) * len, py + sin(angle) * len),
+                strokeWidth = 1f + ((i * 3) % 4) * 0.4f,
+                cap = StrokeCap.Round,
+            )
+        }
+    }
+}
+
+/**
+ * The arrival headline, revealed word by word the way the walkthrough does it
+ * (110 ms apart), then faded away so the picture can be enjoyed alone.
+ */
+@Composable
+private fun ArrivalCaption(
+    trigger: Boolean,
+    reduceMotion: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val words = remember { listOf("આવતું", "છે") }
+    var visible by remember { mutableIntStateOf(0) }
+    var faded by remember { mutableStateOf(false) }
+
+    LaunchedEffect(trigger) {
+        if (!trigger) return@LaunchedEffect
+        if (reduceMotion) {
+            visible = words.size
+            delay(1400)
+            faded = true
+            return@LaunchedEffect
+        }
+        for (i in words.indices) {
+            visible = i + 1
+            delay(110)
+        }
+        delay(1700)
+        faded = true
+    }
+
+    val alpha by animateFloatAsState(
+        targetValue = if (faded) 0f else 1f,
+        animationSpec = tween(if (faded) 700 else 260, easing = FastOutSlowInEasing),
+        label = "arrival_caption_alpha",
+    )
+
+    Row(
+        modifier = modifier.graphicsLayer { this.alpha = alpha },
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        words.forEachIndexed { index, word ->
+            val shown = index < visible
+            val wordAlpha by animateFloatAsState(
+                targetValue = if (shown) 1f else 0f,
+                animationSpec = tween(520, easing = FastOutSlowInEasing),
+                label = "arrival_word_alpha_$index",
+            )
+            val shift by animateFloatAsState(
+                targetValue = if (shown) 0f else 18f,
+                animationSpec = tween(520, easing = FastOutSlowInEasing),
+                label = "arrival_word_shift_$index",
+            )
+            Text(
+                text = word,
+                fontSize = 34.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFEAF6FB),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.graphicsLayer {
+                    this.alpha = wordAlpha
+                    translationY = shift
+                },
+            )
         }
     }
 }

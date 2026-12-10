@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Open eye outline: transparent inside, matching the onboarding palette. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,5.2C6.9,5.2 2.6,8.6 1,12c1.6,3.4 5.9,6.8 11,6.8s9.4,-3.4 11,-6.8C21.4,8.6 17.1,5.2 12,5.2Z"
+        android:strokeColor="#6FE0F2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+
+    <!-- Iris. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,8.6m-3.4,0a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0"
+        android:strokeColor="#EAF6FB"
+        android:strokeWidth="1.4" />
+
+    <!-- Pupil. -->
+    <path
+        android:fillColor="#6FE0F2"
+        android:pathData="M12,10.9m-1.2,0a1.2,1.2 0,1 0,2.4 0a1.2,1.2 0,1 0,-2.4 0" />
+</vector>
