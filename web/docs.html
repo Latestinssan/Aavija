@@ -3,8 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aavija Documentation</title>
+  <title>Aavija Documentation — Setup, Protocol &amp; Security</title>
+  <meta name="description" content="Official Aavija documentation: install on macOS, Android and Windows, pair devices with a 6-digit PIN, understand the mDNS + TLS 1.3 protocol, gesture controls, security model and known limitations.">
+  <meta name="keywords" content="Aavija docs, Aavija documentation, Aavija setup, Aavija pairing, Aavija protocol, Ponsri School, ponsrischool, Preet Patel, Preert Patel, AirDrop alternative, Mac to Android file transfer, gesture file sharing, mDNS, TLS 1.3, ScreenCaptureKit, MediaPipe, Swift, Kotlin, Windows WPF, Google Play coming soon">
+  <meta name="author" content="Preet Patel">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#080B11">
+  <link rel="canonical" href="https://aavija.ponsrischool.in/docs">
+  <link rel="apple-touch-icon" href="logo.png">
   <link rel="icon" type="image/png" href="logo.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aavija (આવી જા)">
+  <meta property="og:title" content="Aavija Documentation — Setup, Protocol &amp; Security">
+  <meta property="og:description" content="Install Aavija, pair devices with a 6-digit PIN, and learn how mid-air gesture file transfer works over local Wi-Fi with TLS 1.3.">
+  <meta property="og:url" content="https://aavija.ponsrischool.in/docs">
+  <meta property="og:image" content="https://aavija.ponsrischool.in/logo-wide.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aavija Documentation — Setup, Protocol &amp; Security">
+  <meta name="twitter:description" content="Official docs for Aavija, the open-source gesture AirDrop alternative for Mac, Android and Windows.">
+  <meta name="twitter:image" content="https://aavija.ponsrischool.in/logo-wide.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Aavija Documentation — Setup, Protocol & Security",
+    "description": "Official documentation for Aavija, a native gesture-based file and screenshot sharing app for macOS, Android and Windows over local Wi-Fi.",
+    "url": "https://aavija.ponsrischool.in/docs",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Preet Patel",
+      "alternateName": ["Preert Patel", "પ્રીત પટેલ"],
+      "url": "https://aavija.ponsrischool.in/#creator",
+      "sameAs": ["https://www.instagram.com/_preert_/"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ponsri School",
+      "url": "https://ponsrischool.in",
+      "logo": "https://aavija.ponsrischool.in/logo.png"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Aavija",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14.0+, Android 10.0+, Windows 10 1903+"
+    }
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .sidebar a { display:block; padding:6px 0; color:#94a3b8; }
@@ -135,8 +183,8 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj
       </section>
 
       <section id="privacy">
-        <h2>Privacy</h2>
-        <p>No cloud, no tracking. See <a href="/privacy" class="text-cyan-400">Privacy Policy</a>.</p>
+        <h2>Privacy &amp; Data Deletion</h2>
+        <p>Local Wi-Fi transfers with TLS 1.3 and optional Google Sign-In. See our <a href="/privacy" class="text-cyan-400">Privacy Policy</a> and <a href="/account-deletion" class="text-cyan-400">Account Deletion</a> page.</p>
       </section>
 
       <footer class="mt-16 text-sm text-slate-500">
