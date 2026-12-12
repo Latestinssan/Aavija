@@ -164,7 +164,7 @@ def main():
     parser.add_argument("--skip-listings", action="store_true", help="Skip updating store listings & images")
     parser.add_argument("--assets-only", action="store_true", help="Upload graphics and screenshots without changing listing copy")
     parser.add_argument("--status", default="draft", choices=["draft", "completed", "halted", "inProgress"])
-    parser.add_argument("--contact-email", default="support@aavija.app")
+    parser.add_argument("--contact-email", default="preert@icloud.com")
     parser.add_argument("--website", default="https://aavija.ponsrischool.in")
     parser.add_argument("--probe", action="store_true", help="Only verify Play Console API permissions")
     parser.add_argument("--listings-only", action="store_true", help="Update listings & graphics without uploading AAB")

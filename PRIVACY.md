@@ -22,6 +22,6 @@ You can delete your Firebase account and cached profile data anytime inside the 
 
 ## 6. Contact
 - Developer: Preet Patel
-- Email: `support@aavija.app`
+- Email: `preert@icloud.com`
 - Web Privacy Policy: `https://aavija.ponsrischool.in/privacy`
 - Account Deletion: `https://aavija.ponsrischool.in/account-deletion`
