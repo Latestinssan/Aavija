@@ -10,7 +10,7 @@
 - Sitemap: https://aavija.ponsrischool.in/sitemap.xml
 - Source code and releases: https://github.com/Latestinssan2/Aavija
 - Official trailer: https://youtu.be/MzRZ1XpqWqM
-- Current version: 1.2.0
+- Current version: 1.2.3
 - Platforms: macOS 14.0+, Android 10.0+, Windows 10 1903+
 - Price: free and open source
 - Google Play: launch coming soon

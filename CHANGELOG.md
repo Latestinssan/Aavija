@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.2.3] - 2026-12-12
+
+### Added
+- Cinematic first-launch setup guide with on-device gesture practice.
+- Animated arrival when a received image opens.
+
+### Changed
+- Refreshed setup guide with smoother gesture practice, polished Settings, and clearer Wi-Fi pairing.
+- Improved GRAB/RELEASE gesture feedback, camera permission handling, and reduced-motion support.
+- Setup guidance and visual polish across Android, macOS, and Windows.
+
+### Fixed
+- Android build: restored `HandGesture.configure` and `AavijaAuthManager.deleteAccount`.
+
+## [1.2.1] - 2026-12-10
+
+### Added
+- macOS (`.dmg`, `.app.zip`) and Windows (`.msix`, `.exe`) binaries attached to the GitHub release.
+- Official trailer embedded on the landing page.
+
+### Changed
+- README revised with logo, trailer and download links.
+- Landing page shows the live release version and download counter.
+
 ## [1.2.0] - 2026-11-08
 
 ### Added

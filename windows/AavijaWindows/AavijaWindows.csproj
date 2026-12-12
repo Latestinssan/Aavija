@@ -10,8 +10,8 @@
     <AssemblyName>Aavija</AssemblyName>
     <RootNamespace>Aavija</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.2.1</Version>
-    <ApplicationVersion>1.2.1.0</ApplicationVersion>
+    <Version>1.2.3</Version>
+    <ApplicationVersion>1.2.3.0</ApplicationVersion>
     <Platforms>AnyCPU</Platforms>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <SelfContained>false</SelfContained>

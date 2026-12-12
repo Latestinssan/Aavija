@@ -103,7 +103,7 @@ And everyone who builds the future of technology.
 
 **SHARE WITHOUT LIMITS.**
 
-VERSION 1.2.0
+VERSION 1.2.3
 
 FREE · OPEN SOURCE · MIT LICENSE
 
