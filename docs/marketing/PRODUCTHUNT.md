@@ -4,6 +4,19 @@ Everything needed to launch Aavija on Product Hunt, ready to paste. Copy and
 claims follow [`POSITIONING.md`](POSITIONING.md); sources are listed at the
 bottom.
 
+## Live draft status (created 2026-12-12)
+
+- **Launch ID `1357750`** — status `unscheduled` (private, not submitted)
+- Editor: <https://www.producthunt.com/posts/aavija/edit>
+- Filled in: name, tagline, 495-char description, first comment, free + open
+  source + solo maker, topics (Open Source, Privacy, Android + GitHub), 3
+  categories, trailer video, maker `preet_patel10`
+- Assets attached: thumbnail `box-art-1080x1080` + 5 gallery images (studio
+  shot first)
+- Assessment: **`no_known_blockers`**
+- Still open: pick a `launchDate`, optional shoutouts, optional contest entry,
+  then `submit_launch` (two-step: preview → your confirmation)
+
 **Verified via the Product Hunt MCP on 2026-12-12:**
 
 - Account **eligible** to submit, no blockers, daily launch limit 2
@@ -130,9 +143,9 @@ gallery images are recommended.
 - [ ] `/privacy` and `/account-deletion` pages live (PH asks for these)
 - [ ] `LICENSE` (MIT) in the repo so "open source (MIT)" is verifiable (✅ added)
 - [ ] Trailer public/unlisted on YouTube: `https://youtu.be/MzRZ1XpqWqM`
-- [ ] Gallery images staged and attached (section 3)
-- [ ] Draft created and reviewed field-by-field (section 1)
-- [ ] Launch day picked and confirmed with `get_launch_context`
+- [ ] Gallery images staged and attached (section 3) (✅ 6/6 attached)
+- [ ] Draft created and reviewed field-by-field (section 1) (✅ launch 1357750)
+- [ ] Launch day picked and confirmed with `get_launch_context` — **still open**
 - [ ] Optional: invite a hunter (a PH username that showcases the launch)
 
 ## 6. Launch-day plan (00:01 PT)
