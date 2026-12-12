@@ -1,11 +1,20 @@
-Aavija is a native hand-gesture file and screenshot sharing app between Android phones and macOS/Windows over local Wi-Fi.
+Aavija (આવી જા) lets you share files, photos, and screenshots between your Android phone, Mac, and Windows PC over your local Wi-Fi network using natural mid-air hand gestures.
 
-Features:
-- Hand gesture sharing: GRAB to hold, RELEASE to send within 10 seconds.
-- Screen and active app screenshot sharing.
-- End-to-end TLS 1.3 encryption with 6-digit PIN pairing.
-- No cloud, no tracking, no data leaves your network.
-- Magic blackout screen mode for video demos.
-- Background gesture scanning via foreground service.
+No cloud file relays, no cables, and no internet dependency for local transfers.
 
-Works on Android 10+.
+HOW HAND GESTURES WORK
+• GRAB (Fist): Make a fist in front of your camera to hold a file, photo, or one-shot screenshot.
+• RELEASE (Open Palm): Open your palm toward the receiving device within 10 seconds to send it over local Wi-Fi.
+• On-Device Vision: Uses Google MediaPipe hand tracking locally — camera frames are processed in memory and never recorded or uploaded.
+
+KEY FEATURES
+• Cross-Platform Local Sharing: Pair Android phones with macOS, Windows PCs, or other Android devices on the same Wi-Fi network via mDNS discovery.
+• One-Shot Screenshot & File Beam: Capture a single screenshot on GRAB (with explicit system consent) or stage any file to beam across devices.
+• Auto-Stop Privacy Protection: Automatically turns off camera and screen capture when you minimize or close the app (customizable in Settings).
+• Edge-to-Edge Photo Viewer: Received images unfold cleanly with pinch-to-zoom (1x–5x), double-tap zoom, swipe-to-dismiss, and one-tap Save to Photos.
+• Magic Blackout Screen Mode: Dims the display while gesture detection stays active, with a home-screen widget shortcut.
+• Built-In Security:
+  - 6-digit PIN pairing with brute-force lockout protection
+  - End-to-end TLS 1.3 encryption with SHA-256 certificate fingerprint pinning
+  - Safe local saving to Downloads/Aavija
+• Searchable Settings & Bilingual UI: Supports English and Gujarati (ગુજરાતી), customizable camera lens & gesture sensitivity, on-device assistant, and optional Google Sign-In.

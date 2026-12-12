@@ -43,71 +43,84 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8").strip()
 
 
-def upload_listings(service, edit_id: str, package_name: str, default_locale: str = "en-US"):
+def upload_listings(
+    service,
+    edit_id: str,
+    package_name: str,
+    default_locale: str = "en-US",
+    assets_only: bool = False,
+):
     if not METADATA_DIR.exists():
         print(f"Metadata directory missing: {METADATA_DIR}")
         return []
 
     updated = []
-    for loc_dir in sorted(METADATA_DIR.iterdir()):
-        if not loc_dir.is_dir():
-            continue
-        title_file = loc_dir / "title.txt"
-        short_file = loc_dir / "short_description.txt"
-        full_file = loc_dir / "full_description.txt"
-        if not (title_file.exists() and short_file.exists() and full_file.exists()):
-            continue
+    if not assets_only:
+        for loc_dir in sorted(METADATA_DIR.iterdir()):
+            if not loc_dir.is_dir():
+                continue
+            title_file = loc_dir / "title.txt"
+            short_file = loc_dir / "short_description.txt"
+            full_file = loc_dir / "full_description.txt"
+            if not (title_file.exists() and short_file.exists() and full_file.exists()):
+                continue
 
-        locale = loc_dir.name
-        body = {
-            "language": locale,
-            "title": read_text(title_file),
-            "shortDescription": read_text(short_file),
-            "fullDescription": read_text(full_file),
-        }
-        service.edits().listings().update(
-            packageName=package_name,
-            editId=edit_id,
-            language=locale,
-            body=body,
-        ).execute()
-        updated.append(locale)
-        print(f"  Updated listing: {locale}")
+            locale = loc_dir.name
+            body = {
+                "language": locale,
+                "title": read_text(title_file),
+                "shortDescription": read_text(short_file),
+                "fullDescription": read_text(full_file),
+            }
+            service.edits().listings().update(
+                packageName=package_name,
+                editId=edit_id,
+                language=locale,
+                body=body,
+            ).execute()
+            updated.append(locale)
+            print(f"  Updated listing: {locale}")
 
-    images_dir = METADATA_DIR / default_locale / "images"
-    if images_dir.exists():
+    asset_locales = sorted(
+        path.name for path in METADATA_DIR.iterdir()
+        if path.is_dir() and (path / "images").is_dir()
+    )
+    if default_locale in asset_locales:
+        asset_locales.remove(default_locale)
+        asset_locales.insert(0, default_locale)
+    for asset_locale in asset_locales:
+        images_dir = METADATA_DIR / asset_locale / "images"
         for image_type, filename in [("icon", "icon.png"), ("featureGraphic", "featureGraphic.png")]:
             img_path = images_dir / filename
             if img_path.exists():
                 service.edits().images().deleteall(
                     packageName=package_name,
                     editId=edit_id,
-                    language=default_locale,
+                    language=asset_locale,
                     imageType=image_type,
                 ).execute()
                 media = MediaFileUpload(str(img_path), mimetype="image/png")
                 service.edits().images().upload(
                     packageName=package_name,
                     editId=edit_id,
-                    language=default_locale,
+                    language=asset_locale,
                     imageType=image_type,
                     media_body=media,
                 ).execute()
-                print(f"  Uploaded {image_type}: {img_path.name}")
+                print(f"  Uploaded {asset_locale} {image_type}: {img_path.name}")
 
         screenshots_dir = images_dir / "phoneScreenshots"
         if screenshots_dir.exists():
             all_shots = [p for p in screenshots_dir.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg"}]
-            # Keep the new onboarding, gesture practice, and pairing/PIN art in
-            # the eight-image Play listing set, then fill remaining slots with
-            # the established product screenshots.
-            priority = {"8.png": 0, "9.png": 1, "10.png": 2}
-            shots = sorted(all_shots, key=lambda p: (priority.get(p.name, 10), p.name))
+            shots = sorted(
+                all_shots,
+                key=lambda p: (int(p.stem) if p.stem.isdigit() else 999, p.name),
+            )
             if shots:
                 service.edits().images().deleteall(
                     packageName=package_name,
                     editId=edit_id,
-                    language=default_locale,
+                    language=asset_locale,
                     imageType="phoneScreenshots",
                 ).execute()
                 for shot in shots[:8]:
@@ -116,11 +129,11 @@ def upload_listings(service, edit_id: str, package_name: str, default_locale: st
                     service.edits().images().upload(
                         packageName=package_name,
                         editId=edit_id,
-                        language=default_locale,
+                        language=asset_locale,
                         imageType="phoneScreenshots",
                         media_body=media,
                     ).execute()
-                    print(f"  Uploaded phoneScreenshot: {shot.name}")
+                    print(f"  Uploaded {asset_locale} phoneScreenshot: {shot.name}")
 
     return updated
 
@@ -149,6 +162,7 @@ def main():
     )
     parser.add_argument("--version-name", default="1.2.3", help="Release versionName label")
     parser.add_argument("--skip-listings", action="store_true", help="Skip updating store listings & images")
+    parser.add_argument("--assets-only", action="store_true", help="Upload graphics and screenshots without changing listing copy")
     parser.add_argument("--status", default="draft", choices=["draft", "completed", "halted", "inProgress"])
     parser.add_argument("--contact-email", default="support@aavija.app")
     parser.add_argument("--website", default="https://aavija.ponsrischool.in")
@@ -196,7 +210,13 @@ def main():
         print(f"Updated app contact details (defaultLanguage={default_lang}).")
 
         if not args.skip_listings:
-            upload_listings(service, edit_id, args.package, default_locale=default_lang)
+            upload_listings(
+                service,
+                edit_id,
+                args.package,
+                default_locale=default_lang,
+                assets_only=args.assets_only,
+            )
 
         if not args.listings_only:
             if not args.aab.exists():

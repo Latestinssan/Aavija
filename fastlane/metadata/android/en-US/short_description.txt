@@ -1,1 +1,1 @@
-Gesture AirDrop over Wi-Fi
+Hand-gesture file & screenshot sharing over Wi-Fi

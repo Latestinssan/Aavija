@@ -30,3 +30,7 @@ release-artifacts/
 web/.vercel/
 dist/
 *.mp4
+
+# Google Play / Fastlane secrets
+fastlane/*.json
+fastlane/play-service-account.json
