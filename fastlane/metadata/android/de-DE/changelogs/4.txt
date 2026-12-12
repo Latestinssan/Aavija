@@ -1,0 +1,5 @@
+• Dateifreigabe & Screenshots per GRAB/RELEASE-Handgeste im WLAN
+• Kamera & Bildschirmaufnahme stoppen automatisch beim Minimieren/Schließen
+• Durchsuchbare Einstellungen: Objektiv, Empfindlichkeit, Ton & Cache
+• Optionaler Google-Login mit Kontolöschung direkt in der App
+• 100% lokaler Offline-Assistent und TLS-1.3-Verbesserungen

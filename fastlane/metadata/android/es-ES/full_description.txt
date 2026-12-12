@@ -1,0 +1,16 @@
+Aavija te permite compartir archivos, fotos y capturas de pantalla entre tu teléfono Android, Mac y PC con Windows a través de tu red Wi-Fi local mediante gestos naturales de la mano.
+
+Sin servidores en la nube, sin cables y sin consumo de datos móviles para las transferencias.
+
+CÓMO FUNCIONAN LOS GESTOS
+• GRAB (Puño cerrado): Cierra el puño frente a la cámara para sujetar un archivo, foto o captura instantánea.
+• RELEASE (Palma abierta): Abre la palma hacia el dispositivo receptor en menos de 10 segundos para enviarlo por Wi-Fi.
+• Visión en el dispositivo: Seguimiento manual local con Google MediaPipe; los fotogramas nunca se graban ni se suben.
+
+CARACTERÍSTICAS PRINCIPALES
+• Compartición local multiplataforma: Empareja Android con macOS, Windows u otros Android en la misma red Wi-Fi.
+• Protección Auto-Stop: La cámara y la captura de pantalla se apagan automáticamente al minimizar o cerrar la app (configurable en Ajustes).
+• Visor de fotos sin bordes: Pellizca para hacer zoom (1x–5x), doble toque y guardado directo en Fotos.
+• Modo Blackout Mágico: Pantalla en negro con detección de gestos activa y widget de acceso directo.
+• Seguridad TLS 1.3: Emparejamiento con PIN de 6 dígitos y fijación de certificados SHA-256.
+• Ajustes con búsqueda: Selector de lente, sensibilidad de gestos, sonidos, háptica, asistente 100% offline y acceso opcional con Google.

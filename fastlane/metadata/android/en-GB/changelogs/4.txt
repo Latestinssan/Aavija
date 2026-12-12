@@ -1,0 +1,6 @@
+• Unified mid-air GRAB/RELEASE file & screenshot beaming
+• Camera & screen capture now auto-stop when minimized or closed (configurable)
+• New searchable Settings with camera lens, gesture sensitivity, sound, haptics & cache controls
+• Optional Google Sign-In with Firebase Auth & in-app account deletion
+• 100% offline on-device assistant (no external AI cloud calls)
+• TLS 1.3 security & Magic Blackout improvements

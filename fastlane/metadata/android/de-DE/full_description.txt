@@ -1,0 +1,16 @@
+Mit Aavija teilst du Dateien, Fotos und Screenshots per Handgeste direkt zwischen Android-Smartphone, Mac und Windows-PC über dein lokales WLAN.
+
+Ohne Cloud-Relay, ohne Kabel und ohne Upload auf fremde Server.
+
+SO FUNKTIONIEREN DIE GESTEN
+• GRAB (Faust): Balle vor der Kamera eine Faust, um eine Datei, ein Foto oder einen Einzel-Screenshot aufzunehmen.
+• RELEASE (Offene Hand): Öffne innerhalb von 10 Sekunden die Handfläche Richtung Zielgerät zum Senden über WLAN.
+• Lokale Bilderkennung: Nutzt Google MediaPipe direkt auf dem Gerät — Kamerabilder werden weder gespeichert noch hochgeladen.
+
+HAUPTFUNKTIONEN
+• Plattformübergreifend: Verbinde Android mit macOS, Windows oder anderen Android-Geräten im selben WLAN per mDNS.
+• Auto-Stopp-Schutz: Kamera und Bildschirmaufnahme schalten sich beim Minimieren oder Schließen automatisch ab (in Einstellungen anpassbar).
+• Randloser Foto-Viewer: Pinch-to-Zoom (1x–5x), Doppeltipp und direktes Speichern.
+• Magic-Blackout-Modus: Schwarzer Bildschirm bei aktiver Gestenerkennung inklusive Startbildschirm-Widget.
+• TLS-1.3-Sicherheit: 6-stellige PIN-Kopplung und SHA-256-Zertifikats-Pinning.
+• Durchsuchbare Einstellungen: Kameraobjektiv, Empfindlichkeit, Ton, Haptik, Offline-Assistent und optionaler Google-Login.

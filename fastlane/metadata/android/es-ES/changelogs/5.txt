@@ -1,0 +1,5 @@
+• Envío de archivos y capturas con gestos GRAB y RELEASE por Wi-Fi
+• Apagado automático de cámara y captura al minimizar o cerrar la app
+• Ajustes con búsqueda: lente, sensibilidad, sonido, vibración y caché
+• Inicio de sesión opcional con Google y eliminación de cuenta en la app
+• Asistente 100% local sin conexión y mejoras TLS 1.3

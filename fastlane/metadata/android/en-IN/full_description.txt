@@ -1,0 +1,17 @@
+Aavija (આવી જા) lets you share files, photos, and screenshots between your Android phone, Mac, and Windows PC over your local Wi-Fi network using natural mid-air hand gestures.
+
+No cloud uploads, no USB cables, and no mobile data usage for transfers.
+
+HOW HAND GESTURES WORK
+• GRAB (Fist): Make a fist in front of your camera to hold a file, photo, or one-shot screenshot.
+• RELEASE (Open Palm): Open your palm toward the receiving device within 10 seconds to beam it over Wi-Fi.
+• On-Device Vision: Powered by local Google MediaPipe hand tracking — camera frames stay in memory and are never recorded or uploaded.
+
+KEY FEATURES
+• Cross-Platform Wi-Fi Sharing: Connect Android phones with macOS, Windows PCs, or other Android phones on the same Wi-Fi via mDNS discovery.
+• Screenshot & File Beam: Capture a one-shot screenshot on GRAB or pick any file to send with a RELEASE gesture.
+• Auto-Stop Privacy Protection: Camera and screen capture turn off automatically when you minimize or close the app (toggleable in Settings).
+• Edge-to-Edge Photo Viewer: Pinch-to-zoom (1x–5x), double-tap zoom, swipe down to close, and save to Photos.
+• Magic Blackout Mode: Keeps gesture detection active on a pitch-black screen with a home-screen widget shortcut.
+• Zero-Trust Local Security: 6-digit PIN pairing, TLS 1.3 encryption, and SHA-256 certificate pinning.
+• Bilingual & Searchable Settings: English and Gujarati (ગુજરાતી) UI, camera lens & sensitivity controls, and optional Google Sign-In.

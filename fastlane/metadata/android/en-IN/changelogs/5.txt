@@ -1,0 +1,5 @@
+• Mid-air GRAB/RELEASE file & screenshot sharing over local Wi-Fi
+• Camera & screen capture auto-stop when minimized or closed (toggleable in Settings)
+• Searchable Settings with lens, gesture sensitivity, sound, haptics & cache cleanup
+• Optional Google Sign-In with in-app account deletion
+• 100% offline on-device assistant & TLS 1.3 pairing improvements

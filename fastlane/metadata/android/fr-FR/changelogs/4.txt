@@ -1,0 +1,5 @@
+• Partage de fichiers et captures par gestes GRAB/RELEASE en Wi-Fi
+• Arrêt automatique de la caméra et capture à la fermeture ou réduction
+• Paramètres avec recherche : objectif, sensibilité, audio et cache
+• Connexion Google optionnelle et suppression du compte intégrée
+• Assistant 100% hors ligne et améliorations TLS 1.3

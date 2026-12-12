@@ -1,0 +1,3 @@
+• Correction du plantage lors de l'autorisation du partage d'écran en mode Gestes
+• Stabilité améliorée du suivi des mains MediaPipe en version finale
+• Gestion d'erreurs renforcée au démarrage de la détection gestuelle

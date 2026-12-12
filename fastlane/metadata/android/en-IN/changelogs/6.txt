@@ -1,0 +1,3 @@
+• Fixed crash when granting screen-share permission to start Gesture Mode
+• Improved release build stability for MediaPipe hand tracking
+• Added safer error handling when initializing gesture detection
