@@ -33,6 +33,18 @@ Everything happens directly over your local Wi-Fi network — files never touch 
 
 ---
 
+## 🚀 Getting started
+
+1. **Install** Aavija on two devices connected to the same Wi-Fi network (see the download table above).
+2. **Pair** — open Aavija on both devices, pick the other device, and enter the 6-digit PIN once. Devices remember each other after that.
+3. **GRAB** — close your fist in front of one device's camera to hold a file, photo, or one-shot screenshot.
+4. **RELEASE** — open your palm on the other device within 10 seconds. The file lands over local Wi-Fi in seconds.
+
+No account, no cloud, nothing to create. Google Sign-In is optional and only adds your name/photo to the pairing UI.
+First time on Windows? See [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for shortcuts, tray and firewall notes.
+
+---
+
 ## ✨ Features
 
 - **Mid-Air Hand Gestures**:
