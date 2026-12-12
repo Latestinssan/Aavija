@@ -1,4 +1,4 @@
-Aavija (આવી જા) lets you share files, photos, and screenshots between your Android phone, Mac, and Windows PC over your local Wi-Fi network using natural mid-air hand gestures.
+Aavija (આવી જા) is AirDrop for everyone: share files, photos, and screenshots between your Android phone, Mac, and Windows PC over your local Wi-Fi network using natural mid-air hand gestures. No cloud, no account required.
 
 No cloud uploads, no USB cables, and no mobile data usage for transfers.
 
