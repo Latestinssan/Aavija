@@ -679,7 +679,8 @@ fun AdvertiserScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .hazeSource(state = hazeState)
-                    .padding(horizontal = 20.dp, vertical = 24.dp)
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 32.dp, bottom = 24.dp)
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -1188,7 +1189,7 @@ private fun HeaderBar(
         // Settings Button: completely borderless, official settings icon
         Box(
             modifier = Modifier
-                .size(36.dp)
+                .size(32.dp)
                 .clip(CircleShape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
@@ -1201,7 +1202,7 @@ private fun HeaderBar(
                 painter = painterResource(id = R.drawable.ic_header_settings),
                 contentDescription = "Settings",
                 colorFilter = ColorFilter.tint(colors.textSecondary),
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
     }

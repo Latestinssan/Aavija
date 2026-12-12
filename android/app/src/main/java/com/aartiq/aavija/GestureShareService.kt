@@ -107,6 +107,10 @@ class GestureShareService : Service() {
             }
 
             ACTION_PROJECTION -> {
+                if (!AavijaSettingsStore.get(this).state.value.screenCaptureEnabled) {
+                    startForegroundWith(includeProjection = false)
+                    return START_NOT_STICKY
+                }
                 // The mediaProjection type must be live before getMediaProjection.
                 startForegroundWith(includeProjection = true)
                 val code = intent.getIntExtra(EXTRA_RESULT_CODE, 0)
@@ -134,6 +138,13 @@ class GestureShareService : Service() {
             }
         }
         return START_NOT_STICKY
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        if (AavijaSettingsStore.get(this).state.value.autoStopOnBackground) {
+            stopSelf()
+        }
+        super.onTaskRemoved(rootIntent)
     }
 
     override fun onDestroy() {

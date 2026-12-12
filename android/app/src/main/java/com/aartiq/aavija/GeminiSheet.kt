@@ -71,8 +71,6 @@ fun GeminiSheet(
     val isLoading by assistant.isLoading.collectAsState()
 
     var inputText by remember { mutableStateOf("") }
-    var showApiKeyInput by remember { mutableStateOf(false) }
-    var apiKeyText by remember { mutableStateOf(assistant.apiKey ?: "") }
     val listState = rememberLazyListState()
 
     // Automatically trigger initial query if launched from a deep link:
@@ -131,25 +129,9 @@ fun GeminiSheet(
                     GeminiHeader(
                         isDark = isDark,
                         onClose = onDismiss,
-                        onToggleApiKey = { showApiKeyInput = !showApiKeyInput },
-                        hasApiKey = !assistant.apiKey.isNullOrBlank(),
                     )
 
                     Spacer(Modifier.height(12.dp))
-
-                    // API Key Config Panel (Collapsible)
-                    AnimatedVisibility(visible = showApiKeyInput) {
-                        ApiKeyConfigCard(
-                            apiKey = apiKeyText,
-                            onApiKeyChange = { apiKeyText = it },
-                            onSave = {
-                                assistant.apiKey = apiKeyText
-                                showApiKeyInput = false
-                            },
-                            isDark = isDark,
-                        )
-                        Spacer(Modifier.height(10.dp))
-                    }
 
                     // Chat messages list
                     LazyColumn(
@@ -227,8 +209,6 @@ fun GeminiSheet(
 private fun GeminiHeader(
     isDark: Boolean,
     onClose: () -> Unit,
-    onToggleApiKey: () -> Unit,
-    hasApiKey: Boolean,
 ) {
     val colors = LocalAavijaColors.current
 
@@ -258,7 +238,7 @@ private fun GeminiHeader(
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Google Gemini",
+                        text = "Aavija Assistant",
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.textPrimary,
@@ -269,7 +249,7 @@ private fun GeminiHeader(
                         color = Color(0xFF6366F1).copy(alpha = 0.2f),
                     ) {
                         Text(
-                            text = "AI ASSISTANT",
+                            text = "ON-DEVICE",
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Black,
                             color = Color(0xFFA5B4FC),
@@ -285,34 +265,16 @@ private fun GeminiHeader(
             }
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // API Key Button
-            Surface(
-                shape = CircleShape,
-                color = if (hasApiKey) Color(0xFF10B981).copy(alpha = 0.15f) else (if (isDark) Color(0x1AFFFFFF) else Color(0x0D000000)),
-                border = BorderStroke(1.dp, if (hasApiKey) Color(0xFF10B981).copy(alpha = 0.4f) else Color.Transparent),
-                modifier = Modifier
-                    .size(32.dp)
-                    .clickable(onClick = onToggleApiKey),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text("🔑", fontSize = 13.sp)
-                }
-            }
-
-            Spacer(Modifier.width(8.dp))
-
-            // Close Button
-            Surface(
-                shape = CircleShape,
-                color = if (isDark) Color(0x1AFFFFFF) else Color(0x0D000000),
-                modifier = Modifier
-                    .size(32.dp)
-                    .clickable(onClick = onClose),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text("✕", fontSize = 14.sp, color = colors.textSecondary)
-                }
+        // Close Button
+        Surface(
+            shape = CircleShape,
+            color = if (isDark) Color(0x1AFFFFFF) else Color(0x0D000000),
+            modifier = Modifier
+                .size(32.dp)
+                .clickable(onClick = onClose),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text("✕", fontSize = 14.sp, color = colors.textSecondary)
             }
         }
     }
@@ -493,65 +455,6 @@ private fun GeminiInputBar(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Text("➤", fontSize = 16.sp, color = Color.White)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ApiKeyConfigCard(
-    apiKey: String,
-    onApiKeyChange: (String) -> Unit,
-    onSave: () -> Unit,
-    isDark: Boolean,
-) {
-    val colors = LocalAavijaColors.current
-
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = if (isDark) Color(0xFF0F172A) else Color(0xFFF1F5F9),
-        border = BorderStroke(1.dp, Color(0xFF818CF8).copy(alpha = 0.3f)),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = "🔑 Google Gemini API Key (Optional)",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "Aavija works 100% offline with its local engine. Enter a Gemini API Key to enable cloud-powered conversational reasoning.",
-                fontSize = 10.5.sp,
-                color = colors.textSecondary,
-                lineHeight = 14.sp,
-            )
-            Spacer(Modifier.height(8.dp))
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(
-                    value = apiKey,
-                    onValueChange = onApiKeyChange,
-                    placeholder = { Text("AIzaSy...", fontSize = 11.sp) },
-                    singleLine = true,
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(8.dp))
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = Color(0xFF4F46E5),
-                    modifier = Modifier.clickable(onClick = onSave),
-                ) {
-                    Text(
-                        text = "Save",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                    )
-                }
             }
         }
     }

@@ -95,9 +95,9 @@ class GestureReporter(
  * GRAB = OPEN → FIST. RELEASE = FIST → OPEN. Anything else is not a gesture.
  */
 class HandGestureMachine(
-    private val windowSize: Int = 5,
-    private val minStableFrames: Int = 4,
-    private val minHoldMs: Long = 500,
+    private var windowSize: Int = 5,
+    private var minStableFrames: Int = 4,
+    private var minHoldMs: Long = 500,
 ) {
     enum class EventType { GRAB, RELEASE }
     data class Event(val type: EventType, val atMs: Long)
@@ -105,6 +105,14 @@ class HandGestureMachine(
     private val recent = ArrayDeque<HandPose>()
     private var pose: HandPose = HandPose.UNKNOWN
     private var lastEventAt: Long? = null
+
+    /** Update smoothing thresholds at runtime when the user changes sensitivity. */
+    fun configure(windowSize: Int, minStableFrames: Int, minHoldMs: Long) {
+        this.windowSize = windowSize.coerceAtLeast(1)
+        this.minStableFrames = minStableFrames.coerceIn(1, this.windowSize)
+        this.minHoldMs = minHoldMs.coerceAtLeast(0L)
+        while (recent.size > this.windowSize) recent.removeFirst()
+    }
 
     /** The settled pose (after smoothing), for the UI to show. */
     val currentPose: HandPose get() = pose

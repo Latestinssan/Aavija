@@ -1,7 +1,6 @@
 package com.aartiq.aavija
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -10,13 +9,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import java.io.OutputStreamWriter
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.UUID
 
 /**
@@ -76,20 +68,16 @@ class GeminiAssistant(
 ) {
     companion object {
         private const val TAG = "AavijaGemini"
-        private const val PREFS_NAME = "aavija_gemini_prefs"
-        private const val KEY_API_KEY = "gemini_api_key"
-        private const val GEMINI_ENDPOINT =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
     }
 
-    private val prefs: SharedPreferences =
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-    var apiKey: String?
-        get() = prefs.getString(KEY_API_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
-        set(value) {
-            prefs.edit().putString(KEY_API_KEY, value?.trim()).apply()
-        }
+    init {
+        // Clear any previously saved API key from older versions.
+        context.applicationContext
+            .getSharedPreferences("aavija_gemini_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .clear()
+            .apply()
+    }
 
     private val _messages = MutableStateFlow<List<GeminiMessage>>(emptyList())
     val messages: StateFlow<List<GeminiMessage>> = _messages.asStateFlow()
@@ -231,7 +219,6 @@ class GeminiAssistant(
 
     private suspend fun generateResponse(prompt: String): GeminiMessage = withContext(Dispatchers.IO) {
         val snapshot = runtime.getDeviceSnapshot()
-        val key = apiKey
 
         // Check if intent is an unpair request:
         val lower = prompt.lowercase()
@@ -245,19 +232,6 @@ class GeminiAssistant(
             lower.contains("who is connected") || lower.contains("show device") || lower == "devices"
         ) {
             return@withContext buildDeviceDetailsResponse(snapshot)
-        }
-
-        // If user provided a Gemini API Key, try online Google Gemini REST API:
-        if (!key.isNullOrBlank()) {
-            try {
-                val apiResponse = callGeminiApi(prompt, snapshot, key)
-                if (apiResponse != null) {
-                    val actions = buildDynamicActions(snapshot)
-                    return@withContext GeminiMessage(isUser = false, text = apiResponse, quickActions = actions)
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Online Gemini call failed, falling back to local engine", e)
-            }
         }
 
         // Built-in intelligent context engine (100% offline, native, zero cloud delay):
@@ -443,78 +417,4 @@ class GeminiAssistant(
         }
     }
 
-    private fun buildDynamicActions(snapshot: DeviceSnapshot): List<GeminiAction> {
-        val list = mutableListOf<GeminiAction>()
-        if (snapshot.isPaired || snapshot.pairedMacName != null) {
-            val isWin = snapshot.pairedMacName?.contains("Windows", ignoreCase = true) == true ||
-                snapshot.pairedMacName?.contains("PC", ignoreCase = true) == true
-            list.add(
-                GeminiAction(
-                    title = if (isWin) "Unpair Windows ✕" else "Unpair Mac ✕",
-                    actionType = if (isWin) GeminiActionType.UNPAIR_WINDOWS else GeminiActionType.UNPAIR_MAC,
-                    target = snapshot.pairedMacName,
-                )
-            )
-        }
-        list.add(GeminiAction("Which devices are connected?", GeminiActionType.REFRESH_DEVICES))
-        return list
-    }
-
-    private fun callGeminiApi(prompt: String, snapshot: DeviceSnapshot, key: String): String? {
-        val url = URL("$GEMINI_ENDPOINT?key=$key")
-        val conn = url.openConnection() as HttpURLConnection
-        conn.requestMethod = "POST"
-        conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-        conn.connectTimeout = 8000
-        conn.readTimeout = 12000
-        conn.doOutput = true
-
-        val systemContext = "You are Gemini Assistant inside the Aavija native app (crafted by Preet Patel). " +
-            "Aavija is a peer-to-peer Wi-Fi gesture-sharing app using MediaPipe hand tracking (Grab to hold screenshot/file, Release to throw) and TLS 1.3 encryption. " +
-            "Live system status: " +
-            "Paired Mac/PC: ${snapshot.pairedMacName ?: "None"}, " +
-            "Paired Phone: ${snapshot.pairedPhoneName ?: "None"}, " +
-            "Discovered Macs/PCs: ${snapshot.discoveredMacs.map { it.name }}, " +
-            "Discovered Phones: ${snapshot.discoveredPhones.map { it.name }}, " +
-            "Camera Running: ${snapshot.isCameraRunning}. " +
-            "Answer concisely and informatively. If asked about connected devices, list the paired Mac/PC and nearby radar devices accurately. If asked to unpair, inform the user they can tap the unpair button."
-
-        val requestBody = JSONObject().apply {
-            put(
-                "contents",
-                JSONArray().put(
-                    JSONObject().apply {
-                        put("role", "user")
-                        put(
-                            "parts",
-                            JSONArray().put(
-                                JSONObject().put("text", "$systemContext\n\nUser request: $prompt")
-                            )
-                        )
-                    }
-                )
-            )
-        }
-
-        OutputStreamWriter(conn.outputStream, "UTF-8").use { os ->
-            os.write(requestBody.toString())
-            os.flush()
-        }
-
-        val code = conn.responseCode
-        if (code in 200..299) {
-            val response = BufferedReader(InputStreamReader(conn.inputStream, "UTF-8")).use { it.readText() }
-            val json = JSONObject(response)
-            val candidates = json.optJSONArray("candidates")
-            if (candidates != null && candidates.length() > 0) {
-                val first = candidates.getJSONObject(0)
-                val content = first.optJSONObject("content")
-                val parts = content?.optJSONArray("parts")
-                if (parts != null && parts.length() > 0) {
-                    return parts.getJSONObject(0).optString("text")
-                }
-            }
-        }
-        return null
-    }
 }

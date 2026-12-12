@@ -153,6 +153,7 @@ fun FirstLaunchOnboarding(
     val haptic = LocalHapticFeedback.current
     val controller = runtime.gestureCamera
 
+
     var scene by rememberSaveable { mutableIntStateOf(0) }
     var soundOn by rememberSaveable {
         mutableStateOf(runtime.settingsStore.state.value.soundEffectsEnabled)
@@ -836,10 +837,15 @@ private fun PracticeScene(
                                 Button(
                                     onClick = onRequestCamera,
                                     colors = ButtonDefaults.buttonColors(
-                                        containerColor = cyan,
+                                        containerColor = cyan.copy(alpha = 0.84f),
                                         contentColor = Color(0xFF04101C),
                                     ),
                                     shape = RoundedCornerShape(16.dp),
+                                    modifier = Modifier.border(
+                                        1.dp,
+                                        cyan.copy(alpha = 0.38f),
+                                        RoundedCornerShape(16.dp),
+                                    ),
                                 ) {
                                     Text("Allow camera", fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                 }
@@ -940,7 +946,7 @@ private fun OnboardingCaption(
             enabled = primaryEnabled,
             shape = RoundedCornerShape(27.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = ice,
+                containerColor = ice.copy(alpha = 0.86f),
                 contentColor = Color(0xFF04101C),
                 disabledContainerColor = Color.White.copy(alpha = 0.16f),
                 disabledContentColor = Color.White.copy(alpha = 0.42f),
@@ -948,7 +954,8 @@ private fun OnboardingCaption(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp)
-                .shadow(12.dp, RoundedCornerShape(27.dp), spotColor = cyan.copy(alpha = 0.35f)),
+                .shadow(12.dp, RoundedCornerShape(27.dp), spotColor = cyan.copy(alpha = 0.35f))
+                .border(1.dp, ice.copy(alpha = 0.24f), RoundedCornerShape(27.dp)),
         ) {
             Text(
                 text = primaryLabel,
@@ -1022,11 +1029,13 @@ private fun PairingScene(
                 onClick = { advertiser.submitPin() },
                 enabled = pin.length == 6,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = cyan,
+                    containerColor = cyan.copy(alpha = 0.84f),
                     contentColor = Color(0xFF04101C),
                 ),
                 shape = RoundedCornerShape(18.dp),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, cyan.copy(alpha = 0.38f), RoundedCornerShape(18.dp)),
             ) {
                 Text("Pair", fontWeight = FontWeight.Bold)
             }
@@ -1311,12 +1320,13 @@ internal fun CinematicBackdrop(
             drawRect(
                 brush = seaBrush,
                 topLeft = Offset(
-                    gradientCenter.x - adjustedWidth / 2f,
-                    gradientCenter.y - adjustedHeight / 2f,
+                    gradientCenter.x - gradientCenter.x / scaleX,
+                    gradientCenter.y - gradientCenter.y / scaleY,
                 ),
                 size = Size(adjustedWidth, adjustedHeight),
             )
         }
+
         drawCircle(
             brush = Brush.radialGradient(
                 colors = listOf(Color(0xFF1FB6C9).copy(alpha = if (reduceMotion) 0.16f else 0.22f), Color.Transparent),

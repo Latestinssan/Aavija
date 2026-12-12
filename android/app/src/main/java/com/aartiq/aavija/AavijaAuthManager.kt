@@ -165,7 +165,8 @@ class AavijaAuthManager(private val context: Context) {
         }
     }
 
-    fun getGoogleSignInIntent(): Intent? {
+    private fun buildGoogleSignInClient(): GoogleSignInClient {
+        googleSignInClient?.let { return it }
         val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
         val webClientId = if (resId != 0) context.getString(resId) else null
 
@@ -176,10 +177,12 @@ class AavijaAuthManager(private val context: Context) {
             gsoBuilder.requestIdToken(webClientId)
         }
 
-        val client = GoogleSignIn.getClient(context, gsoBuilder.build())
-        googleSignInClient = client
-        return client.signInIntent
+        return GoogleSignIn.getClient(context, gsoBuilder.build()).also {
+            googleSignInClient = it
+        }
     }
+
+    fun getGoogleSignInIntent(): Intent? = buildGoogleSignInClient().signInIntent
 
     fun handleSignInResult(data: Intent?, onComplete: (Boolean, String?) -> Unit) {
         _isLoading.value = true
@@ -242,22 +245,57 @@ class AavijaAuthManager(private val context: Context) {
     }
 
     fun signOut(onComplete: (() -> Unit)? = null) {
-        // Clear offline cached prefs & avatar
+        clearLocalAuthCache()
+
+        auth.signOut()
+        buildGoogleSignInClient().signOut().addOnCompleteListener {
+            _user.value = null
+            _statusMessage.value = "Signed out."
+            onComplete?.invoke()
+        }
+    }
+
+    /**
+     * Permanently deletes the Firebase Auth account (when signed in) and clears
+     * all local auth preferences, cached avatar, and Google Sign-In grant.
+     */
+    fun deleteAccount(onComplete: (Boolean, String) -> Unit) {
+        _isLoading.value = true
+        val currentFirebaseUser = auth.currentUser
+
+        fun finishLocalCleanup(message: String, success: Boolean) {
+            clearLocalAuthCache()
+            auth.signOut()
+            runCatching { buildGoogleSignInClient().revokeAccess() }
+            _user.value = null
+            _isLoading.value = false
+            _statusMessage.value = message
+            onComplete(success, message)
+        }
+
+        if (currentFirebaseUser == null) {
+            finishLocalCleanup("Local account data deleted.", true)
+            return
+        }
+
+        currentFirebaseUser.delete().addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                finishLocalCleanup("Account and associated data permanently deleted.", true)
+            } else {
+                _isLoading.value = false
+                val msg = task.exception?.localizedMessage
+                    ?: "Please sign out and sign in again to verify your identity before deleting your account."
+                _statusMessage.value = msg
+                onComplete(false, msg)
+            }
+        }
+    }
+
+    private fun clearLocalAuthCache() {
         prefs.edit().clear().apply()
         try {
             val file = File(context.filesDir, "google_avatar.png")
             if (file.exists()) file.delete()
         } catch (_: Exception) {}
-
-        auth.signOut()
-        googleSignInClient?.signOut()?.addOnCompleteListener {
-            _user.value = null
-            _statusMessage.value = "Signed out."
-            onComplete?.invoke()
-        } ?: run {
-            _user.value = null
-            _statusMessage.value = "Signed out."
-            onComplete?.invoke()
-        }
     }
 }

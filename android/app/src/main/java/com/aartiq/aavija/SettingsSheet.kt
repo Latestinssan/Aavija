@@ -23,6 +23,23 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.CleaningServices
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -234,16 +251,12 @@ fun SettingsSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(
-                            shape = CircleShape,
-                            color = Color(0xFF00E5FF).copy(alpha = 0.15f),
-                            border = BorderStroke(1.dp, Color(0xFF00E5FF).copy(alpha = 0.35f)),
-                            modifier = Modifier.size(32.dp),
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text("⚙️", fontSize = 15.sp)
-                            }
-                        }
+                        Icon(
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(22.dp),
+                        )
                         Spacer(Modifier.width(10.dp))
                         Text(
                             text = "Settings",
@@ -281,7 +294,12 @@ fun SettingsSheet(
                         )
                     },
                     leadingIcon = {
-                        Text("🔍", fontSize = 14.sp)
+                        Icon(
+                            imageVector = Icons.Filled.Search,
+                            contentDescription = null,
+                            tint = colors.textTertiary,
+                            modifier = Modifier.size(18.dp),
+                        )
                     },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
@@ -345,7 +363,7 @@ fun SettingsSheet(
 
                     // Section 0: Google Account, Privacy & Data Deletion
                     if (matchAuthCard || matchPrivacyPolicy || matchAccountDeletionLink) {
-                        SettingsSection(title = "🔐 Account, Privacy & Data", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.Security, title = "Account, Privacy & Data", isDark = isDark) {
                             if (matchAuthCard) {
                                 if (authUser != null) {
                                     Surface(
@@ -549,7 +567,7 @@ fun SettingsSheet(
                             if (matchPrivacyPolicy) {
                                 if (matchAuthCard) Spacer(Modifier.height(10.dp))
                                 SettingsActionRow(
-                                    icon = "📜",
+                                    icon = Icons.Filled.Policy,
                                     title = "Privacy Policy",
                                     desc = "How Aavija handles local Wi-Fi, camera & optional Google Sign-In.",
                                     onClick = { openExternalUrl(context, PRIVACY_POLICY_URL) },
@@ -560,7 +578,7 @@ fun SettingsSheet(
                             if (matchAccountDeletionLink) {
                                 if (matchAuthCard || matchPrivacyPolicy) Spacer(Modifier.height(10.dp))
                                 SettingsActionRow(
-                                    icon = "🗑️",
+                                    icon = Icons.Filled.DeleteOutline,
                                     title = "Account & Data Deletion Guide",
                                     desc = "View steps to delete your Firebase account or request data removal.",
                                     onClick = { openExternalUrl(context, ACCOUNT_DELETION_URL) },
@@ -572,7 +590,7 @@ fun SettingsSheet(
 
                     // Section 1: Camera, Screen Capture & Background Lifecycle
                     if (matchAutoStop || matchScreenCapture || matchCameraLens || matchSensitivity) {
-                        SettingsSection(title = "📷 Camera, Capture & Background", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.CameraAlt, title = "Camera, Capture & Background", isDark = isDark) {
                             var needsSpacer = false
                             if (matchAutoStop) {
                                 SettingsToggleRow(
@@ -636,7 +654,7 @@ fun SettingsSheet(
 
                     // Section 2: Network & Transfers
                     if (matchAutoDiscovery || matchAutoOpenPhotos) {
-                        SettingsSection(title = "📡 Network & Transfers", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.Wifi, title = "Network & Transfers", isDark = isDark) {
                             var needsSpacer = false
                             if (matchAutoDiscovery) {
                                 SettingsToggleRow(
@@ -668,7 +686,7 @@ fun SettingsSheet(
 
                     // Section 3: Appearance & Feedback
                     if (matchTheme || matchSounds || matchHaptics || matchKeepAwake) {
-                        SettingsSection(title = "🎨 Appearance & Feedback", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.Palette, title = "Appearance & Feedback", isDark = isDark) {
                             var needsSpacer = false
                             if (matchTheme) {
                                 SettingsSegmentedRow(
@@ -734,11 +752,11 @@ fun SettingsSheet(
 
                     // Section 4: Quick Actions & Tools
                     if (matchBlackout || matchGuide || matchHelp || (onOpenGemini != null && matchAssistant)) {
-                        SettingsSection(title = "✨ Quick Actions", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.Bolt, title = "Quick Actions", isDark = isDark) {
                             var needsSpacer = false
                             if (matchBlackout) {
                                 SettingsActionRow(
-                                    icon = "🪄",
+                                    icon = Icons.Filled.Bolt,
                                     title = "Enter Magic Blackout Mode",
                                     desc = "Pitch-black screen with active gesture camera.",
                                     onClick = {
@@ -753,7 +771,7 @@ fun SettingsSheet(
                             if (matchGuide) {
                                 if (needsSpacer) Spacer(Modifier.height(10.dp))
                                 SettingsActionRow(
-                                    icon = "🎬",
+                                    icon = Icons.Filled.Movie,
                                     title = "Replay Intro",
                                     desc = "Watch the six-scene first-launch walkthrough again.",
                                     onClick = {
@@ -768,7 +786,7 @@ fun SettingsSheet(
                             if (matchHelp) {
                                 if (needsSpacer) Spacer(Modifier.height(10.dp))
                                 SettingsActionRow(
-                                    icon = "📖",
+                                    icon = Icons.AutoMirrored.Filled.MenuBook,
                                     title = "Help & Setup",
                                     desc = "Install Aavija on macOS or Windows, plus pro tips.",
                                     onClick = {
@@ -782,7 +800,7 @@ fun SettingsSheet(
                             if (onOpenGemini != null && matchAssistant) {
                                 if (needsSpacer) Spacer(Modifier.height(10.dp))
                                 SettingsActionRow(
-                                    icon = "✨",
+                                    icon = Icons.Filled.AutoAwesome,
                                     title = "Open On-Device Assistant",
                                     desc = "Check connected devices, unpair peers & review gesture help offline.",
                                     onClick = {
@@ -797,7 +815,7 @@ fun SettingsSheet(
 
                     // Section 5: Security & Storage
                     if (matchPairedDevices || matchClearCache || matchResetPairing) {
-                        SettingsSection(title = "🛡️ Security & Storage", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.Security, title = "Security & Storage", isDark = isDark) {
                             if (matchPairedDevices && pairedMacName != null) {
                                 val isWin = pairedMacName.contains("Windows", ignoreCase = true) ||
                                     pairedMacName.contains("PC", ignoreCase = true)
@@ -908,7 +926,7 @@ fun SettingsSheet(
                             if (matchClearCache) {
                                 val sizeLabel = Formatter.formatShortFileSize(context, cacheBytes)
                                 SettingsActionRow(
-                                    icon = "🧹",
+                                    icon = Icons.Filled.CleaningServices,
                                     title = "Clear Temporary Cache ($sizeLabel)",
                                     desc = cacheClearedBanner ?: "Remove cached screenshots and staged outgoing temp files.",
                                     onClick = {
@@ -923,7 +941,7 @@ fun SettingsSheet(
 
                             if (matchResetPairing) {
                                 SettingsActionRow(
-                                    icon = "🔑",
+                                    icon = Icons.Filled.Key,
                                     title = "Reset All Paired Devices",
                                     desc = "Clear all pinned TLS 1.3 certificates and pairing tokens.",
                                     onClick = { showResetPairingDialog = true },
@@ -936,7 +954,7 @@ fun SettingsSheet(
 
                     // Section 6: About & Developer Credits
                     if (matchAbout) {
-                        SettingsSection(title = "ℹ️ About Aavija", isDark = isDark) {
+                        SettingsSection(icon = Icons.Filled.Info, title = "About Aavija", isDark = isDark) {
                             val versionText = remember(context) {
                                 runCatching {
                                     val pInfo = if (android.os.Build.VERSION.SDK_INT >= 33) {
@@ -1121,6 +1139,7 @@ private fun computeTempCacheSize(context: Context): Long {
 
 @Composable
 private fun SettingsSection(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     isDark: Boolean,
     content: @Composable () -> Unit,
@@ -1132,12 +1151,21 @@ private fun SettingsSection(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = title,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (isDark) Color(0xFFCBD5E1) else Color(0xFF334155),
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (isDark) Color(0xFF6FE0F2) else Color(0xFF0284C7),
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(9.dp))
+                Text(
+                    text = title,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isDark) Color(0xFFCBD5E1) else Color(0xFF334155),
+                )
+            }
             Spacer(Modifier.height(12.dp))
             content()
         }
@@ -1246,7 +1274,7 @@ private fun SettingsToggleRow(
 
 @Composable
 private fun SettingsActionRow(
-    icon: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     desc: String,
     onClick: () -> Unit,
@@ -1261,15 +1289,12 @@ private fun SettingsActionRow(
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Surface(
-            shape = RoundedCornerShape(10.dp),
-            color = if (isDark) Color(0xFF172036) else Color(0xFFE2E8F0),
-            modifier = Modifier.size(36.dp),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(icon, fontSize = 16.sp)
-            }
-        }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = if (isDestructive) Color(0xFFEF4444) else if (isDark) Color(0xFF6FE0F2) else Color(0xFF0284C7),
+            modifier = Modifier.size(22.dp),
+        )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
