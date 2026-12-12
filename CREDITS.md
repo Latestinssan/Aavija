@@ -11,7 +11,7 @@ PREET PATEL
 MIT LICENSE
 
 **SOURCE CODE**  
-github.com/Latestinssan2/Aavija
+github.com/preert/Aavija
 
 ---
 
@@ -99,7 +99,7 @@ And everyone who builds the future of technology.
 
 આવી જા.
 
-**TWO DEVICES. ONE GESTURE.**
+**THREE PLATFORMS. ONE GESTURE.**
 
 **SHARE WITHOUT LIMITS.**
 
@@ -107,9 +107,9 @@ VERSION 1.2.3
 
 FREE · OPEN SOURCE · MIT LICENSE
 
-github.com/Latestinssan2/Aavija
+github.com/preert/Aavija
 
-aavija.vercel.app
+aavija.ponsrischool.in
 
 **CREATED BY PREET PATEL**
 

@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "name": "aavija",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/gu", "destination": "/", "permanent": true },
+    { "source": "/gu.html", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -193,7 +193,7 @@ class GeminiAssistant(
                         text = "📖 **Aavija Gestures & Connection Guide**\n\n" +
                             "• **✊ Grab Gesture**: Make a fist in front of the front camera to hold on to your current screen / file.\n" +
                             "• **🖐️ Release Gesture**: Open your palm towards the target screen to throw the held item across!\n" +
-                            "• **TLS 1.3 Wi-Fi**: Peer-to-peer over your local network — no cloud servers, zero latency.",
+                            "• **TLS 1.3 Wi-Fi**: Peer-to-peer over your local network — no cloud servers, near-instant on local Wi-Fi.",
                         quickActions = listOf(
                             GeminiAction("Check connected devices", GeminiActionType.REFRESH_DEVICES)
                         ),

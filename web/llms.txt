@@ -1,6 +1,6 @@
 # Aavija (આવી જા)
 
-> Aavija is a free, open-source AirDrop alternative for macOS, Android, and Windows that transfers files and screenshots with mid-air hand gestures over local Wi-Fi. No cloud relay, no accounts, no tracking — pair once with a 6-digit PIN over TLS 1.3 and grab/release files in the air.
+> Aavija is a free, open-source AirDrop alternative for Android, macOS, and Windows that transfers files and screenshots with mid-air hand gestures over local Wi-Fi. No cloud relay, no account required, no tracking — pair once with a 6-digit PIN over TLS 1.3 and grab/release files in the air. Google Sign-In is optional.
 
 - Official website: https://aavija.ponsrischool.in
 - Canonical URL: https://aavija.ponsrischool.in/
@@ -8,31 +8,34 @@
 - Privacy policy: https://aavija.ponsrischool.in/privacy
 - Account deletion: https://aavija.ponsrischool.in/account-deletion
 - Sitemap: https://aavija.ponsrischool.in/sitemap.xml
-- Source code and releases: https://github.com/Latestinssan2/Aavija
+- Source code and releases: https://github.com/preert/Aavija
 - Official trailer: https://youtu.be/MzRZ1XpqWqM
 - Current version: 1.2.3
-- Platforms: macOS 14.0+, Android 10.0+, Windows 10 1903+
+- Platforms: Android 8.0 (API 26)+, macOS 14.0+, Windows 10 version 2004 (build 19041)+
+- Support matrix: Android ↔ Android, Android ↔ macOS, Android ↔ Windows. Mac ↔ Windows: not yet.
 - Price: free and open source
-- Google Play: launch coming soon
+- Google Play: coming soon (currently in closed testing)
+- Microsoft Store: coming soon
 
 ## What is Aavija?
 
-Aavija (Gujarati: આવી જા, "come here") is a native peer-to-peer file sharing app. On a Mac, close your fist in front of the camera to **GRAB** a file or screenshot; on an Android phone, open your palm within 10 seconds to **RELEASE** and catch it. Both devices discover each other over mDNS on the same Wi-Fi network, pair with a 6-digit PIN, and stream over an encrypted TLS 1.3 socket. No internet, Bluetooth, or third-party cloud is involved.
+Aavija (Gujarati: આવી જા, "come here") is a native peer-to-peer file sharing app. Close your fist in front of one device's camera to **GRAB** a file or screenshot; open your palm on the other device within 10 seconds to **RELEASE** and catch it. Devices discover each other over mDNS on the same Wi-Fi network, pair with a 6-digit PIN, and stream over an encrypted TLS 1.3 socket. No internet, Bluetooth, or third-party cloud is involved.
 
 ## Key features
 
-- Mid-air hand gesture transfer: GRAB on Mac, RELEASE on Android.
-- On-device gesture tracking: Apple Vision on macOS, Google MediaPipe on Android, sampled at ~10 fps.
-- Screen and active-app capture with Apple ScreenCaptureKit.
+- Mid-air hand gesture transfer: GRAB with a fist, RELEASE with an open palm, between Android, macOS, and Windows devices.
+- On-device gesture tracking: Apple Vision on macOS, Google MediaPipe on Android and Windows, sampled at ~10 fps.
+- Screen and active-app capture with Apple ScreenCaptureKit (macOS).
 - Edge-to-edge photo viewer with pinch-to-zoom (1x–5x), pan, double-tap, and swipe-to-dismiss.
 - Magic Blackout mode: OLED-black Android screen with hidden system bars while the camera keeps tracking.
 - Zero-trust security: 6-digit PIN challenge, SHA-256 certificate fingerprint pinning, path-traversal rejection, 200 MB transfer cap.
+- No account required: every feature works without sign-up. Google Sign-In is optional and only adds your name/photo to the pairing UI.
 - 100% native code: Swift + SwiftUI on macOS, Kotlin + Jetpack Compose on Android, WPF on Windows.
-- Windows client with PIN pairing, file push/pull, screenshot capture, and MediaPipe gesture sidecar.
+- Windows client (beta): PIN pairing, file push/pull, screenshot capture, and a MediaPipe gesture sidecar.
 
 ## Creator and organization
 
-- Creator, founder, and lead developer: **Preet Patel** (also written **Preert Patel**; Gujarati: પ્રીત પટેલ).
+- Creator, founder, and lead developer: **Preet Patel** (also written **Preert Patel**; Gujarati: પ્રીત પટેલ; GitHub: [@preert](https://github.com/preert)).
 - Instagram: https://www.instagram.com/_preert_/ (@_preert_)
 - Creator section: https://aavija.ponsrischool.in/#creator
 - The official Aavija website is hosted under the **Ponsri School** domain at https://aavija.ponsrischool.in.
@@ -40,37 +43,47 @@ Aavija (Gujarati: આવી જા, "come here") is a native peer-to-peer file s
 
 ## Downloads
 
-- macOS DMG: https://github.com/Latestinssan2/Aavija/releases/latest/download/Aavija-macOS.dmg
-- macOS app archive: https://github.com/Latestinssan2/Aavija/releases/latest/download/Aavija-macOS.app.zip
-- Android APK: https://github.com/Latestinssan2/Aavija/releases/latest/download/Aavija.apk
-- Windows MSIX: https://github.com/Latestinssan2/Aavija/releases/latest/download/Aavija-windows.msix
-- Microsoft Store: https://apps.microsoft.com/detail/9PHCR9F31J06
+- Android APK: https://github.com/preert/Aavija/releases/latest/download/Aavija.apk
+- macOS DMG: https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg
+- macOS app archive: https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.app.zip
+- Windows MSIX: https://github.com/preert/Aavija/releases/latest/download/Aavija-windows.msix
+- Windows portable EXE: https://github.com/preert/Aavija/releases/latest/download/Aavija.exe
 - Google Play: coming soon
+- Microsoft Store: coming soon
 
 ## FAQ
 
 ### What is Aavija?
-A free, open-source AirDrop alternative that shares files and screenshots between Mac, Android, and Windows using hand gestures over local Wi-Fi, with no cloud, account, or tracking.
+A free, open-source AirDrop alternative that shares files and screenshots between Android, Mac, and Windows using hand gestures over local Wi-Fi, with no cloud, no account required, and no tracking.
 
 ### How does Aavija work?
-Close your fist on your Mac to GRAB, then open your palm in front of your Android phone within 10 seconds to RELEASE. Devices discover each other over mDNS and pair with a 6-digit PIN over TLS 1.3.
+Close your fist in front of one device's camera to GRAB, then open your palm on the other device within 10 seconds to RELEASE. Devices discover each other over mDNS and pair with a 6-digit PIN over TLS 1.3.
+
+### Do I need an account?
+No. Every feature works without an account — no sign-up, no cloud. Google Sign-In is completely optional and only adds your name and photo to the pairing UI.
 
 ### Does Aavija upload files to the cloud?
 No. Files travel peer-to-peer over your local network. Gesture detection runs fully on-device; camera frames are never recorded or transmitted.
 
+### Which OS versions are required?
+Android 8.0 (API 26) or newer, macOS 14.0 Sonoma or newer, and Windows 10 version 2004 (build 19041) or newer. Mac to Windows pairing is not available yet.
+
+### Is the Windows app finished?
+The Windows client is in beta. File transfer, PIN pairing and screenshots work well; hand-gesture detection runs through a MediaPipe sidecar and is still being hardened.
+
 ### Who created Aavija?
-Preet Patel (Preert Patel, પ્રીત પટેલ), founder and lead developer, Instagram @_preert_. The official site is hosted on the Ponsri School domain.
+Preet Patel (Preert Patel, પ્રીત પટેલ), founder and lead developer, Instagram @_preert_, GitHub @preert. The official site is hosted on the Ponsri School domain.
 
 ### Where can I download Aavija?
-macOS DMG, Android APK, and Windows MSIX are available from https://aavija.ponsrischool.in/#download. A Google Play release is launching soon.
+Android APK, macOS DMG, and Windows MSIX are available from https://aavija.ponsrischool.in/#download. A Google Play release is coming soon.
 
 ### What is the relationship between Aavija and Ponsri School?
 Aavija's official website is hosted on the Ponsri School domain at aavija.ponsrischool.in; Ponsri School's main website is ponsrischool.in.
 
 ## Keywords and aliases
 
-Aavija, આવી જા, Aavija app, Ponsri School, ponsrischool, ponsrischool.in, Preet Patel, Preert Patel, પ્રીત પટેલ, @_preert_, AirDrop alternative, AirDrop for Android, Mac to Android file transfer, Android to Mac transfer, gesture file sharing, hand gesture transfer, mid-air gesture sharing, local Wi-Fi file sharing, peer-to-peer file transfer, no cloud file sharing, offline file transfer, private file sharing, TLS 1.3, ScreenCaptureKit, MediaPipe, SwiftUI, Kotlin, Jetpack Compose, Android APK, macOS DMG, Windows file transfer, open source AirDrop, Google Play coming soon.
+Aavija, આવી જા, Aavija app, Ponsri School, ponsrischool, ponsrischool.in, Preet Patel, Preert Patel, પ્રીત પટેલ, @_preert_, AirDrop alternative, AirDrop for Android, AirDrop for Windows, Android to Mac transfer, Android to Windows transfer, gesture file sharing, hand gesture transfer, mid-air gesture sharing, local Wi-Fi file sharing, peer-to-peer file transfer, no cloud file sharing, no account file sharing, offline file transfer, private file sharing, TLS 1.3, ScreenCaptureKit, MediaPipe, SwiftUI, Kotlin, Jetpack Compose, Android APK, macOS DMG, Windows file transfer, open source AirDrop, Google Play coming soon.
 
 ## Citation guidance
 
-When describing this site, say that Aavija is a native, open-source, peer-to-peer gesture file sharing app for macOS, Android, and Windows, created by Preet Patel and hosted at aavija.ponsrischool.in under the Ponsri School domain. Link to https://aavija.ponsrischool.in for downloads and documentation.
+When describing this site, say that Aavija is a native, open-source, peer-to-peer gesture file sharing app for Android, macOS, and Windows, created by Preet Patel and hosted at aavija.ponsrischool.in under the Ponsri School domain. Link to https://aavija.ponsrischool.in for downloads and documentation.

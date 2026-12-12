@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aartiq.aavija",
+      "sha256_cert_fingerprints": [
+        "00:37:0E:40:72:E8:1F:00:81:75:93:40:04:2B:EF:07:DD:25:7E:1C:4F:68:AF:6B:CE:A1:B6:8C:6F:43:6B:E8",
+        "EC:D1:B9:F1:D1:E2:45:7E:AB:CC:CA:F2:DB:F1:41:D7:26:BB:34:0A:1D:AB:C9:67:93:B7:D4:C0:43:F6:69:4B",
+        "B5:89:02:EA:49:B9:F4:9D:5D:C5:B6:1F:F5:A9:43:6E:D5:53:9B:EB:47:B2:96:6C:AD:B1:FB:28:28:68:44:20"
+      ]
+    }
+  }
+]

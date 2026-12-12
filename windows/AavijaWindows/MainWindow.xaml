@@ -343,7 +343,7 @@
                       </Grid.ColumnDefinitions>
                       <StackPanel>
                         <TextBlock Text="Welcome to Aavija on Windows" FontSize="16" FontWeight="SemiBold" />
-                        <TextBlock Text="Share photos, files, and screenshots to your phone over your Wi-Fi. No cables, no cloud, no accounts." FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,10" TextWrapping="Wrap" />
+                        <TextBlock Text="Share photos, files, and screenshots to your phone over your Wi-Fi. No cables, no cloud, no account required." FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,10" TextWrapping="Wrap" />
                         <WrapPanel>
                           <Border Background="#0B1B2E" BorderBrush="#1E3A5F" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,8,8">
                             <TextBlock Text="1. Open Aavija on your phone" FontSize="11.5" Foreground="#CBD5E1" />
@@ -929,7 +929,7 @@
                     </Grid>
                   </Border>
                   <TextBlock Text="Setup Guide" FontSize="21" FontWeight="Bold" Margin="0,0,0,2" />
-                  <TextBlock Text="Get sharing in under a minute. No cables, no accounts, no technical setup." FontSize="12.5" Foreground="#94A3B8" Margin="0,0,0,16" TextWrapping="Wrap" />
+                  <TextBlock Text="Get sharing in under a minute. No cables, no account required, no technical setup." FontSize="12.5" Foreground="#94A3B8" Margin="0,0,0,16" TextWrapping="Wrap" />
 
                   <Border Style="{StaticResource GlassCardStyle}" Margin="0,0,0,14">
                     <StackPanel>
