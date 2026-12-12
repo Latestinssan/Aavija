@@ -1,37 +1,45 @@
-# આવી જા (Aavija) — Gesture AirDrop
+# આવી જા (Aavija) — AirDrop for everyone
 
-![Downloads](https://img.shields.io/github/downloads/Latestinssan2/Aavija/total?label=downloads)
-
-> **Grab a file in mid-air on your Mac, release it on your phone**  
-> Zero cloud relay • Sub-millisecond peer-to-peer • TLS 1.3 encrypted • 100% Native
-
+> **Grab a file in mid-air, release it on another device**  
+> Android, Windows and Mac • No cloud, no account required • Just a hand gesture  
+> Local Wi-Fi only • TLS 1.3 encrypted • 100% native (Windows gesture beta uses a MediaPipe sidecar)
 
 ![Watch Aavija Official Trailer](https://github.com/user-attachments/assets/390487fc-335b-4fd6-9ea3-96696d007185)
 
 **[Watch the Official Trailer on YouTube](https://youtu.be/MzRZ1XpqWqM)**
 
-
-
 ---
 
-## 📦 Downloads (v1.2.0)
+## 📦 Downloads (v1.2.3)
 
 | Platform | Format | Download Link | Requirements |
 | :--- | :--- | :--- | :--- |
-| **macOS** (Apple Silicon / Intel) | `.dmg` | [Download Aavija-macOS.dmg](https://github.com/Latestinssan2/Aavija/releases/download/v1.2.0/Aavija-macOS.dmg) | macOS 14.0 Sonoma or later |
-| **macOS** (Archive) | `.app.zip` | [Download Aavija-macOS.app.zip](https://github.com/Latestinssan2/Aavija/releases/download/v1.2.0/Aavija-macOS.app.zip) | macOS 14.0 Sonoma or later |
-| **Android** | `.apk` | [Download Aavija.apk](https://github.com/Latestinssan2/Aavija/releases/download/v1.2.0/Aavija.apk) | Android 10.0 (API 29) or later |
-| **Windows** | `.msix` / `.exe` | [Microsoft Store](https://apps.microsoft.com/detail/9PHCR9F31J06) · [Download .msix](https://github.com/Latestinssan2/Aavija/releases/download/v1.2.0/Aavija-windows.msix) | Windows 10 1903 or later |
+| **Android** | `.apk` | [Download Aavija.apk](https://github.com/preert/Aavija/releases/latest/download/Aavija.apk) | Android 8.0 (API 26) or later |
+| **macOS** (Apple Silicon / Intel) | `.dmg` | [Download Aavija-macOS.dmg](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg) | macOS 14.0 Sonoma or later |
+| **macOS** (Archive) | `.app.zip` | [Download Aavija-macOS.app.zip](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.app.zip) | macOS 14.0 Sonoma or later |
+| **Windows** | `.msix` / `.exe` | [Download .msix](https://github.com/preert/Aavija/releases/latest/download/Aavija-windows.msix) · [Download .exe](https://github.com/preert/Aavija/releases/latest/download/Aavija.exe) | Windows 10 version 2004 (build 19041) or later |
+| **Google Play** | — | Coming soon (closed testing) | — |
+| **Microsoft Store** | — | Coming soon | — |
+
+## 🤝 Support matrix
+
+| | Android | macOS | Windows |
+| :--- | :---: | :---: | :---: |
+| **Android** | ✅ | ✅ | ✅ |
+| **macOS** | ✅ | — | ⏳ not yet |
+| **Windows** | ✅ | ⏳ not yet | — |
+
+Everything happens directly over your local Wi-Fi network — files never touch a server.
 
 ---
 
 ## ✨ Features
 
 - **Mid-Air Hand Gestures**:
-  - **GRAB**: Close your fist in front of your Mac or phone camera to hold a file or screenshot.
+  - **GRAB**: Close your fist in front of one device's camera to hold a file or screenshot.
   - **RELEASE**: Open your palm on the other device within 10 seconds to catch and save it.
-  - On-device computer vision (Apple Vision framework on macOS; Google MediaPipe on Android) sampling at 10 fps. Camera runs only while Gesture mode is active. No frames are ever recorded or transmitted.
-- **Screen & Active App Sharing**:
+  - On-device computer vision (Apple Vision framework on macOS; Google MediaPipe on Android and Windows) sampling at 10 fps. Camera runs only while Gesture mode is active. No frames are ever recorded or transmitted.
+- **Screen & Active App Sharing** (macOS):
   - **Entire Screen**: Capture your full desktop display.
   - **Active App**: Isolate and capture only the frontmost active window with Retina resolution using ScreenCaptureKit.
 - **Edge-to-Edge Fluid Photo Viewer**:
@@ -51,6 +59,8 @@
   - TLS 1.3 self-signed certificates with SHA-256 fingerprint pinning.
   - Path traversal protection (writes strictly inside `Downloads/Aavija` / `GestureShare`).
   - 200 MB maximum transfer limit per payload.
+- **Optional Google Sign-In**:
+  - Every feature works with no account. Sign-in is only there if you want your name/photo shown in the pairing UI.
 - **Audio & Visual Feedback**:
   - Shutter + chime sound on capture.
   - Notch Eye HUD near the MacBook notch closing on GRAB and opening on RELEASE.
@@ -68,7 +78,11 @@ Aavija/
 │   │   ├── PhotoViewer.kt         # Edge-to-edge pinch-to-zoom viewer
 │   │   ├── GestureCamera.kt       # MediaPipe HandLandmarker & CameraX
 │   │   ├── BonjourAdvertiser.kt   # Local NsdManager server & TLS socket
-│   │   └── MacDiscovery.kt        # mDNS browser for macOS services
+│   │   ├── PeerDiscovery.kt       # mDNS discovery of Mac/Windows peers
+│   │   ├── PeerConnector.kt       # TLS client for outgoing transfers
+│   │   ├── FileTransfer.kt        # File/screenshot framing (200 MB cap)
+│   │   ├── PairingCrypto.kt       # 6-digit PIN challenge-response
+│   │   └── AavijaAuthManager.kt   # Optional Google Sign-In
 │   └── app/build.gradle.kts
 ├── mac/                     # Native macOS App (Swift + SwiftUI)
 │   ├── Aavija/
@@ -77,18 +91,36 @@ Aavija/
 │   │   ├── GestureEyeHUD.swift    # Notch Eye HUD overlay
 │   │   ├── MacScreenshot.swift    # ScreenCaptureKit (Screen & Active App)
 │   │   ├── HandCamera.swift       # AVFoundation + Apple Vision tracking
+│   │   ├── GestureMatcher.swift   # GRAB/RELEASE match window
+│   │   ├── Browser.swift          # mDNS browser for phone services
 │   │   ├── Connector.swift        # TLS client & pairing state machine
-│   │   └── MacAdvertiser.swift    # mDNS announcement via DNSServiceRegister
+│   │   └── FileReceiver.swift     # Inbound file handling
 │   └── project.yml                # XcodeGen specification
-└── web/                     # Official Website (HTML5, Tailwind CSS, Vercel)
-    ├── index.html                 # Animated landing page with live simulator
-    ├── logo-wide.png              # Wide brand wordmark
-    └── vercel.json                # Vercel deployment configuration
+├── windows/                 # Native Windows App (WPF / C#)
+│   ├── AavijaWindows/
+│   │   ├── MainWindow.xaml        # UI, Devices & Pair, drag & drop
+│   │   └── Core/                  # DesktopListener, PhoneDiscovery,
+│   │                              # GestureController, PairingCrypto, TLS
+│   ├── mediapipe_sidecar/         # Python hand-tracking sidecar (beta)
+│   ├── native_hand_tracker/       # Native C++ MediaPipe tracker (WIP)
+│   ├── AavijaWindows.Tests/       # Unit tests
+│   └── publish/                   # win-x64 / win-arm64 publish output
+├── web/                     # Official Website (HTML5, Tailwind CSS, Vercel)
+│   ├── index.html                 # Animated landing page (Gujarati + English)
+│   ├── privacy.html               # Privacy policy
+│   ├── account-deletion.html      # Account deletion request page
+│   ├── docs.html                  # Protocol & security docs
+│   ├── llms.txt                   # LLM-oriented site summary
+│   └── vercel.json                # Vercel deployment configuration
+├── fastlane/                # Google Play metadata (9 locales)
+├── docs/                    # Play Store release guides, protocol docs
+├── tools/                   # Play publishing & screenshot scripts
+└── .github/workflows/       # CI: build + GitHub release
 ```
 
 ---
 
-##  Building From Source
+## Building From Source
 
 ### Android (APK)
 ```bash
@@ -105,11 +137,18 @@ xcodegen generate --spec project.yml
 xcodebuild -project Aavija.xcodeproj -scheme Aavija -configuration Debug build
 ```
 
+### Windows (.exe / .msix)
+```powershell
+cd windows\AavijaWindows
+dotnet publish -c Release -r win-x64 --self-contained true -p:EnableWindowsTargeting=true -o ..\publish\win-x64
+```
+See [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for install, shortcuts, tray and firewall notes.
+
 ---
 
 ## Developer & Credits
 
-Developed and maintained by **Latestinssan**.
-- GitHub: [Latestinssan (@Latestinssan2)](https://github.com/Latestinssan2)
+Developed and maintained by **Preet Patel ([@preert](https://github.com/preert))**.
+- GitHub: [preert/Aavija](https://github.com/preert/Aavija)
 
 Licensed under the MIT License.
