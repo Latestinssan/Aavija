@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aavija — Demo Scenes (local only)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            gujarati: ['"Noto Sans Gujarati"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Noto Sans Gujarati"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', '"Noto Sans Gujarati"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cyan: '#00E5FF',
+              blue: '#0066FF',
+              purple: '#7C4DFF',
+              dark: '#080B11',
+              card: '#0F1623',
+              border: 'rgba(255, 255, 255, 0.08)',
+            }
+          },
+          animation: {
+            'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            glowPulse: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="scenes.css">
+</head>
+<body class="selection:bg-cyan-500/20 selection:text-cyan-300 relative min-h-screen">
+  <div id="stage">
+
+
+  <!-- Interactive Canvas Particle Field -->
+  <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="fixed top-[-10%] left-[20%] w-[550px] h-[550px] rounded-full bg-cyan-600/15 blur-[120px] pointer-events-none animate-glow-pulse z-0"></div>
+  <div class="fixed top-[40%] right-[-10%] w-[600px] h-[600px] rounded-full bg-purple-600/15 blur-[140px] pointer-events-none animate-glow-pulse z-0" style="animation-delay: 2s;"></div>
+
+  <!-- Header Navigation: Wide Logo with NO border -->
+  <header class="site-header relative z-50 max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 group">
+      <!-- Wide Aavija logo without any borders or bounding box -->
+      <img src="logo-wide-header.png" alt="Aavija Logo" class="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+      <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono font-medium">v1.2.3</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+      <a href="#trailer" class="hover:text-cyan-400 transition-colors" data-i18n="nav_trailer">ટ્રેલર</a>
+      <a href="#demo" class="hover:text-cyan-400 transition-colors" data-i18n="nav_demo">લાઇવ ડેમો</a>
+      <a href="#features" class="hover:text-cyan-400 transition-colors" data-i18n="nav_features">ખાસિયતો</a>
+      <a href="#compare" class="hover:text-cyan-400 transition-colors" data-i18n="nav_compare">તુલના</a>
+      <a href="#architecture" class="hover:text-cyan-400 transition-colors" data-i18n="nav_how">કાર્યપદ્ધતિ</a>
+      <a href="#creator" class="hover:text-cyan-400 transition-colors" data-i18n="nav_creator">નિર્માતા</a>
+      <a href="#faq" class="hover:text-cyan-400 transition-colors" data-i18n="nav_faq">FAQ</a>
+      <a href="#download" class="hover:text-cyan-400 transition-colors" data-i18n="nav_download">ડાઉનલોડ</a>
+    </nav>
+
+    <!-- Language Switcher & Instagram Profile Action (No GitHub Link) -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center p-1 rounded-xl bg-slate-900 border border-white/10 text-xs font-bold">
+        <button id="langGu" onclick="setLanguage('gu')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 transition-all">ગુજરાતી</button>
+        <button id="langEn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all">English</button>
+      </div>
+
+      <a href="https://www.instagram.com/_preert_/" target="_blank" rel="noopener" class="hidden sm:flex px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500/20 to-purple-500/20 hover:from-pink-500/30 hover:to-purple-500/30 border border-pink-500/30 text-xs font-bold text-pink-300 items-center gap-2 transition-all">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        @_preert_
+      </a>
+
+      <a href="#download" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/25 transition-all" data-i18n="btn_install">
+        ઇન્સ્ટોલ કરો
+      </a>
+    </div>
+  </header>
+
+  <main>
+  <!-- Hero Section -->
+  <section id="top" class="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-20 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-semibold mb-6">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+      <span data-i18n="hero_pill">લોકલ વાઇ-ફાઇ પર હાથના ઇશારે ફાઇલ શેરિંગ</span>
+    </div>
+
+    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight max-w-5xl mx-auto leading-[1.12] mb-6">
+      <span data-i18n="hero_title_1">એપલ વગર એરડ્રોપ.</span><br>
+      <span class="custom-gradient-text" data-i18n="hero_title_2">Android, Windows અને Mac વચ્ચે હવામાં જાદુ.</span>
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-300 font-medium leading-relaxed mb-10" data-i18n="hero_subtitle">
+      હવામાં પકડો, બીજા ડિવાઇસમાં છોડો — Android, Windows અને Mac. કોઈ ક્લાઉડ નહીં, એકાઉન્ટ ફરજિયાત નહીં, માત્ર હાથનો ઇશારો. લોકલ વાઇ-ફાઇ પર, TLS 1.3 સાથે.
+    </p>
+
+    <!-- Hero CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-6">
+      <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:brightness-110 text-slate-950 font-display font-bold text-base flex items-center justify-center gap-3 shadow-xl shadow-cyan-500/30 transition-all transform hover:-translate-y-0.5">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.85c.67-.82 1.13-1.96 1-3.1-.98.04-2.16.66-2.85 1.47-.6.7-1.13 1.83-.99 2.94 1.1.09 2.18-.54 2.84-1.31z"/></svg>
+        <span data-i18n="btn_mac_download">મેક માટે ડાઉનલોડ (.DMG)</span>
+      </a>
+      <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija.apk" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-white font-display font-bold text-base flex items-center justify-center gap-3 shadow-lg transition-all transform hover:-translate-y-0.5">
+        <svg class="w-5 h-5 fill-current text-emerald-400" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5896 8.3546 13.8565 8 12 8s-3.5896.3546-5.1368.9507L4.8409 5.4477a.416.416 0 00-.5676-.1521.416.416 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+        <span data-i18n="btn_android_download">એન્ડ્રોઇડ APK (.APK)</span>
+      </a>
+    </div>
+
+    <!-- Google Play coming soon -->
+    <div class="flex justify-center mb-16">
+      <a href="#download" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-bold transition-all">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.4.2-.6.6-.6 1.1v18.2c0 .5.2.9.6 1.1l10.3-10.2L3.6 1.8zm11.5 8.8l2.8-2.8-10-5.7 7.2 8.5zm0 2.8L7.9 20l10-5.7-2.8-2.8-.5.5-1.5 1.5 1.5 1.5.5.4zm4.5-3.1l-2.6-1.5-1.6 1.6 1.6 1.6 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg>
+        <span data-i18n="play_soon">Google Play પર ટૂંક સમયમાં • Launching soon on Google Play</span>
+      </a>
+    </div>
+
+    <!-- Live Interactive Transfer Demo Mockup -->
+    <div id="demo" class="max-w-5xl mx-auto relative">
+      <div class="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden shadow-2xl border border-white/10">
+
+        <!-- Top Status Bar of Simulation -->
+        <div class="flex flex-col sm:flex-row items-center justify-between pb-6 border-b border-white/5 mb-8 gap-4">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-semibold text-slate-300" data-i18n="sim_status">લાઇવ સિમ્યુલેશન: લોકલ વાઇ-ફાઇ (192.168.1.0/24)</span>
+          </div>
+          <button id="simBtn" onclick="runSimulation()" class="px-5 py-2 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition-all shadow-md">
+            ✨ <span data-i18n="sim_btn">હાથના ઇશારાનું સિમ્યુલેશન જુઓ</span>
+          </button>
+        </div>
+
+        <!-- Devices Layout: Mac Menu Bar on Left, Android Phone on Right -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+          <!-- Left: Mac Menu Bar & Notch HUD -->
+          <div class="text-left bg-slate-950/80 rounded-2xl p-6 border border-slate-800 relative">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                <span class="text-xs font-mono text-slate-400 ml-2">MacBook Pro (macOS)</span>
+              </div>
+              <span id="macStateBadge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">શાંત (Idle)</span>
+            </div>
+
+            <!-- Notch Eye HUD Mockup -->
+            <div class="h-28 rounded-xl bg-slate-900/90 border border-white/5 p-4 flex flex-col items-center justify-center relative overflow-hidden">
+              <div id="notchEye" class="w-16 h-8 rounded-full border-2 border-cyan-400/80 bg-cyan-950/50 flex items-center justify-center transition-all duration-300">
+                <div id="eyePupil" class="w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_12px_#00E5FF] transition-all"></div>
+              </div>
+              <p id="macGujaratiText" class="mt-2 text-sm font-black text-cyan-400 tracking-wider">આવી જા (તૈયાર)</p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+              <span>જેસ્ચર મોડ: <b class="text-emerald-400">ચાલુ</b></span>
+              <span>ટાર્ગેટ: <b class="text-white">Active App</b></span>
+            </div>
+          </div>
+
+          <!-- Right: Samsung Galaxy Phone Mockup -->
+          <div class="text-left bg-slate-950/80 rounded-2xl p-6 border border-slate-800 relative">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-400">Samsung Galaxy (Android)</span>
+              </div>
+              <span id="phoneStateBadge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">જોડાયેલ ✓ (Paired)</span>
+            </div>
+
+            <!-- Phone Screen Fullscreen Preview -->
+            <div id="phoneScreen" class="h-44 rounded-xl bg-black border border-white/10 relative overflow-hidden flex flex-col items-center justify-center p-3 transition-all duration-500">
+              <div id="phoneWaiting" class="text-center text-slate-500 text-xs">
+                <p class="text-2xl mb-1">🖐</p>
+                <p data-i18n="sim_phone_wait">હાથ ખોલવાના ઇશારાની રાહ…</p>
+              </div>
+
+              <!-- Unfolded Screenshot Mockup (hidden initially) -->
+              <div id="phoneScreenshot" class="absolute inset-0 bg-slate-900 hidden flex-col items-center justify-between p-3 scale-90 opacity-0 transition-all duration-500">
+                <!-- Top Badge -->
+                <div class="px-3 py-1 rounded-full bg-black/70 border border-white/20 text-xs font-black text-white">
+                  આવતું છે ✨
+                </div>
+
+                <!-- Fake screenshot content -->
+                <div class="w-full h-20 rounded-lg bg-gradient-to-br from-indigo-950 via-slate-900 to-cyan-950 border border-cyan-500/30 flex items-center justify-center text-[10px] text-cyan-300 font-mono">
+                  [ Xcode — Active App Screenshot ]
+                </div>
+
+                <!-- Bottom Action Floating Buttons -->
+                <div class="flex gap-2 w-full">
+                  <div class="flex-1 py-1.5 rounded-lg bg-white text-slate-950 font-bold text-[10px] text-center" data-i18n="sim_photos_btn">ફોટોઝમાં ખોલો</div>
+                  <div class="px-3 py-1.5 rounded-lg bg-white/15 text-white font-semibold text-[10px] text-center" data-i18n="sim_done_btn">પૂર્ણ</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+              <span>સ્થિતિ: <b class="text-cyan-400">પિંચ અને ઝૂમ ઉપલબ્ધ</b></span>
+              <span>સ્થળ: <b class="text-slate-300">Downloads/Aavija</b></span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Trailer Section -->
+  <section id="trailer" class="relative z-10 max-w-5xl mx-auto px-6 py-16">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span data-i18n="trailer_pill">વિડિઓ ડેમો • OFFICIAL TRAILER</span>
+      </div>
+      <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4 text-white" data-i18n="trailer_title">
+        Aavija ને કાર્ય કરતાં જુઓ
+      </h2>
+      <p class="text-slate-400 font-medium text-base sm:text-lg" data-i18n="trailer_sub">
+        કેવી રીતે ફક્ત હવામાં હાથ હલાવીને Android, Windows અને Mac વચ્ચે ફાઇલો પળવારમાં આવે અને જાય છે તે જુઓ.
+      </p>
+    </div>
+
+    <!-- Video Card Container with Glowing Aurora Border -->
+    <div class="glass-card rounded-3xl p-3 sm:p-5 relative overflow-hidden shadow-2xl border border-cyan-500/30">
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-white/10 shadow-inner">
+        <iframe 
+          class="w-full h-full absolute inset-0"
+          src="https://www.youtube-nocookie.com/embed/MzRZ1XpqWqM?rel=0&modestbranding=1" 
+          title="Aavija — Gesture AirDrop Official Trailer" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4 text-white" data-i18n="feat_heading">
+        ઝડપ અને ગોપનીયતા માટે નિર્મિત.
+      </h2>
+      <p class="text-slate-400 font-medium text-base sm:text-lg" data-i18n="feat_sub">
+        એકાઉન્ટ ફરજિયાત નહીં, બ્લૂટૂથની માથાકૂટ નહીં, અને કોઈ ક્લાઉડ ટ્રેકિંગ નહીં. માત્ર તમારા નેટિવ હાર્ડવેર પર ચાલતો કોડ.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1: Gesture Control -->
+      <div class="glass-card rounded-3xl p-8 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl mb-6">
+          ✊
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="feat_1_title">હવામાં હાથના ઇશારા (Gestures)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat_1_desc">
+          મેક પર Apple Vision અને Android તેમજ Windows પર Google MediaPipe વડે ૧૦ fps પર હાથ ટ્રેક થાય છે. મુઠ્ઠી વાળીને GRAB કરો અને હથેળી ખોલીને RELEASE કરો.
+        </p>
+      </div>
+
+      <!-- Card 2: Screen & Active App Capture -->
+      <div class="glass-card rounded-3xl p-8 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-2xl mb-6">
+          🖥️
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="feat_2_title">સ્ક્રીન અથવા સક્રિય એપ શેરિંગ</h3>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat_2_desc">
+          Apple ના ScreenCaptureKit દ્વારા સંચાલિત. આખી 5K સ્ક્રીન અથવા તમે જે એપ વાપરી રહ્યાં છો તેની જ વિન્ડો ક્ષણવારમાં કેપ્ચર કરો.
+        </p>
+      </div>
+
+      <!-- Card 3: Magic Blackout Mode -->
+      <div class="glass-card rounded-3xl p-8 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-2xl mb-6">
+          🪄
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="feat_3_title">મેજિક બ્લેકઆઉટ સ્ક્રીન</h3>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat_3_desc">
+          વીડિયો ડેમોસ્ટ્રેશન માટે ફોનની સ્ક્રીન સંપૂર્ણ OLED કાળી થઈ જાય છે અને સ્ટેટસ બાર છુપાઈ જાય છે, જ્યારે કેમેરા બેકગ્રાઉન્ડમાં સક્રિય રહે છે.
+        </p>
+      </div>
+
+      <!-- Card 4: Pinch & Zoom Viewer -->
+      <div class="glass-card rounded-3xl p-8 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-2xl mb-6">
+          🔍
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="feat_4_title">બોર્ડરલેસ પિંચ અને ઝૂમ વ્યુઅર</h3>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat_4_desc">
+          બોર્ડર કે ગ્લો વગર સંપૂર્ણ સ્ક્રીન પર ફોટો ખૂલે છે. મલ્ટિ-ટચ પિંચ વડે ૧x થી ૫x ઝૂમ કરો, પેન કરો અને નીચે સ્વાઇપ કરીને બંધ કરો.
+        </p>
+      </div>
+
+      <!-- Card 5: Security & Crypto -->
+      <div class="glass-card rounded-3xl p-8 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl mb-6">
+          🔒
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="feat_5_title">ઝીરો-ટ્રસ્ટ TLS 1.3 સુરક્ષા</h3>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat_5_desc">
+          ૬ અંકનો પિન ચેલેન્જ, સર્ટિફિકેટ SHA-256 ફિંગરપ્રિન્ટ પિનિંગ, પાથ-ટ્રાવર્સલ અસ્વીકાર અને કડક ૨૦૦ MB ની સાઈઝ મર્યાદા.
+        </p>
+      </div>
+
+      <!-- Card 6: Zero Dependencies -->
+      <div class="glass-card rounded-3xl p-8 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-2xl mb-6">
+          ⚡
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="feat_6_title">૧૦૦% શુદ્ધ નેટિવ કોડ</h3>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat_6_desc">
+          macOS માટે શુદ્ધ Swift + SwiftUI, Android માટે નેટિવ Kotlin + Jetpack Compose અને Windows માટે નેટિવ C# WPF. કોઈ Flutter કે Electron નો ભાર નહીં. (Windows નું ગેસ્ચર ડિટેક્શન બીટામાં MediaPipe સાઇડકાર વાપરે છે.)
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section id="compare" class="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4 text-white" data-i18n="cmp_heading">
+        Aavija અને બીજા શેરિંગ એપ્સમાં શું તફાવત?
+      </h2>
+      <p class="text-slate-400 font-medium text-base sm:text-lg" data-i18n="cmp_sub">
+        અહીંના દરેક દાવા ફક્ત Aavija વિશે છે. બીજી સેવાઓ વિશેના ખાના તેમની સાર્વજનિક રીતો પર આધારિત છે — અમે કોઈની નિંદા કરતા નથી.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto overflow-x-auto glass-card rounded-3xl border border-white/10">
+      <table class="w-full text-sm min-w-[640px]">
+        <thead>
+          <tr class="border-b border-white/10 text-left">
+            <th class="p-4 text-slate-400 font-semibold" data-i18n="cmp_col_feature">લાક્ષણિકતા</th>
+            <th class="p-4 text-cyan-300 font-black text-center">Aavija</th>
+            <th class="p-4 text-slate-300 font-bold text-center">AirDrop</th>
+            <th class="p-4 text-slate-300 font-bold text-center">Quick Share</th>
+            <th class="p-4 text-slate-300 font-bold text-center">LocalSend</th>
+          </tr>
+        </thead>
+        <tbody class="text-slate-300" data-i18n="cmp_rows">
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">હાથના ઇશારે GRAB / RELEASE ટ્રાન્સફર</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">Android + Windows + macOS એક જ એપમાં</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅ <span class="text-[11px] text-slate-400 font-normal">(Mac↔Windows ટૂંક સમયમાં)</span></td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">એકાઉન્ટ વગર વાપરી શકાય</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">ક્લાઉડ વગર, સીધું પીઅર-ટુ-પીઅર</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">TLS 1.3 + સર્ટિફિકેટ ફિંગરપ્રિન્ટ પિનિંગ</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">ઓપન સોર્સ (MIT)</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold">ગુજરાતી UI</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="max-w-4xl mx-auto mt-4 text-xs text-slate-500 text-center" data-i18n="cmp_note">
+      ✅ = ઉપલબ્ધ • ❌ = ઉપલબ્ધ નહીં • — = Aavija આ વિશે કોઈ દાવો કરતું નથી. AirDrop Apple ડિવાઇસ માટે, Quick Share Google/Android ઇકોસિસ્ટમ માટે અને LocalSend એક ઓપન-સોર્સ બહુ-પ્લેટફોર્મ એપ છે.
+    </p>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="architecture" class="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4 text-white" data-i18n="arch_heading">
+        હાથના ઇશારાનું બ્રિજ કેવી રીતે કાર્ય કરે છે?
+      </h2>
+      <p class="text-slate-400 font-medium text-base sm:text-lg" data-i18n="arch_sub">
+        mDNS અને એન્ક્રિપ્ટેડ સોકેટ્સ દ્વારા બંને ઉપકરણો વચ્ચે તાલમેલ.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+      <div class="p-6 rounded-2xl bg-slate-950/60 border border-white/5">
+        <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 font-bold mx-auto mb-4 flex items-center justify-center text-sm">૧</div>
+        <h4 class="font-bold text-white mb-1" data-i18n="step_1_title">બોન્જૂર ડિસ્કવરી</h4>
+        <p class="text-xs text-slate-400" data-i18n="step_1_desc">Android, Windows અને Mac એકબીજાને લોકલ વાઇ-ફાઇ પર શોધે છે. ૬ અંકના PIN થી જોડાણ.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-950/60 border border-white/5">
+        <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 font-bold mx-auto mb-4 flex items-center justify-center text-sm">૨</div>
+        <h4 class="font-bold text-white mb-1" data-i18n="step_2_title">GRAB ✊</h4>
+        <p class="text-xs text-slate-400" data-i18n="step_2_desc">એક ડિવાઇસના કેમેરા સામે મુઠ્ઠી વાળો — ફાઇલ અથવા સ્ક્રીનશોટ પકડાય છે.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-950/60 border border-white/5">
+        <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 font-bold mx-auto mb-4 flex items-center justify-center text-sm">૩</div>
+        <h4 class="font-bold text-white mb-1" data-i18n="step_3_title">RELEASE 🖐</h4>
+        <p class="text-xs text-slate-400" data-i18n="step_3_desc">બીજા ડિવાઇસ સામે ૧૦ સેકન્ડની વિન્ડોમાં હથેળી ખોલો — ઇશારો મેચ થાય છે.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-950/60 border border-white/5">
+        <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 font-bold mx-auto mb-4 flex items-center justify-center text-sm">૪</div>
+        <h4 class="font-bold text-white mb-1" data-i18n="step_4_title">આવતું છે ✨</h4>
+        <p class="text-xs text-slate-400" data-i18n="step_4_desc">ફાઇલ સીધી લોકલ વાઇ-ફાઇ પર TLS સોકેટથી આવે છે અને ફોટો વ્યુઅર તુરંત ખૂલી જાય છે.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOUNDER / DEVELOPER SPOTLIGHT SECTION (PREET PATEL ONLY)
+       ========================================================================== -->
+  <section id="creator" class="founder-section border-t border-white/5">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="creator_kicker">નિર્માતા પરિચય • CREATOR SPOTLIGHT</span>
+        <h2 class="section-title" data-i18n="creator_heading">ડેવલપર અને ફાઉન્ડર</h2>
+        <p class="section-subtitle" data-i18n="creator_sub">
+          Aavija (આવી જા) ના સર્જક પ્રીત પટેલ (Preet Patel) — સ્થાનિક નેટવર્ક પર સરળ, ગોપનીય અને જાદુઈ ફાઇલ શેરિંગ માટેનું ભારતીય સંશોધન.
+        </p>
+      </div>
+
+      <div class="founder-spotlight-card developer-card">
+        <div class="founder-spotlight-inner">
+          <div class="founder-avatar-col">
+            <div class="ig-avatar-aura-wrapper">
+              <div class="ig-gradient-ring"></div>
+              <div class="avatar-photo-frame">
+                <img src="preet-profile.jpeg" alt="Preet Patel Instagram Profile Picture" class="founder-photo" />
+              </div>
+              <div class="founder-verified-badge" title="Lead Developer">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <path fill="#00c853" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Instagram Follow Button -->
+            <a href="https://www.instagram.com/_preert_/" target="_blank" rel="noopener" class="btn-instagram-profile">
+              <svg class="ig-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <div class="ig-cta-content">
+                <span class="ig-cta-small">Follow on Instagram</span>
+                <span class="ig-cta-handle">@_preert_</span>
+              </div>
+              <span class="ig-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="founder-info-col">
+            <div class="founder-tags-row">
+              <span class="founder-role-badge">Lead Developer</span>
+              <span class="founder-aura-tag">Creator</span>
+              <span class="founder-role-badge badge-tech">Swift & Kotlin</span>
+            </div>
+            <h3 class="founder-name">Preet Patel (પ્રીત પટેલ)</h3>
+            <div class="founder-handle-link">
+              <a href="https://www.instagram.com/_preert_/" target="_blank" rel="noopener">@_preert_ on Instagram</a>
+            </div>
+            <p class="founder-quote" data-i18n="creator_quote">
+              "એપલનું ઇકોસિસ્ટમ બંધિયાર છે. અમે Android, Windows અને Mac વચ્ચે માત્ર એક હાથના ઇશારે હવામાંથી ફાઇલો પસાર કરવાનો જાદુ બનાવ્યો છે."
+            </p>
+            <p class="founder-story" data-i18n="creator_story">
+              <strong>Aavija (આવી જા)</strong> નું સર્જન પ્રીત પટેલ દ્વારા કરવામાં આવ્યું છે. ક્લાઉડ, બ્લૂટૂથ કે ઇન્ટરનેટ વગર સીધા લોકલ વાઇ-ફાઇ પર Android, Windows અને Mac વચ્ચે ઝડપી અને સુરક્ષિત ફાઇલ શેરિંગ.
+            </p>
+            <div class="creator-quick-links">
+              <a href="https://www.instagram.com/_preert_/" target="_blank" rel="noopener" class="btn-creator-sub ig">
+                📷 Instagram પર જોડાઓ (@_preert_)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section id="download" class="relative z-10 max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4 text-white" data-i18n="down_heading">
+        આજે જ Aavija (આવી જા) ડાઉનલોડ કરો.
+      </h2>
+      <p class="text-slate-400 font-medium text-base sm:text-lg" data-i18n="down_sub">
+        મફત, ઓપન સોર્સ અને Apple Silicon, Intel Mac, Android તેમજ Windows ઉપકરણો માટે ઉપલબ્ધ.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+      <!-- Mac Card -->
+      <div class="glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-cyan-500/30">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20">macOS 14.0+</span>
+            <span class="text-xs text-slate-400 font-mono">v1.2.3</span>
+          </div>
+          <h3 class="font-display font-black text-3xl text-white mb-2" data-i18n="mac_card_title">મેક માટે Aavija</h3>
+          <p class="text-slate-400 text-sm mb-6 leading-relaxed" data-i18n="mac_card_desc">
+            મેનુ-બાર એપ જેમાં નોચ આઇ એચયુડી (Notch Eye HUD), સક્રિય એપ કેપ્ચર અને અવાજની અસરો છે.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 mb-8">
+            <li class="flex items-center gap-2">✓ Apple Silicon (M1/M2/M3/M4) અને Intel સપોર્ટ</li>
+            <li class="flex items-center gap-2">✓ સરળ ડ્રેગ-એન્ડ-ડ્રોપ DMG ઇન્સ્ટોલેશન</li>
+            <li class="flex items-center gap-2">✓ સ્ક્રીન અને સક્રિય એપ કેપ્ચર મોડ્સ</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg" class="w-full py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-display font-bold text-center block shadow-lg shadow-cyan-500/25 transition-all" data-i18n="btn_dmg">
+            ડાઉનલોડ .DMG (ભલામણ કરેલ)
+          </a>
+          <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.app.zip" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold text-center block border border-white/10 transition-all">
+            ડાઉનલોડ .app.zip
+          </a>
+        </div>
+      </div>
+
+      <!-- Android Card -->
+      <div class="glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-emerald-500/30">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">Android 8.0+</span>
+            <span class="text-xs text-slate-400 font-mono">v1.2.3</span>
+          </div>
+          <h3 class="font-display font-black text-3xl text-white mb-2" data-i18n="android_card_title">એન્ડ્રોઇડ માટે Aavija</h3>
+          <div class="mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-[11px] font-bold border border-emerald-500/20">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.4.2-.6.6-.6 1.1v18.2c0 .5.2.9.6 1.1l10.3-10.2L3.6 1.8zm11.5 8.8l2.8-2.8-10-5.7 7.2 8.5zm0 2.8L7.9 20l10-5.7-2.8-2.8-.5.5-1.5 1.5 1.5 1.5.5.4zm4.5-3.1l-2.6-1.5-1.6 1.6 1.6 1.6 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg>
+              <span data-i18n="play_soon_card">Google Play પર ટૂંક સમયમાં • Coming soon</span>
+            </span>
+          </div>
+          <p class="text-slate-400 text-sm mb-6 leading-relaxed" data-i18n="android_card_desc">
+            આધુનિક Jetpack Compose એપ જેમાં ડાર્ક/લાઇટ થીમ્સ, મેજિક બ્લેકઆઉટ અને પિંચ-ટુ-ઝૂમ વ્યુઅર છે.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 mb-8">
+            <li class="flex items-center gap-2">✓ ARM64 / યુનિવર્સલ APK સપોર્ટ</li>
+            <li class="flex items-center gap-2">✓ ડબલ-ટેપ અને પિંચ-ટુ-ઝૂમ વ્યુઅર</li>
+            <li class="flex items-center gap-2">✓ વીડિયો ડેમો માટે મેજિક બ્લેકઆઉટ મોડ</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija.apk" class="w-full py-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-bold text-center block shadow-lg shadow-emerald-500/25 transition-all" data-i18n="btn_apk">
+            ડાઉનલોડ .APK (સીધું ઇન્સ્ટોલ)
+          </a>
+          <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold text-center block border border-white/10 transition-all">
+            macOS વર્ઝન ડાઉનલોડ (.DMG)
+          </a>
+        </div>
+      </div>
+
+      <!-- Windows Card -->
+      <div class="glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-blue-500/30">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20">Windows 10 2004+ (build 19041)</span>
+            <span class="text-xs text-slate-400 font-mono">v1.2.3</span>
+          </div>
+          <h3 class="font-display font-black text-3xl text-white mb-2">Windows માટે Aavija <span class="text-blue-400 text-lg align-middle">(બીટા)</span></h3>
+          <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+            નેટિવ WPF ક્લાયન્ટ જેમાં PIN પેરિંગ, ફાઇલ શેરિંગ, સ્ક્રીનશોટ અને ગેસ્ચર ડિટેક્શન (બીટા) છે.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 mb-8">
+            <li class="flex items-center gap-2">✓ .EXE અને .MSIX ઇન્સ્ટોલર</li>
+            <li class="flex items-center gap-2">✓ લિસનર મોડ (ડેસ્કટોપ-ટુ-ડેસ્કટોપ)</li>
+            <li class="flex items-center gap-2">✓ MediaPipe ગેસ્ચર સાઇડકાર <b class="text-blue-400">(બીટા)</b></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija-windows.msix" class="w-full py-4 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-display font-bold text-center block shadow-lg shadow-blue-500/25 transition-all">
+            ડાઉનલોડ .MSIX
+          </a>
+          <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija.exe" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold text-center block border border-white/10 transition-all">
+            ડાઉનલોડ .EXE (પોર્ટેબલ)
+          </a>
+          <p class="text-center text-[11px] font-bold text-slate-500 pt-1">Microsoft Store: ટૂંક સમયમાં • Coming soon</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section (visible content backing the FAQPage structured data) -->
+  <section id="faq" class="relative z-10 max-w-5xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
+        <span data-i18n="faq_kicker">Aavija વિશે • FAQ</span>
+      </div>
+      <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4 text-white" data-i18n="faq_heading">સામાન્ય પ્રશ્નો</h2>
+      <p class="text-slate-400 font-medium text-base sm:text-lg" data-i18n="faq_sub">Aavija, Ponsri School અને નિર્માતા Preet Patel વિશે ઝડપી જવાબો.</p>
+    </div>
+
+    <div class="space-y-3">
+      <details class="glass-card rounded-2xl px-6 py-4" open>
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q1">Aavija શું છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a1"><strong>Aavija (આવી જા)</strong> એ એક મફત, ઓપન-સોર્સ AirDrop વિકલ્પ છે જે Android, Windows અને Mac વચ્ચે લોકલ વાઇ-ફાઇ પર હાથના ઇશારાથી ફાઇલ અને સ્ક્રીનશોટ શેર કરે છે — કોઈ ક્લાઉડ, એકાઉન્ટ ફરજિયાત નહીં, કે ટ્રેકિંગ વગર.</p>
+      </details>
+
+      <details class="glass-card rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q2">Aavija કેવી રીતે કાર્ય કરે છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a2">એક ડિવાઇસના કેમેરા સામે મુઠ્ઠી બંધ કરીને GRAB કરો, પછી ૧૦ સેકન્ડમાં બીજા ડિવાઇસ સામે હથેળી ખોલીને RELEASE કરો. ઉપકરણો mDNS દ્વારા શોધાય છે અને ૬ અંકના PIN સાથે TLS 1.3 પર જોડાય છે.</p>
+      </details>
+
+      <details class="glass-card rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q3">શું મારી ફાઇલો ક્લાઉડ પર જાય છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a3">ના. ફાઇલો સીધી તમારા લોકલ વાઇ-ફાઇ પર પીઅર-ટુ-પીઅર પસાર થાય છે. Apple Vision (macOS) અને Google MediaPipe (Android, Windows) વડે જેસ્ચર ડિટેક્શન સંપૂર્ણ ઉપકરણ પર જ ચાલે છે.</p>
+      </details>
+
+      <details class="glass-card rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q4">Aavija કોણે બનાવ્યું છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a4"><strong>Preet Patel</strong> (Preert Patel, પ્રીત પટેલ) — ફાઉન્ડર અને લીડ ડેવલપર. Instagram પર <a class="text-pink-300" href="https://www.instagram.com/_preert_/" target="_blank" rel="noopener">@_preert_</a>. અધિકૃત વેબસાઇટ <strong>Ponsri School</strong> ના ડોમેન પર <a class="text-cyan-300" href="https://aavija.ponsrischool.in">aavija.ponsrischool.in</a> પર હોસ્ટ કરેલી છે.</p>
+      </details>
+
+      <details class="glass-card rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q5">Aavija ક્યાં ડાઉનલોડ કરી શકાય?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a5">macOS DMG, Android APK અને Windows MSIX <a class="text-cyan-300" href="#download">ડાઉનલોડ સેક્શન</a>માંથી મફત ડાઉનલોડ કરો. <strong>Google Play પર લોન્ચ ટૂંક સમયમાં આવી રહ્યું છે.</strong></p>
+      </details>
+
+      <details class="glass-card rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q6">Aavija અને Ponsri School વચ્ચે શું સંબંધ છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a6">Aavija ની અધિકૃત વેબસાઇટ <strong>Ponsri School</strong> ના ડોમેન પર <a class="text-cyan-300" href="https://aavija.ponsrischool.in">aavija.ponsrischool.in</a> પર હોસ્ટ કરેલી છે. Ponsri School ની મુખ્ય વેબસાઇટ <a class="text-cyan-300" href="https://ponsrischool.in">ponsrischool.in</a> છે.</p>
+      </details>
+
+      <details class="group border-b border-white/5 py-5">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q7">શું મને એકાઉન્ટ બનાવવું પડશે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a7">ના. વગર એકાઉન્ટને બધી સુવિધાઓ કામ કરે છે — કોઈ સાઇન-અપ નહીં, કોઈ ક્લાઉડ નહીં. Google Sign-In સંપૂર્ણપણે વૈકલ્પિક છે અને ફક્ત પેરિંગ UIમાં તમારું નામ અને ફોટો બતાવવા વાપરાય છે.</p>
+      </details>
+
+      <details class="group border-b border-white/5 py-5">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q8">કયા OS વર્ઝન જરૂરી છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a8">Android 8.0 (API 26) અથવા તેનાથી નવું, macOS 14.0 Sonoma અથવા તેનાથી નવું, અને Windows 10 version 2004 (build 19041) અથવા તેનાથી નવું. Android, macOS અને Windows ત્રણેય સાથે કામ કરે છે; Mac થી Windows જોડાણ હજી ઉપલબ્ધ નથી.</p>
+      </details>
+
+      <details class="group border-b border-white/5 py-5">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 font-bold text-white">
+          <span data-i18n="faq_q9">Windows એપ પૂર્ણ છે?</span>
+          <span class="faq-plus text-cyan-400 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed" data-i18n="faq_a9">Windows ક્લાયન્ટ <strong>બીટા</strong>માં છે. ફાઇલ ટ્રાન્સફર, PIN પેરિંગ અને સ્ક્રીનશોટ સારી રીતે ચાલે છે; હાથની ઇશારા ઓળખ MediaPipe સાઇડકારથી થાય છે અને હજી સુધારા હેઠળ છે.</p>
+      </details>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer (No GitHub link, Preet Patel only) -->
+  <footer class="relative z-10 border-t border-white/5 py-12 px-6 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-500">
+    <div class="flex items-center gap-3">
+      <img src="logo-wide-header.png" alt="Aavija" class="h-6 w-auto object-contain">
+      <span>આવી જા (Aavija) • સર્જક: પ્રીત પટેલ (Preet Patel)</span>
+    </div>
+    <a href="/privacy" class="text-slate-400 hover:text-white transition-colors">Privacy Policy</a>
+    <a href="/account-deletion" class="text-slate-400 hover:text-white transition-colors">Account Deletion</a>
+    <a href="/docs" class="text-slate-400 hover:text-white transition-colors">Docs</a>
+    <div class="flex items-center gap-6">
+      <a href="https://www.instagram.com/_preert_/" target="_blank" rel="noopener" class="hover:text-pink-400 transition-colors">Instagram @_preert_</a>
+      <a href="#download" class="hover:text-cyan-400 transition-colors" data-i18n="nav_download">ડાઉનલોડ</a>
+      <a href="#creator" class="hover:text-cyan-400 transition-colors" data-i18n="nav_creator">નિર્માતા</a>
+    </div>
+  </footer>
+
+  <!-- Scripts: Canvas Particles, Simulation & Bilingual Toggle -->
+
+  <!-- ===== DEMO-ONLY SCENE OVERLAYS (not part of production) ===== -->
+  <div class="scene scene-2" data-scene="2">
+    <div class="chrome-block">
+      <img src="aavija-studio-preview.png" alt="" class="chrome-full">
+    </div>
+    <div class="beat-caption">AAVIJA · WINDOWS — native desktop client</div>
+  </div>
+
+  <div class="scene scene-3" data-scene="3">
+    <div class="beat" data-beat="1"><div class="crop card-buttons"></div></div>
+    <div class="beat" data-beat="2"><div class="crop card-gesteye"></div></div>
+    <div class="beat" data-beat="3"><div class="crop card-topbar"></div></div>
+    <div class="beat" data-beat="4"><div class="crop card-radar"></div></div>
+  </div>
+
+  <div class="scene scene-5" data-scene="5">
+    <div class="s5-stack">
+      <div class="s5-item"><div class="crop card-buttons"></div></div>
+      <div class="s5-item"><div class="crop card-gesteye"></div></div>
+    </div>
+    <div class="s5-item s5-phone"><div class="crop android-steps"></div></div>
+  </div>
+
+  <div class="scene scene-6" data-scene="6">
+    <div class="s6-phone" data-beat="1"><img src="assets/pairing_pin.png" alt=""></div>
+    <div class="s6-phone s6-main" data-beat="2"><img src="assets/settings.png" alt=""></div>
+    <div class="s6-phone" data-beat="3"><img src="assets/home.png" alt=""></div>
+  </div>
+
+  </div>
+  <div id="sceneUI" hidden>
+    <a href="#scene-1">1 Hero</a>
+    <a href="#scene-2">2 Chrome</a>
+    <a href="#scene-3">3 Cards</a>
+    <a href="#scene-4">4 Table</a>
+    <a href="#scene-5">5 Activity</a>
+    <a href="#scene-6">6 Mobile</a>
+    <a href="#scene-7">7 Sim</a>
+    <button id="uiReplay" type="button">Replay (R)</button>
+    <button id="uiBg" type="button">BG (T)</button>
+  </div>
+  <script>
+
+    // Bilingual Dictionary
+    const translations = {
+      gu: {
+        tagline: "જેસ્ચર એરડ્રોપ • Wi-Fi",
+        nav_trailer: "ટ્રેલર",
+        nav_demo: "લાઇવ ડેમો",
+        nav_features: "ખાસિયતો",
+        nav_compare: "તુલના",
+        nav_how: "કાર્યપદ્ધતિ",
+        nav_creator: "નિર્માતા",
+        nav_download: "ડાઉનલોડ",
+        btn_install: "ઇન્સ્ટોલ કરો",
+        hero_pill: "લોકલ વાઇ-ફાઇ પર હાથના ઇશારે ફાઇલ શેરિંગ",
+        hero_title_1: "એપલ વગર એરડ્રોપ.",
+        hero_title_2: "Android, Windows અને Mac વચ્ચે હવામાં જાદુ.",
+        hero_subtitle: "હવામાં પકડો, બીજા ડિવાઇસમાં છોડો — Android, Windows અને Mac. કોઈ ક્લાઉડ નહીં, એકાઉન્ટ ફરજિયાત નહીં, માત્ર હાથનો ઇશારો. લોકલ વાઇ-ફાઇ પર, TLS 1.3 સાથે.",
+        btn_mac_download: "મેક માટે ડાઉનલોડ (.DMG)",
+        btn_android_download: "એન્ડ્રોઇડ APK (.APK)",
+        trailer_pill: "વિડિઓ ડેમો • OFFICIAL TRAILER",
+        trailer_title: "Aavija ને કાર્ય કરતાં જુઓ",
+        trailer_sub: "કેવી રીતે ફક્ત હવામાં હાથ હલાવીને Android, Windows અને Mac વચ્ચે ફાઇલો પળવારમાં આવે અને જાય છે તે જુઓ.",
+        sim_status: "લાઇવ સિમ્યુલેશન: લોકલ વાઇ-ફાઇ (192.168.1.0/24)",
+        sim_btn: "હાથના ઇશારાનું સિમ્યુલેશન જુઓ",
+        sim_phone_wait: "હાથ ખોલવાના ઇશારાની રાહ…",
+        sim_photos_btn: "ફોટોઝમાં ખોલો",
+        sim_done_btn: "પૂર્ણ",
+        feat_heading: "ઝડપ અને ગોપનીયતા માટે નિર્મિત.",
+        feat_sub: "એકાઉન્ટ ફરજિયાત નહીં, બ્લૂટૂથની માથાકૂટ નહીં, અને કોઈ ક્લાઉડ ટ્રેકિંગ નહીં. માત્ર તમારા નેટિવ હાર્ડવેર પર ચાલતો કોડ.",
+        feat_1_title: "હવામાં હાથના ઇશારા (Gestures)",
+        feat_1_desc: "મેક પર Apple Vision અને Android તેમજ Windows પર Google MediaPipe વડે ૧૦ fps પર હાથ ટ્રેક થાય છે. મુઠ્ઠી વાળીને GRAB કરો અને હથેળી ખોલીને RELEASE કરો.",
+        feat_2_title: "સ્ક્રીન અથવા સક્રિય એપ શેરિંગ",
+        feat_2_desc: "Apple ના ScreenCaptureKit દ્વારા સંચાલિત. આખી 5K સ્ક્રીન અથવા તમે જે એપ વાપરી રહ્યાં છો તેની જ વિન્ડો ક્ષણવારમાં કેપ્ચર કરો.",
+        feat_3_title: "મેજિક બ્લેકઆઉટ સ્ક્રીન",
+        feat_3_desc: "વીડિયો ડેમોસ્ટ્રેશન માટે ફોનની સ્ક્રીન સંપૂર્ણ OLED કાળી થઈ જાય છે અને સ્ટેટસ બાર છુપાઈ જાય છે, જ્યારે કેમેરા બેકગ્રાઉન્ડમાં સક્રિય રહે છે.",
+        feat_4_title: "બોર્ડરલેસ પિંચ અને ઝૂમ વ્યુઅર",
+        feat_4_desc: "બોર્ડર કે ગ્લો વગર સંપૂર્ણ સ્ક્રીન પર ફોટો ખૂલે છે. મલ્ટિ-ટચ પિંચ વડે ૧x થી ૫x ઝૂમ કરો, પેન કરો અને નીચે સ્વાઇપ કરીને બંધ કરો.",
+        feat_5_title: "ઝીરો-ટ્રસ્ટ TLS 1.3 સુરક્ષા",
+        feat_5_desc: "૬ અંકનો પિન ચેલેન્જ, સર્ટિફિકેટ SHA-256 ફિંગરપ્રિન્ટ પિનિંગ, પાથ-ટ્રાવર્સલ અસ્વીકાર અને કડક ૨૦૦ MB ની સાઈઝ મર્યાદા.",
+        feat_6_title: "૧૦૦% શુદ્ધ નેટિવ કોડ",
+        feat_6_desc: "macOS માટે શુદ્ધ Swift + SwiftUI, Android માટે નેટિવ Kotlin + Jetpack Compose અને Windows માટે નેટિવ C# WPF. કોઈ Flutter કે Electron નો ભાર નહીં. (Windows નું ગેસ્ચર ડિટેક્શન બીટામાં MediaPipe સાઇડકાર વાપરે છે.)",
+        arch_heading: "હાથના ઇશારાનું બ્રિજ કેવી રીતે કાર્ય કરે છે?",
+        arch_sub: "mDNS અને એન્ક્રિપ્ટેડ સોકેટ્સ દ્વારા ઉપકરણો વચ્ચે તાલમેલ.",
+        step_1_title: "બોન્જૂર ડિસ્કવરી",
+        step_1_desc: "Android, Windows અને Mac એકબીજાને લોકલ વાઇ-ફાઇ પર શોધે છે. ૬ અંકના PIN થી જોડાણ.",
+        step_2_title: "GRAB ✊",
+        step_2_desc: "એક ડિવાઇસના કેમેરા સામે મુઠ્ઠી વાળો — ફાઇલ અથવા સ્ક્રીનશોટ પકડાય છે.",
+        step_3_title: "RELEASE 🖐",
+        step_3_desc: "બીજા ડિવાઇસ સામે ૧૦ સેકન્ડની વિન્ડોમાં હથેળી ખોલો — ઇશારો મેચ થાય છે.",
+        step_4_title: "આવતું છે ✨",
+        step_4_desc: "ફાઇલ સીધી લોકલ વાઇ-ફાઇ પર TLS સોકેટથી આવે છે અને ફોટો વ્યુઅર તુરંત ખૂલી જાય છે.",
+        creator_kicker: "નિર્માતા પરિચય • CREATOR SPOTLIGHT",
+        creator_heading: "ડેવલપર અને ફાઉન્ડર",
+        creator_sub: "Aavija (આવી જા) ના સર્જક પ્રીત પટેલ (Preet Patel) — સ્થાનિક નેટવર્ક પર સરળ, ગોપનીય અને જાદુઈ ફાઇલ શેરિંગ માટેનું ભારતીય સંશોધન.",
+        creator_quote: '"એપલનું ઇકોસિસ્ટમ બંધિયાર છે. અમે Android, Windows અને Mac વચ્ચે માત્ર એક હાથના ઇશારે હવામાંથી ફાઇલો પસાર કરવાનો જાદુ બનાવ્યો છે."',
+        creator_story: '<strong>Aavija (આવી જા)</strong> નું સર્જન પ્રીત પટેલ દ્વારા કરવામાં આવ્યું છે. ક્લાઉડ, બ્લૂટૂથ કે ઇન્ટરનેટ વગર સીધા લોકલ વાઇ-ફાઇ પર Android, Windows અને Mac વચ્ચે ઝડપી અને સુરક્ષિત ફાઇલ શેરિંગ.',
+        down_heading: "આજે જ Aavija (આવી જા) ડાઉનલોડ કરો.",
+        down_sub: "મફત, ઓપન સોર્સ અને Apple Silicon, Intel Mac, Android તેમજ Windows ઉપકરણો માટે ઉપલબ્ધ.",
+        mac_card_title: "મેક માટે Aavija",
+        mac_card_desc: "મેનુ-બાર એપ જેમાં નોચ આઇ એચયુડી (Notch Eye HUD), સક્રિય એપ કેપ્ચર અને અવાજની અસરો છે.",
+        android_card_title: "એન્ડ્રોઇડ માટે Aavija",
+        android_card_desc: "આધુનિક Jetpack Compose એપ જેમાં ડાર્ક/લાઇટ થીમ્સ, મેજિક બ્લેકઆઉટ અને પિંચ-ટુ-ઝૂમ વ્યુઅર છે.",
+        btn_dmg: "ડાઉનલોડ .DMG (ભલામણ કરેલ)",
+        btn_apk: "ડાઉનલોડ .APK (સીધું ઇન્સ્ટોલ)",
+        nav_faq: "FAQ",
+        play_soon: "Google Play પર ટૂંક સમયમાં • Launching soon on Google Play",
+        play_soon_card: "Google Play પર ટૂંક સમયમાં • Coming soon",
+        faq_kicker: "Aavija વિશે • FAQ",
+        faq_heading: "સામાન્ય પ્રશ્નો",
+        faq_sub: "Aavija, Ponsri School અને નિર્માતા Preet Patel વિશે ઝડપી જવાબો.",
+        faq_q1: "Aavija શું છે?",
+        faq_a1: "<strong>Aavija (આવી જા)</strong> એ એક મફત, ઓપન-સોર્સ AirDrop વિકલ્પ છે જે Android, Windows અને Mac વચ્ચે લોકલ વાઇ-ફાઇ પર હાથના ઇશારાથી ફાઇલ અને સ્ક્રીનશોટ શેર કરે છે — કોઈ ક્લાઉડ, એકાઉન્ટ ફરજિયાત નહીં, કે ટ્રેકિંગ વગર.",
+        faq_q2: "Aavija કેવી રીતે કાર્ય કરે છે?",
+        faq_a2: "એક ડિવાઇસના કેમેરા સામે મુઠ્ઠી બંધ કરીને GRAB કરો, પછી ૧૦ સેકન્ડમાં બીજા ડિવાઇસ સામે હથેળી ખોલીને RELEASE કરો. ઉપકરણો mDNS દ્વારા શોધાય છે અને ૬ અંકના PIN સાથે TLS 1.3 પર જોડાય છે.",
+        faq_q3: "શું મારી ફાઇલો ક્લાઉડ પર જાય છે?",
+        faq_a3: "ના. ફાઇલો સીધી તમારા લોકલ વાઇ-ફાઇ પર પીઅર-ટુ-પીઅર પસાર થાય છે. Apple Vision (macOS) અને Google MediaPipe (Android, Windows) વડે જેસ્ચર ડિટેક્શન સંપૂર્ણ ઉપકરણ પર જ ચાલે છે.",
+        faq_q4: "Aavija કોણે બનાવ્યું છે?",
+        faq_a4: "<strong>Preet Patel</strong> (Preert Patel, પ્રીત પટેલ) — ફાઉન્ડર અને લીડ ડેવલપર. Instagram પર <a class='text-pink-300' href='https://www.instagram.com/_preert_/' target='_blank' rel='noopener'>@_preert_</a>. અધિકૃત વેબસાઇટ <strong>Ponsri School</strong> ના ડોમેન પર <a class='text-cyan-300' href='https://aavija.ponsrischool.in'>aavija.ponsrischool.in</a> પર હોસ્ટ કરેલી છે.",
+        faq_q5: "Aavija ક્યાં ડાઉનલોડ કરી શકાય?",
+        faq_a5: "macOS DMG, Android APK અને Windows MSIX <a class='text-cyan-300' href='#download'>ડાઉનલોડ સેક્શન</a>માંથી મફત ડાઉનલોડ કરો. <strong>Google Play પર લોન્ચ ટૂંક સમયમાં આવી રહ્યું છે.</strong>",
+        faq_q6: "Aavija અને Ponsri School વચ્ચે શું સંબંધ છે?",
+        faq_a6: "Aavija ની અધિકૃત વેબસાઇટ <strong>Ponsri School</strong> ના ડોમેન પર <a class='text-cyan-300' href='https://aavija.ponsrischool.in'>aavija.ponsrischool.in</a> પર હોસ્ટ કરેલી છે. Ponsri School ની મુખ્ય વેબસાઇટ <a class='text-cyan-300' href='https://ponsrischool.in'>ponsrischool.in</a> છે.",
+        faq_q7: "શું મને એકાઉન્ટ બનાવવું પડશે?",
+        faq_a7: "ના. વગર એકાઉન્ટને બધી સુવિધાઓ કામ કરે છે — કોઈ સાઇન-અપ નહીં, કોઈ ક્લાઉડ નહીં. Google Sign-In સંપૂર્ણપણે વૈકલ્પિક છે અને ફક્ત પેરિંગ UIમાં તમારું નામ અને ફોટો બતાવવા વાપરાય છે.",
+        faq_q8: "કયા OS વર્ઝન જરૂરી છે?",
+        faq_a8: "Android 8.0 (API 26) અથવા તેનાથી નવું, macOS 14.0 Sonoma અથવા તેનાથી નવું, અને Windows 10 version 2004 (build 19041) અથવા તેનાથી નવું. Android, macOS અને Windows ત્રણેય સાથે કામ કરે છે; Mac થી Windows જોડાણ હજી ઉપલબ્ધ નથી.",
+        faq_q9: "Windows એપ પૂર્ણ છે?",
+        faq_a9: "Windows ક્લાયન્ટ <strong>બીટા</strong>માં છે. ફાઇલ ટ્રાન્સફર, PIN પેરિંગ અને સ્ક્રીનશોટ સારી રીતે ચાલે છે; હાથની ઇશારા ઓળખ MediaPipe સાઇડકારથી થાય છે અને હજી સુધારા હેઠળ છે.",
+        cmp_heading: "Aavija અને બીજા શેરિંગ એપ્સમાં શું તફાવત?",
+        cmp_sub: "અહીંના દરેક દાવા ફક્ત Aavija વિશે છે. બીજી સેવાઓ વિશેના ખાના તેમની સાર્વજનિક રીતો પર આધારિત છે — અમે કોઈની નિંદા કરતા નથી.",
+        cmp_col_feature: "લાક્ષણિકતા",
+        cmp_rows: `<tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">હાથના ઇશારે GRAB / RELEASE ટ્રાન્સફર</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">Android + Windows + macOS એક જ એપમાં</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅ <span class="text-[11px] text-slate-400 font-normal">(Mac↔Windows ટૂંક સમયમાં)</span></td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">એકાઉન્ટ વગર વાપરી શકાય</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">ક્લાઉડ વગર, સીધું પીઅર-ટુ-પીઅર</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">TLS 1.3 + સર્ટિફિકેટ ફિંગરપ્રિન્ટ પિનિંગ</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">ઓપન સોર્સ (MIT)</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold">ગુજરાતી UI</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>`,
+        cmp_note: "✅ = ઉપલબ્ધ • ❌ = ઉપલબ્ધ નહીં • — = Aavija આ વિશે કોઈ દાવો કરતું નથી. AirDrop Apple ડિવાઇસ માટે, Quick Share Google/Android ઇકોસિસ્ટમ માટે અને LocalSend એક ઓપન-સોર્સ બહુ-પ્લેટફોર્મ એપ છે."
+      },
+      en: {
+        tagline: "Gesture AirDrop • Wi-Fi",
+        nav_trailer: "Trailer",
+        nav_demo: "Live Demo",
+        nav_features: "Features",
+        nav_compare: "Compare",
+        nav_how: "How It Works",
+        nav_creator: "Creator",
+        nav_download: "Downloads",
+        btn_install: "Install App",
+        hero_pill: "Native P2P Gesture Sharing over Local Wi-Fi",
+        hero_title_1: "AirDrop without Apple.",
+        hero_title_2: "Gesture Magic across Android, Windows and Mac.",
+        hero_subtitle: "Grab in mid-air, release on another device — Android, Windows and Mac. No cloud, no account required, just a hand gesture. Over local Wi-Fi with TLS 1.3.",
+        btn_mac_download: "Download for macOS (.DMG)",
+        btn_android_download: "Download Android APK (.APK)",
+        trailer_pill: "VIDEO DEMO • OFFICIAL TRAILER",
+        trailer_title: "Watch Aavija in Action",
+        trailer_sub: "See how mid-air hand gestures beam photos and files between your Mac, PC, and Android in real-time.",
+        sim_status: "Live Simulation: Local Wi-Fi (192.168.1.0/24)",
+        sim_btn: "Simulate Gesture Transfer",
+        sim_phone_wait: "Waiting for RELEASE gesture…",
+        sim_photos_btn: "Open in Photos",
+        sim_done_btn: "Done",
+        feat_heading: "Designed for Speed & Privacy.",
+        feat_sub: "No account required, no Bluetooth pairing headaches, and no cloud telemetry. Just native code running straight on your hardware.",
+        feat_1_title: "Natural Mid-Air Gestures",
+        feat_1_desc: "Vision on macOS and MediaPipe on Android and Windows track hand landmarks at 10 fps. Close your fist to GRAB, open to RELEASE.",
+        feat_2_title: "Screen & Active App Sharing",
+        feat_2_desc: "Powered by ScreenCaptureKit. Grab your entire 5K display or isolate the frontmost active application window cleanly.",
+        feat_3_title: "Magic Blackout Screen",
+        feat_3_desc: "Turns Android screen 100% OLED black and hides system bars for video demos, while the background gesture camera remains active.",
+        feat_4_title: "Edge-to-Edge Viewer",
+        feat_4_desc: "Zero borders, zero glow cards. Fluid multi-touch pinch to zoom (1x to 5x), pan while zoomed, and swipe down to dismiss.",
+        feat_5_title: "Zero-Trust TLS 1.3",
+        feat_5_desc: "6-digit PIN challenge-response, certificate SHA-256 fingerprint pinning, path-traversal rejection, and a strict 200 MB transfer cap.",
+        feat_6_title: "100% Native Architecture",
+        feat_6_desc: "Pure Swift + SwiftUI for macOS, native Kotlin + Jetpack Compose for Android, and native C# WPF for Windows. No Electron, no Flutter. (Windows gesture detection is beta and uses a MediaPipe sidecar.)",
+        arch_heading: "How The Gesture Bridge Works",
+        arch_sub: "Cross-device handshake orchestrated via mDNS and encrypted sockets.",
+        step_1_title: "Bonjour Discovery",
+        step_1_desc: "Android, Windows and Mac find each other over local Wi-Fi. Paired with a 6-digit PIN.",
+        step_2_title: "GRAB ✊",
+        step_2_desc: "Close your fist in front of one device's camera — the file or screenshot is held.",
+        step_3_title: "RELEASE 🖐",
+        step_3_desc: "Open your palm on the other device within the 10-second window — the gesture matches.",
+        step_4_title: "Instant Unfold",
+        step_4_desc: "The file arrives over TLS on local Wi-Fi and the photo viewer springs open with 'આવતું છે ✨'.",
+        creator_kicker: "CREATOR SPOTLIGHT",
+        creator_heading: "Developer & Founder",
+        creator_sub: "Created by Preet Patel — built for seamless, private, and gesture-driven file transfer between Android, Windows and Mac.",
+        creator_quote: '"Apple\'s ecosystem is a walled garden. We built mid-air gesture magic to let files fly between Android, Windows and Mac with a flick of the hand."',
+        creator_story: '<strong>Aavija (આવી જા)</strong> was built by Preet Patel. Peer-to-peer file transfer over local Wi-Fi without internet, bluetooth friction, or third-party cloud servers.',
+        down_heading: "Download Aavija Today.",
+        down_sub: "Free, open source, and ready to install on Android phones, Apple Silicon and Intel Macs, and Windows PCs.",
+        mac_card_title: "Aavija for Mac",
+        mac_card_desc: "Menu-bar application with interactive Notch Eye HUD, ScreenCaptureKit active app capture, and sound effects.",
+        android_card_title: "Aavija for Android",
+        android_card_desc: "Modern Jetpack Compose app with Light/Dark themes, Magic Blackout Mode, and edge-to-edge pinch-to-zoom viewer.",
+        btn_dmg: "Download .DMG (Recommended)",
+        btn_apk: "Download .APK (Direct Download)",
+        nav_faq: "FAQ",
+        play_soon: "Launching soon on Google Play • Coming soon",
+        play_soon_card: "Coming soon on Google Play",
+        faq_kicker: "ABOUT AAVIJA • FAQ",
+        faq_heading: "Frequently Asked Questions",
+        faq_sub: "Quick answers about Aavija, Ponsri School, and creator Preet Patel.",
+        faq_q1: "What is Aavija?",
+        faq_a1: "<strong>Aavija (આવી જા)</strong> is a free, open-source AirDrop alternative that shares files and screenshots between Android, Windows, and Mac over local Wi-Fi using mid-air hand gestures — with no cloud, no account required, and no tracking.",
+        faq_q2: "How does Aavija work?",
+        faq_a2: "Close your fist in front of one device's camera to GRAB, then open your palm on the other device within 10 seconds to RELEASE. Devices discover each other over mDNS and pair with a 6-digit PIN over TLS 1.3.",
+        faq_q3: "Are my files uploaded to the cloud?",
+        faq_a3: "No. Files travel directly peer-to-peer over your local Wi-Fi. Gesture detection runs fully on-device with Apple Vision on macOS and Google MediaPipe on Android and Windows, so nothing is recorded or sent to a server.",
+        faq_q4: "Who created Aavija?",
+        faq_a4: "<strong>Preet Patel</strong> (also written Preert Patel, પ્રીત પટેલ) is the founder and lead developer. Find him on Instagram at <a class='text-pink-300' href='https://www.instagram.com/_preert_/' target='_blank' rel='noopener'>@_preert_</a>. The official website is hosted on the <strong>Ponsri School</strong> domain at <a class='text-cyan-300' href='https://aavija.ponsrischool.in'>aavija.ponsrischool.in</a>.",
+        faq_q5: "Where can I download Aavija?",
+        faq_a5: "Download the macOS DMG, Android APK, and Windows MSIX for free from the <a class='text-cyan-300' href='#download'>download section</a>. <strong>A Google Play launch is coming soon.</strong>",
+        faq_q6: "What is the connection between Aavija and Ponsri School?",
+        faq_a6: "Aavija's official website is hosted on the <strong>Ponsri School</strong> domain at <a class='text-cyan-300' href='https://aavija.ponsrischool.in'>aavija.ponsrischool.in</a>. Ponsri School's main website is <a class='text-cyan-300' href='https://ponsrischool.in'>ponsrischool.in</a>.",
+        faq_q7: "Do I need an account?",
+        faq_a7: "No. Every feature works without an account — no sign-up, no cloud. Google Sign-In is completely optional and only adds your name and photo to the pairing UI.",
+        faq_q8: "Which OS versions are required?",
+        faq_a8: "Android 8.0 (API 26) or newer, macOS 14.0 Sonoma or newer, and Windows 10 version 2004 (build 19041) or newer. Android works with Android, macOS and Windows; Mac to Windows pairing is not available yet.",
+        faq_q9: "Is the Windows app finished?",
+        faq_a9: "The Windows client is in <strong>beta</strong>. File transfer, PIN pairing and screenshots work well; hand-gesture detection runs through a MediaPipe sidecar and is still being hardened.",
+        cmp_heading: "What's the difference between Aavija and other sharing apps?",
+        cmp_sub: "Every claim here is about Aavija only. The other columns reflect each service's public behaviour — we don't put anyone down.",
+        cmp_col_feature: "Feature",
+        cmp_rows: `<tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">Hand-gesture GRAB / RELEASE transfer</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">Android + Windows + macOS in one app</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅ <span class="text-[11px] text-slate-400 font-normal">(Mac↔Windows coming soon)</span></td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">Works without an account</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">No cloud — direct peer-to-peer</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">TLS 1.3 + certificate fingerprint pinning</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="p-4 font-semibold">Open source (MIT)</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-slate-500">❌</td>
+            <td class="p-4 text-center text-emerald-400">✅</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold">Gujarati UI</td>
+            <td class="p-4 text-center text-emerald-400 font-bold">✅</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+            <td class="p-4 text-center text-slate-600">—</td>
+          </tr>`,
+        cmp_note: "✅ = available • ❌ = not available • — = Aavija makes no claim about this. AirDrop is for Apple devices, Quick Share for the Google/Android ecosystem, and LocalSend is an open-source cross-platform app."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      const dict = translations[lang] || translations.gu;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const btnGu = document.getElementById('langGu');
+      const btnEn = document.getElementById('langEn');
+      if (lang === 'gu') {
+        btnGu.className = 'px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 transition-all';
+        btnGu.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all';
+      }
+    }
+
+    // Default to Gujarati
+    setLanguage('gu');
+
+    // Particle Canvas Animation
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      size: Math.random() * 2 + 0.8,
+      color: Math.random() > 0.5 ? 'rgba(0, 229, 255, ' : 'rgba(124, 77, 255, ',
+      alpha: Math.random() * 0.4 + 0.1,
+    }));
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.fillStyle = p.color + p.alpha + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Sound Synthesizer via Web Audio
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playChime(freq, type = 'sine', duration = 0.25) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    // Live Gesture Simulation Flow
+    let isSimulating = false;
+    function runSimulation() {
+      if (isSimulating) return;
+      isSimulating = true;
+
+      const simBtn = document.getElementById('simBtn');
+      const macState = document.getElementById('macStateBadge');
+      const notchEye = document.getElementById('notchEye');
+      const eyePupil = document.getElementById('eyePupil');
+      const macText = document.getElementById('macGujaratiText');
+      const phoneWaiting = document.getElementById('phoneWaiting');
+      const phoneScreenshot = document.getElementById('phoneScreenshot');
+
+      simBtn.disabled = true;
+      simBtn.innerText = 'મોકલાઈ રહ્યું છે… (Streaming)';
+
+      // Step 1: Mac Fist Grab (Eye closes)
+      macState.innerText = 'GRAB ✊ પકડ્યું';
+      macState.className = 'text-xs font-semibold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-400';
+      macText.innerText = 'જતું છે (Sending…)';
+      notchEye.style.transform = 'scaleY(0.2)';
+      eyePupil.style.opacity = '0';
+      playChime(440, 'triangle', 0.2);
+
+      // Step 2: Stream across to Android
+      setTimeout(() => {
+        playChime(660, 'sine', 0.15);
+      }, 500);
+
+      // Step 3: Android Release (Photo unfolds)
+      setTimeout(() => {
+        playChime(880, 'sine', 0.35);
+        phoneWaiting.style.display = 'none';
+        phoneScreenshot.style.display = 'flex';
+        phoneScreenshot.style.opacity = '1';
+        phoneScreenshot.style.transform = 'scale(1)';
+
+        macState.innerText = 'પૂર્ણ ✓ (Done)';
+        macState.className = 'text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400';
+        macText.innerText = 'આવી જા (Ready)';
+        notchEye.style.transform = 'scaleY(1)';
+        eyePupil.style.opacity = '1';
+
+        setTimeout(() => {
+          // Reset
+          phoneScreenshot.style.opacity = '0';
+          phoneScreenshot.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            phoneScreenshot.style.display = 'none';
+            phoneWaiting.style.display = 'block';
+            macState.innerText = 'શાંત (Idle)';
+            macState.className = 'text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300';
+            simBtn.disabled = false;
+            simBtn.innerText = '✨ હાથના ઇશારાનું સિમ્યુલેશન જુઓ';
+            isSimulating = false;
+          }, 400);
+        }, 3200);
+      }, 900);
+    }
+  
+  </script>
+  <script src="scenes.js"></script>
+</body>
+</html>

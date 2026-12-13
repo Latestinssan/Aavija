@@ -1,0 +1,277 @@
+/* ============================================================
+   Aavija demo scenes — demo-only styles (production CSS untouched)
+   Stage is a fixed 1920x1080 canvas scaled to fit the window.
+   ============================================================ */
+
+:root {
+  --demo-bg: #080B11;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+html, body { margin: 0; padding: 0; overflow: hidden !important; }
+body { min-height: 0 !important; height: 100vh; background: var(--demo-bg); }
+
+/* ---------- stage ------------------------------------------------------ */
+#stage {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  transform-origin: center center;
+  overflow: hidden;
+  background: var(--demo-bg);
+}
+
+/* particle canvas is buffer-sized to the window in production JS;
+   stretch it over the whole stage instead (dots, no visible distortion) */
+#particleCanvas { width: 100% !important; height: 100% !important; }
+
+/* transparent compositing mode */
+body.bg-transparent, body.bg-transparent #stage { background: transparent !important; }
+body.bg-transparent #particleCanvas,
+body.bg-transparent .animate-glow-pulse { display: none !important; }
+body.bg-transparent::before { display: none !important; }
+
+/* ---------- scene visibility -------------------------------------------
+   Production header/footer carry Tailwind utility classes (.flex etc.) whose
+   (0,1,0) specificity beats a bare element selector, so the hide rules are
+   scoped with #stage (1,0,x) to win deterministically.                     */
+#stage > header,
+#stage > main > section,
+#stage > footer { display: none; }
+.scene { visibility: hidden; opacity: 0; }
+
+/* scene 1: nav + hero (hero = first section in <main>, tagged #top by build) */
+.sc-1 #stage > header.site-header { display: flex; }
+.sc-1 #stage > main > section#top {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  /* natural hero is ~1098px tall vs the 984px left under the nav —
+     tighten the production paddings so nothing clips at 1920x1080 */
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+/* the "coming soon" pill carries mb-16 (64px) in production */
+.sc-1 #top > * { margin-bottom: 12px !important; }
+.sc-1 #top > #demo { margin-bottom: 0 !important; }
+/* the sim card uses p-6 md:p-10 (40px) — 24px keeps it inside the frame */
+.sc-1 #demo > .glass-card { padding: 24px !important; }
+
+/* scene 4: comparison table → architecture steps (live production markup) */
+.sc-4 #stage > main > section#compare,
+.sc-4 #stage > main > section#architecture { display: block; }
+
+/* scene 7: only the simulation panel, hero text hidden */
+.sc-7 #stage > main > section#top {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+.sc-7 #stage > main > section#top > *:not(#demo) { display: none; }
+
+.sc-2 .scene-2,
+.sc-3 .scene-3,
+.sc-5 .scene-5,
+.sc-6 .scene-6 { visibility: visible; opacity: 1; }
+
+/* scenes 1 and 7 fill the stage exactly under the (hidden) header.
+   width:100% is required — the production section has mx-auto, and auto
+   cross-axis margins stop flex stretch, shrinking the section to content. */
+body.sc-1 #stage, body.sc-7 #stage { display: flex; flex-direction: column; }
+body.sc-1 #stage > main, body.sc-7 #stage > main {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+}
+body.sc-1 #stage > main > section#top,
+body.sc-7 #stage > main > section#top {
+  flex: 1; min-height: 0; overflow: hidden; width: 100%;
+}
+
+/* anchor links inside the stage must never navigate the demo */
+#stage a { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- generic entrance animation (only with ?animate=true) -------- */
+.anim #stage > header.site-header,
+.anim #top > *,
+.anim #demo > *,
+.anim #demo .glass-card > *,
+.anim .s5-item,
+.anim .s6-phone,
+.anim .sc4-head,
+.anim .sc4-table,
+.anim .sc4-note,
+.anim .sc4-step {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.anim #stage > header.site-header.in,
+.anim #top > *.in,
+.anim #demo > *.in,
+.anim #demo .glass-card > *.in,
+.anim .s5-item.in,
+.anim .s6-phone.in,
+.anim .sc4-head.in,
+.anim .sc4-table.in,
+.anim .sc4-note.in,
+.anim .sc4-step.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* table rows + architecture cards stagger (scene 4) */
+.anim .sc4-row {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.anim .sc4-row.in { opacity: 1; transform: none; }
+
+/* ---------- scene 1: hero ---------------------------------------------- */
+/* height/flex handled by the body.sc-1 rules above */
+
+/* ---------- scene 2: full Windows app window (production screenshot) ----- */
+.scene-2 {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.chrome-block {
+  position: relative;
+  transform-origin: center center;
+  animation: kb2 16s var(--ease) both;
+}
+.chrome-full {
+  display: block;
+  width: 1398px; height: auto;
+  border-radius: 14px;
+  box-shadow: 0 60px 140px rgba(0, 0, 0, 0.6);
+}
+.scene-2 .chrome-block { transform: none; }
+.scene-2 .beat-caption { opacity: 0; animation: fadeIn 1s 1.2s both; }
+.beat-caption {
+  position: absolute; top: 28px; right: 64px;
+  font: 600 15px/1 'Outfit', sans-serif; letter-spacing: 0.35em;
+  color: rgba(148, 163, 184, 0.75); text-transform: uppercase;
+}
+
+/* ---------- scene 3: widget cards, one at a time ------------------------ */
+.scene-3 .beat {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.55s var(--ease);
+}
+.scene-3 .beat.active { opacity: 1; visibility: visible; }
+.scene-3 .beat.active .crop { animation: kb 9s var(--ease) both; }
+
+/* ---------- crops (real screenshots, 1:1 pixels) ------------------------ */
+.crop { background-repeat: no-repeat; position: relative; }
+/* clean regions from aavija-studio-preview.png (1398x882) — no redactions */
+.card-buttons {
+  width: 1108px; height: 85px;
+  background-image: url(aavija-studio-preview.png);
+  background-size: 1398px 882px;
+  background-position: -247px -240px;
+  border-radius: 16px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+}
+.card-gesteye {
+  /* sidebar widget (source 0,755 210x127) at 2x — stays inside the
+     sidebar column so it never picks up main-content text */
+  width: 420px; height: 254px;
+  background-image: url(aavija-studio-preview.png);
+  background-size: 2796px auto;
+  background-position: 0 -1510px;
+  border-radius: 16px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+}
+.card-topbar {
+  width: 1398px; height: 46px;
+  background-image: url(aavija-studio-preview.png);
+  background-size: 1398px 882px;
+  background-position: 0 0;
+  border-radius: 14px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+}
+.card-radar {
+  width: 980px; height: 850px;
+  background-image: url(assets/home.png);
+  background-size: 1080px 2400px;
+  background-position: -50px -980px;
+  border-radius: 28px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+}
+.android-steps {
+  width: 1060px; height: 1580px;
+  background-image: url(assets/home.png);
+  background-size: 1080px 2400px;
+  background-position: -10px -780px;
+  border-radius: 32px;
+  box-shadow: 0 50px 110px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- scene 4: compare table + how-it-works (live production) ----- */
+.sc-4 #compare,
+.sc-4 #architecture {
+  position: absolute; top: 50%; left: 0; right: 0;
+  margin: 0 auto;
+  transform: translateY(-50%);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.6s var(--ease);
+  /* production sections are full-page blocks with a divider rule and
+     py-20 — inside the 1080px stage they are centered instead */
+  border-top: none !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.sc-4 #compare.active,
+.sc-4 #architecture.active { opacity: 1; visibility: visible; }
+
+/* ---------- scene 5: activity feed + setup checklist --------------------- */
+.scene-5 {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; gap: 90px;
+}
+.s5-stack { display: flex; flex-direction: column; gap: 34px; }
+/* zoom (not transform) so the layout box shrinks too — the raw crops are
+   1108px/1060px wide and would overflow the 1920px stage otherwise */
+.s5-stack .crop { zoom: 0.8; }
+.s5-phone .crop { zoom: 0.52; }
+
+/* ---------- scene 6: mobile feature screens ----------------------------- */
+.scene-6 {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; gap: 56px;
+}
+.s6-phone img {
+  display: block; width: 356px; height: auto;
+  border-radius: 38px;
+  border: 5px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6);
+}
+.s6-phone.s6-main img { width: 420px; transform: translateY(-16px); }
+.s6-phone { animation: none; }
+
+/* ---------- motion keyframes -------------------------------------------- */
+@keyframes kb {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1); }
+}
+@keyframes kb2 {
+  from { transform: scale(1.11); }
+  to   { transform: scale(1.06); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- scene control UI (only with ?ui=1) -------------------------- */
+#sceneUI {
+  position: fixed; left: 14px; bottom: 14px; z-index: 999;
+  display: flex; gap: 6px; align-items: center;
+  font: 600 12px/1 'Outfit', sans-serif;
+}
+#sceneUI[hidden] { display: none; }
+#sceneUI a, #sceneUI button {
+  padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(8, 11, 17, 0.82); color: #cbd5e1; text-decoration: none;
+  backdrop-filter: blur(8px); cursor: pointer; font: inherit;
+}
+#sceneUI a.on { background: rgba(6, 182, 212, 0.25); color: #67e8f9; border-color: rgba(6,182,212,.4); }

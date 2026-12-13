@@ -34,3 +34,7 @@ dist/
 # Google Play / Fastlane secrets
 fastlane/*.json
 fastlane/play-service-account.json
+
+# Unredacted source screenshots — never commit
+store-shots/raw/
+tools/__pycache__/
