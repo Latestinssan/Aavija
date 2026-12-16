@@ -5,16 +5,17 @@
 <h1 align="center">આવી જા (Aavija)</h1>
 
 <p align="center">
-  <b>AirDrop for everyone</b> — grab a file in mid-air, release it on another device.<br />
-  Android · macOS · Windows &nbsp;•&nbsp; No cloud, no account &nbsp;•&nbsp; Local Wi-Fi only &nbsp;•&nbsp; TLS 1.3 encrypted
+  <b>Send files between your devices with a hand gesture.</b><br />
+  Grab a file in mid-air on one device and release it on another.<br />
+  Android, macOS and Windows. No cloud, no account. Local Wi-Fi only, TLS 1.3 encrypted.
 </p>
 
 <p align="center">
   <a href="https://github.com/preert/Aavija/releases/latest"><img src="https://img.shields.io/github/v/release/preert/Aavija?color=22d3ee&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/preert/Aavija/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflows/preert/Aavija/release.yml?color=38bdf8&label=build" alt="Build status" /></a>
+  <a href="https://github.com/preert/Aavija/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/preert/Aavija/release.yml?color=38bdf8&label=build" alt="Build status" /></a>
   <a href="https://github.com/preert/Aavija/releases/latest"><img src="https://img.shields.io/github/downloads/preert/Aavija/total?color=3b82f6&label=downloads" alt="Total downloads" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="MIT license" /></a>
-  <a href="#-supported-platforms"><img src="https://img.shields.io/badge/platform-Android%20%7C%20macOS%20%7C%20Windows-38bdf8" alt="Platforms" /></a>
+  <a href="#supported-platforms"><img src="https://img.shields.io/badge/platform-Android%20%7C%20macOS%20%7C%20Windows-38bdf8" alt="Platforms" /></a>
 </p>
 
 <p align="center">
@@ -25,212 +26,223 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/MzRZ1XpqWqM">▶ <b>Watch the official trailer</b></a>
-  &nbsp;•&nbsp; <a href="https://aavija.ponsrischool.in">🌐 Website</a>
-  &nbsp;•&nbsp; <a href="https://aavija.ponsrischool.in/docs">📖 Docs</a>
-  &nbsp;•&nbsp; <a href="PRIVACY.md">🔒 Privacy</a>
+  <a href="https://youtu.be/MzRZ1XpqWqM">Trailer</a>
+  &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in">Website</a>
+  &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in/docs">Documentation</a>
+  &nbsp;|&nbsp; <a href="PRIVACY.md">Privacy</a>
 </p>
 
-[![Watch Aavija Official Trailer](https://github.com/user-attachments/assets/390487fc-335b-4fd6-9ea3-96696d007185)](https://youtu.be/MzRZ1XpqWqM)
+---
+
+## Contents
+
+1. [Overview](#overview)
+2. [Install](#install)
+3. [Supported platforms](#supported-platforms)
+4. [Getting started](#getting-started)
+5. [Features](#features)
+6. [Screenshots](#screenshots)
+7. [Project structure](#project-structure)
+8. [Building from source](#building-from-source)
+9. [Credits and license](#credits-and-license)
 
 ---
 
-## 📑 Contents
+## Overview
 
-1. [📦 Install](#-install)
-2. [🤝 Supported platforms](#-supported-platforms)
-3. [🚀 Getting started](#-getting-started)
-4. [✨ Features](#-features)
-5. [🖼 Showcase](#-showcase)
-6. [📐 Architecture](#-architecture)
-7. [🛠 Building from source](#-building-from-source)
-8. [👏 Credits](#-credits)
+Aavija lets you move files, photos and screenshots between nearby devices without a cloud service or an account. You close your fist in front of one device's camera to pick something up, then open your palm in front of another device to drop it. The transfer goes directly over your local Wi-Fi network and never touches a server.
 
 ---
 
-## 📦 Install
+## Install
 
-### 🍎 macOS — one-liner
+### macOS
+
+Run the installer from a terminal:
 
 ```bash
 curl -fsSL https://aavija.ponsrischool.in/install.sh | sh
 ```
 
-The installer prints a gradient banner, then walks you through **5 steps**:
+The script runs in five steps:
 
-| Step | What it does |
+| Step | What happens |
 | :--- | :--- |
-| **1** | Checks GitHub Releases for the latest `Aavija` version |
-| **2** | Downloads `Aavija-macOS.dmg` with a live progress bar |
-| **3** | Verifies the Apple disk image integrity (`hdiutil verify`) |
-| **4** | Installs `Aavija.app` → `/Applications` (asks for your password if needed) and clears the Gatekeeper quarantine flag |
-| **5** | **Verifies the SHA-256** of the download against the published checksum, then launches the app |
+| 1 | Checks GitHub Releases for the latest version of Aavija. |
+| 2 | Downloads `Aavija-macOS.dmg` and shows download progress. |
+| 3 | Verifies the disk image with `hdiutil verify`. |
+| 4 | Copies `Aavija.app` to `/Applications` (it asks for your password if needed) and clears the Gatekeeper quarantine flag. |
+| 5 | Checks the download's SHA-256 against the published checksum, then launches the app. |
 
-> Prefer to do it by hand? Download [`Aavija-macOS.dmg`](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg) or [`Aavija-macOS.app.zip`](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.app.zip), open the DMG and drag **Aavija.app** into **Applications**.
->
-> **Requirements:** macOS 14.0 Sonoma or later · Apple Silicon or Intel
+To install manually, download [`Aavija-macOS.dmg`](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg) or [`Aavija-macOS.app.zip`](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.app.zip), open the DMG and drag **Aavija.app** into **Applications**.
 
-### 🤖 Android
+Requires macOS 14.0 (Sonoma) or later, on Apple Silicon or Intel.
+
+### Android
 
 <p>
   <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="https://img.shields.io/badge/Google%20Play-Get%20it%20on-3DDC84?logo=googleplay&logoColor=white&style=for-the-badge" alt="Get Aavija on Google Play" /></a>
 </p>
 
-Sideloading instead? Grab [`Aavija.apk`](https://github.com/preert/Aavija/releases/latest/download/Aavija.apk) directly — **Android 8.0 (API 26) or later**.
+To sideload instead, download [`Aavija.apk`](https://github.com/preert/Aavija/releases/latest/download/Aavija.apk). Requires Android 8.0 (API 26) or later.
 
-### 🪟 Windows
+### Windows
 
 <p>
   <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="https://img.shields.io/badge/Microsoft%20Store-Get%20it%20from-0078D4?logo=microsoftstore&logoColor=white&style=for-the-badge" alt="Get Aavija from Microsoft Store" /></a>
 </p>
 
-Manual install: [`Aavija-windows.msix`](https://github.com/preert/Aavija/releases/latest/download/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/preert/Aavija/releases/latest/download/Aavija.exe) — **Windows 10 version 2004 (build 19041) or later**. First time on Windows? See [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for shortcuts, tray and firewall notes.
+For a manual install, download [`Aavija-windows.msix`](https://github.com/preert/Aavija/releases/latest/download/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/preert/Aavija/releases/latest/download/Aavija.exe). Requires Windows 10 version 2004 (build 19041) or later.
+
+If this is your first time on Windows, see [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for notes on shortcuts, the system tray and firewall settings.
 
 ---
 
-## 🤝 Supported platforms
+## Supported platforms
 
-| | Android | macOS | Windows |
+Transfers work between the following pairs of devices:
+
+| From / To | Android | macOS | Windows |
 | :--- | :---: | :---: | :---: |
-| **Android** | ✅ | ✅ | ✅ |
-| **macOS** | ✅ | — | ⏳ not yet |
-| **Windows** | ✅ | ⏳ not yet | — |
+| **Android** | Yes | Yes | Yes |
+| **macOS** | Yes | n/a | Not yet |
+| **Windows** | Yes | Not yet | n/a |
 
-Everything happens directly over your local Wi-Fi network — files never touch a server.
-
----
-
-## 🚀 Getting started
-
-1. **Install** Aavija on two devices connected to the same Wi-Fi network (see [Install](#-install) above).
-2. **Pair** — open Aavija on both devices, pick the other device, and enter the 6-digit PIN once. Devices remember each other after that.
-3. **GRAB** — close your fist in front of one device's camera to hold a file, photo, or one-shot screenshot.
-4. **RELEASE** — open your palm on the other device within 10 seconds. The file lands over local Wi-Fi in seconds.
-
-No account, no cloud, nothing to create. Google Sign-In is optional and only adds your name/photo to the pairing UI.
+All transfers happen directly over your local Wi-Fi network.
 
 ---
 
-## ✨ Features
+## Getting started
 
-### ✋ Mid-Air Hand Gestures
+1. **Install** Aavija on two devices connected to the same Wi-Fi network. See [Install](#install).
+2. **Pair the devices.** Open Aavija on both, select the other device and enter the 6-digit PIN once. After that, the devices remember each other.
+3. **Grab.** Close your fist in front of one device's camera to pick up a file, photo or one-shot screenshot.
+4. **Release.** Within 10 seconds, open your palm in front of the other device. The file arrives over Wi-Fi within a few seconds.
 
-- **GRAB**: close your fist in front of one device's camera to hold a file or screenshot.
-- **RELEASE**: open your palm on the other device within 10 seconds to catch and save it.
-- On-device computer vision (Apple Vision on macOS, Google MediaPipe on Android & Windows) sampling at 10 fps. The camera runs only while Gesture mode is active — no frames are ever recorded or transmitted.
+There is nothing to sign up for. Google Sign-In is optional and only adds your name and photo to the pairing screen.
 
-### 🖥 Screen & Active App Sharing *(macOS)*
+---
 
-- **Entire Screen**: capture your full desktop display.
-- **Active App**: isolate and capture only the frontmost window at Retina resolution with ScreenCaptureKit.
+## Features
 
-### 🖼 Edge-to-Edge Fluid Photo Viewer
+### Hand gestures
 
-- Receives photos and unfolds them full-screen — no borders, no card halos.
-- Multi-touch **pinch to zoom (1×–5×)** and pan · **double-tap** to zoom/reset · swipe down to dismiss.
-- Floating actions: *"આવતું છે"*, *"Open in Photos"* and *"Done"*.
+- **Grab:** closing your fist in front of a device's camera holds a file or screenshot.
+- **Release:** opening your palm on another device within 10 seconds receives and saves it.
+- Hand tracking runs on the device, using Apple Vision on macOS and Google MediaPipe on Android and Windows, sampling at 10 frames per second. The camera is only on while Gesture mode is active, and no frames are recorded or transmitted.
 
-### 🪟 Windows Native Client *(beta)*
+### Screen and active-app sharing (macOS)
 
-- Native WPF app with PIN pairing, file push/pull and screenshot capture.
-- Gesture detection via MediaPipe sidecar (native C++ MediaPipe DLL in progress).
+- **Entire screen:** captures your full desktop display.
+- **Active app:** captures only the frontmost window at Retina resolution, using ScreenCaptureKit.
 
-### 🌑 Magic Blackout Screen Mode
+### Full-screen photo viewer
 
-- Blacks out the Android screen and hides the status/navigation bars completely.
-- The background gesture camera keeps tracking hands while the screen stays pitch black.
+- Received photos open edge to edge, with no borders or card framing.
+- Pinch to zoom (1x to 5x) and pan, double-tap to zoom or reset, and swipe down to dismiss.
+- On-screen actions: "આવતું છે", "Open in Photos" and "Done".
 
-### 🔒 Zero-Trust Local Security
+### Windows client (beta)
+
+- Native WPF app with PIN pairing, file push and pull, and screenshot capture.
+- Gesture detection currently uses a Python MediaPipe sidecar. A native C++ MediaPipe DLL is in progress.
+
+### Blackout screen mode (Android)
+
+- Turns the screen fully black and hides the status and navigation bars.
+- The gesture camera keeps tracking your hands in the background while the screen stays dark.
+
+### Security
 
 - 6-digit challenge-response PIN authentication.
-- TLS 1.3 self-signed certificates with SHA-256 fingerprint pinning.
-- Path traversal protection (writes strictly inside `Downloads/Aavija` / `GestureShare`).
-- 200 MB maximum transfer limit per payload.
+- TLS 1.3 with self-signed certificates and SHA-256 fingerprint pinning.
+- Path traversal protection: files are only written inside `Downloads/Aavija` or `GestureShare`.
+- A 200 MB limit on each transfer.
 
-### 👤 Optional Google Sign-In
+### Optional Google Sign-In
 
-- Every feature works with no account. Sign-in only adds your name/photo to the pairing UI.
+- Every feature works without an account. Signing in only adds your name and photo to the pairing screen.
 
-### 🔊 Audio & Visual Feedback
+### Audio and visual feedback
 
-- Shutter + chime sound on capture.
-- Notch Eye HUD near the MacBook notch — closes on GRAB, opens on RELEASE.
-- Glowing transfer orb with Gujarati status text (*"જતું છે"* on Mac, *"આવતું છે"* on Android).
+- A shutter sound and chime play on capture.
+- On MacBooks, a HUD near the notch closes on Grab and opens on Release.
+- A transfer indicator shows Gujarati status text: "જતું છે" (sending) on Mac and "આવતું છે" (receiving) on Android.
 
 ---
 
-## 🖼 Showcase
+## Screenshots
 
-| Studio — drop files anywhere | Pair once with a 6-digit PIN |
+| Studio: drop files anywhere | Pair once with a 6-digit PIN |
 | :---: | :---: |
 | ![Aavija Studio](store-shots/out/01-studio.png) | ![Aavija Setup Guide](store-shots/out/04-setup-guide.png) |
 
 ---
 
-## 📐 Architecture
+## Project structure
 
 ```text
 Aavija/
-├── android/                 # Native Android App (Kotlin + Jetpack Compose)
+├── android/                 # Android app (Kotlin, Jetpack Compose)
 │   ├── app/src/main/java/com/aartiq/aavija/
-│   │   ├── MainActivity.kt        # UI, Themes, Magic Blackout Mode
+│   │   ├── MainActivity.kt        # UI, themes, blackout mode
 │   │   ├── PhotoViewer.kt         # Edge-to-edge pinch-to-zoom viewer
-│   │   ├── GestureCamera.kt       # MediaPipe HandLandmarker & CameraX
-│   │   ├── BonjourAdvertiser.kt   # Local NsdManager server & TLS socket
-│   │   ├── PeerDiscovery.kt       # mDNS discovery of Mac/Windows peers
+│   │   ├── GestureCamera.kt       # MediaPipe HandLandmarker and CameraX
+│   │   ├── BonjourAdvertiser.kt   # Local NsdManager server and TLS socket
+│   │   ├── PeerDiscovery.kt       # mDNS discovery of Mac and Windows peers
 │   │   ├── PeerConnector.kt       # TLS client for outgoing transfers
-│   │   ├── FileTransfer.kt        # File/screenshot framing (200 MB cap)
+│   │   ├── FileTransfer.kt        # File and screenshot framing (200 MB cap)
 │   │   ├── PairingCrypto.kt       # 6-digit PIN challenge-response
 │   │   └── AavijaAuthManager.kt   # Optional Google Sign-In
 │   └── app/build.gradle.kts
-├── mac/                     # Native macOS App (Swift + SwiftUI)
+├── mac/                     # macOS app (Swift, SwiftUI)
 │   ├── Aavija/
-│   │   ├── AavijaApp.swift        # Menu-bar entry point & lifecycle
-│   │   ├── ContentView.swift      # Menu-bar popover & controls
-│   │   ├── GestureEyeHUD.swift    # Notch Eye HUD overlay
-│   │   ├── MacScreenshot.swift    # ScreenCaptureKit (Screen & Active App)
-│   │   ├── HandCamera.swift       # AVFoundation + Apple Vision tracking
-│   │   ├── GestureMatcher.swift   # GRAB/RELEASE match window
+│   │   ├── AavijaApp.swift        # Menu-bar entry point and lifecycle
+│   │   ├── ContentView.swift      # Menu-bar popover and controls
+│   │   ├── GestureEyeHUD.swift    # Notch HUD overlay
+│   │   ├── MacScreenshot.swift    # ScreenCaptureKit (screen and active app)
+│   │   ├── HandCamera.swift       # AVFoundation and Apple Vision tracking
+│   │   ├── GestureMatcher.swift   # Grab/Release match window
 │   │   ├── Browser.swift          # mDNS browser for phone services
-│   │   ├── Connector.swift        # TLS client & pairing state machine
+│   │   ├── Connector.swift        # TLS client and pairing state machine
 │   │   └── FileReceiver.swift     # Inbound file handling
 │   └── project.yml                # XcodeGen specification
-├── windows/                 # Native Windows App (WPF / C#)
+├── windows/                 # Windows app (WPF, C#)
 │   ├── AavijaWindows/
-│   │   ├── MainWindow.xaml        # UI, Devices & Pair, drag & drop
+│   │   ├── MainWindow.xaml        # UI, device pairing, drag and drop
 │   │   └── Core/                  # DesktopListener, PhoneDiscovery,
 │   │                              # GestureController, PairingCrypto, TLS
 │   ├── mediapipe_sidecar/         # Python hand-tracking sidecar (beta)
-│   ├── native_hand_tracker/       # Native C++ MediaPipe tracker (WIP)
+│   ├── native_hand_tracker/       # Native C++ MediaPipe tracker (in progress)
 │   ├── AavijaWindows.Tests/       # Unit tests
-│   └── publish/                   # win-x64 / win-arm64 publish output
-├── web/                     # Official Website (HTML5, Tailwind CSS, Vercel)
-│   ├── index.html                 # Animated landing page (Gujarati + English)
-│   ├── install.sh                 # macOS one-line installer (see Install)
+│   └── publish/                   # win-x64 and win-arm64 publish output
+├── web/                     # Website (HTML5, Tailwind CSS, Vercel)
+│   ├── index.html                 # Landing page (Gujarati and English)
+│   ├── install.sh                 # macOS one-line installer
 │   ├── privacy.html               # Privacy policy
 │   ├── account-deletion.html      # Account deletion request page
-│   ├── docs.html                  # Protocol & security docs
+│   ├── docs.html                  # Protocol and security docs
 │   ├── llms.txt                   # LLM-oriented site summary
 │   └── vercel.json                # Vercel deployment configuration
 ├── fastlane/                # Google Play metadata (9 locales)
 ├── docs/                    # Play Store release guides, protocol docs
-├── tools/                   # Play publishing & screenshot scripts
-└── .github/workflows/       # CI: build + GitHub release (+ SHA-256 sums)
+├── tools/                   # Play publishing and screenshot scripts
+└── .github/workflows/       # CI: build and GitHub release (with SHA-256 sums)
 ```
 
 ---
 
-## 🛠 Building from source
+## Building from source
 
-### Android (APK)
+### Android
 
 ```bash
 cd android
 ./gradlew assembleDebug
-# APK generated at android/app/build/outputs/apk/debug/app-debug.apk
+# Output: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### macOS (.app & .dmg)
+### macOS
 
 ```bash
 brew install xcodegen
@@ -239,29 +251,28 @@ xcodegen generate --spec project.yml
 xcodebuild -project Aavija.xcodeproj -scheme Aavija -configuration Debug build
 ```
 
-Or use the one-liner installer during development:
+During development you can also use the installer script:
 
 ```bash
 curl -fsSL https://aavija.ponsrischool.in/install.sh | sh
 ```
 
-### Windows (.exe / .msix)
+### Windows
 
 ```powershell
 cd windows\AavijaWindows
 dotnet publish -c Release -r win-x64 --self-contained true -p:EnableWindowsTargeting=true -o ..\publish\win-x64
 ```
 
-See [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for install, shortcuts, tray and firewall notes.
+See [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for installation, shortcut, tray and firewall notes.
 
 ---
 
-## 👏 Credits
+## Credits and license
 
-Developed and maintained by **Preet Patel ([@preert](https://github.com/preert))**.
+Developed and maintained by Preet Patel ([@preert](https://github.com/preert)). Made in India.
 
-- GitHub: [preert/Aavija](https://github.com/preert/Aavija)
+- Repository: [preert/Aavija](https://github.com/preert/Aavija)
 - Website: [aavija.ponsrischool.in](https://aavija.ponsrischool.in)
-- Built with ❤️ in India
 
-Licensed under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
