@@ -1,0 +1,373 @@
+#!/bin/sh
+# =====================================================================
+#  આવી જા (Aavija) — macOS installer
+#  Install:  curl -fsSL https://aavija.ponsrischool.in/install.sh | sh
+#  Repo:     https://github.com/preert/Aavija
+#  Palette:  cyan-400 #22D3EE → sky-400 #38BDF8 → blue-500 #3B82F6
+# =====================================================================
+set -eu
+
+REPO="preert/Aavija"
+ASSET="Aavija-macOS.dmg"
+URL="https://github.com/${REPO}/releases/latest/download/${ASSET}"
+SUM_URL="${URL}.sha256"
+API="https://api.github.com/repos/${REPO}/releases/latest"
+INSTALL_DIR="${AAVIJA_INSTALL_DIR:-/Applications}"
+APP_NAME="Aavija.app"
+STEPS=5
+STEP=0
+MOUNT=""
+TMP=""
+
+# ---------------------------------------------------------------- colours
+# Site gradient: from-cyan-400 via-sky-400 to-blue-500 (tailwind palette)
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  case "${COLORTERM:-}" in
+    *truecolor*|*24bit*|*24BIT*)
+      G1=$(printf '\033[38;2;34;211;238m')   # #22D3EE cyan-400
+      G2=$(printf '\033[38;2;45;201;241m')   # #2DC9F1
+      G3=$(printf '\033[38;2;56;189;248m')   # #38BDF8 sky-400
+      G4=$(printf '\033[38;2;58;163;250m')   # #3AA3FA
+      G5=$(printf '\033[38;2;59;130;246m')   # #3B82F6 blue-500
+      ;;
+    *)
+      if [ "$(tput colors 2>/dev/null || echo 0)" -ge 256 ]; then
+        G1=$(printf '\033[38;5;51m')
+        G2=$(printf '\033[38;5;45m')
+        G3=$(printf '\033[38;5;39m')
+        G4=$(printf '\033[38;5;33m')
+        G5=$(printf '\033[38;5;69m')
+      else
+        G1=$(printf '\033[36m'); G2=$G1; G3=$G1; G4=$G1; G5=$G1
+      fi
+      ;;
+  esac
+  R=$(printf '\033[31m'); G=$(printf '\033[32m'); Y=$(printf '\033[33m')
+  D=$(printf '\033[2m');  N=$(printf '\033[0m'); BOLD=$(printf '\033[1m')
+else
+  G1=""; G2=""; G3=""; G4=""; G5=""
+  R=""; G=""; Y=""; D=""; N=""; BOLD=""
+fi
+
+# ---------------------------------------------------------------- helpers
+banner() {
+  if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-}" != "dumb" ]; then
+    case "${COLORTERM:-}" in
+      *truecolor*|*24bit*|*24BIT*) COLOR_MODE="truecolor" ;;
+      *)
+        if [ "$(tput colors 2>/dev/null || echo 0)" -ge 256 ]; then
+          COLOR_MODE="256"
+        else
+          COLOR_MODE="16"
+        fi
+        ;;
+    esac
+
+    printf '\033[?25l\n'
+    awk -v mode="$COLOR_MODE" '
+    BEGIN {
+      rows[1] = "  ####      ####    ##    ##  ######    ######    ####  "
+      rows[2] = "##    ##  ##    ##  ##    ##    ##          ##  ##    ##"
+      rows[3] = "########  ########  ##    ##    ##          ##  ########"
+      rows[4] = "##    ##  ##    ##   ##  ##     ##    ##    ##  ##    ##"
+      rows[5] = "##    ##  ##    ##    ####    ######   ######   ##    ##"
+      W = 56
+      H = 5
+
+      for (y = 1; y <= H; y++) {
+        for (x = 1; x <= W; x++) {
+          g[y, x] = (substr(rows[y], x, 1) == "#") ? 1 : 0
+        }
+      }
+      for (y = 1; y <= H; y++) {
+        for (x = 1; x <= W; x++) {
+          h[y, x] = 0
+          if (!g[y, x]) {
+            if ((x > 1 && g[y, x - 1]) || (x < W && g[y, x + 1]) || (y > 1 && g[y - 1, x]) || (y < H && g[y + 1, x])) {
+              h[y, x] = 1
+            }
+          }
+        }
+      }
+
+      # 256-color cyan -> sky -> blue ramp
+      c256[0] = 51; c256[1] = 45; c256[2] = 39; c256[3] = 33; c256[4] = 69
+      frames = 14
+
+      for (f = 1; f <= frames; f++) {
+        if (f > 1) printf "\033[8A"
+        prog = f / frames
+
+        for (y = 1; y <= H; y++) {
+          line = ""
+          last_esc = ""
+          for (x = 1; x <= W; x++) {
+            t = ((x - 1) / (W - 1)) * 0.8 + ((y - 1) / (H - 1)) * 0.2
+            local = (prog - t * 0.45) / 0.55
+
+            ch = " "
+            bri = 0
+            if (g[y, x]) {
+              if (local > 0.78)      { ch = "█"; bri = 1.00 }
+              else if (local > 0.52) { ch = "▓"; bri = 0.82 }
+              else if (local > 0.28) { ch = "▒"; bri = 0.58 }
+              else if (local > 0.05) { ch = "░"; bri = 0.35 }
+            } else if (h[y, x]) {
+              if (local > 0.08 && local <= 0.55) { ch = "░"; bri = 0.24 }
+            }
+
+            if (ch == " ") {
+              if (last_esc != "") { line = line "\033[0m"; last_esc = "" }
+              line = line " "
+            } else {
+              esc = color_esc(mode, t, bri)
+              if (esc != last_esc) { line = line esc; last_esc = esc }
+              line = line ch
+            }
+          }
+          if (last_esc != "") line = line "\033[0m"
+          printf "%s\033[K\n", line
+        }
+
+        # Smoothly expanding divider
+        div_w = int(54 * (prog > 0.85 ? 1 : prog / 0.85))
+        div = ""
+        for (i = 1; i <= div_w; i++) div = div "─"
+        printf "  %s%s\033[0m\033[K\n", color_esc(mode, 0.15, 0.65), div
+
+        # Taglines fade in near the end
+        if (prog >= 0.65) {
+          tag_esc = (prog >= 0.92) ? "\033[2m" : "\033[2;38;5;240m"
+          printf "%s        a i r d r o p   f o r   e v e r y o n e\033[0m\033[K\n", tag_esc
+          printf "%s       grab it in mid-air · release it anywhere\033[0m\033[K\n", tag_esc
+        } else {
+          printf "\033[K\n\033[K\n"
+        }
+
+        fflush()
+        if (f < frames) system("sleep 0.04")
+      }
+      printf "\n"
+      fflush()
+    }
+
+    function color_esc(mode, t, bri,    u, r, g_c, b, idx) {
+      if (mode == "truecolor") {
+        if (t <= 0.5) {
+          u = t * 2
+          r = 34 + (56 - 34) * u
+          g_c = 211 + (189 - 211) * u
+          b = 238 + (248 - 238) * u
+        } else {
+          u = (t - 0.5) * 2
+          r = 56 + (59 - 56) * u
+          g_c = 189 + (130 - 189) * u
+          b = 248 + (246 - 248) * u
+        }
+        r = int(r * bri); g_c = int(g_c * bri); b = int(b * bri)
+        return sprintf("\033[38;2;%d;%d;%dm", r, g_c, b)
+      } else if (mode == "256") {
+        idx = int(t * 4.99)
+        if (bri < 0.45) return "\033[2;38;5;" c256[idx] "m"
+        return "\033[38;5;" c256[idx] "m"
+      } else {
+        if (bri < 0.45) return "\033[2;36m"
+        return "\033[36m"
+      }
+    }
+    '
+    printf '\033[?25h'
+  else
+    printf '\n'
+    printf '%s\n' "  ████      ████    ██    ██  ██████    ██████    ████  "
+    printf '%s\n' "██    ██  ██    ██  ██    ██    ██          ██  ██    ██"
+    printf '%s\n' "████████  ████████  ██    ██    ██          ██  ████████"
+    printf '%s\n' "██    ██  ██    ██   ██  ██     ██    ██    ██  ██    ██"
+    printf '%s\n' "██    ██  ██    ██    ████    ██████   ██████   ██    ██"
+    printf '%s\n' "  ──────────────────────────────────────────────────────"
+    printf '%s\n' "        a i r d r o p   f o r   e v e r y o n e"
+    printf '%s\n' "       grab it in mid-air · release it anywhere"
+    printf '\n'
+  fi
+}
+
+step() {
+  STEP=$((STEP + 1))
+  printf '%s\n' "  ${BOLD}${G3}[${STEP}/${STEPS}]${N} ${BOLD}${1}${N}"
+}
+ok()   { printf '%s\n' "  ${G}✓${N} ${1}"; }
+info() { printf '%s\n' "  ${D}·${N} ${1}"; }
+warn() { printf '%s\n' "  ${Y}!${N} ${1}"; }
+die()  { printf '%s\n' "  ${R}✗${N} ${1}" >&2; cleanup; exit 1; }
+
+cleanup() {
+  if [ -t 1 ]; then
+    printf '\033[?25h' 2>/dev/null || true
+  fi
+  if [ -n "$MOUNT" ]; then
+    hdiutil detach "$MOUNT" -quiet >/dev/null 2>&1 || true
+  fi
+  if [ -n "$TMP" ]; then
+    rm -rf "$TMP" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT INT TERM
+
+clear_line() { printf '\033[2K\r' 2>/dev/null || true; }
+
+# ---------------------------------------------------------------- checks
+[ "$(uname -s)" = "Darwin" ] || die "Aavija's installer only supports macOS."
+command -v curl >/dev/null 2>&1 || die "curl is required (it ships with macOS)."
+
+ARCH=$(uname -m)
+case "$ARCH" in
+  arm64) ARCH_LABEL="Apple Silicon" ;;
+  *)     ARCH_LABEL="Intel" ;;
+esac
+OS_VERSION=$(sw_vers -productVersion 2>/dev/null || echo "unknown")
+
+banner
+printf '%s\n' "  ${D}macOS ${OS_VERSION} · ${ARCH_LABEL} · installs to ${INSTALL_DIR}${N}"
+printf '\n'
+
+# ------------------------------------------------------------- [1/5]
+step "Checking for the latest release…"
+LATEST=$(curl -fsSL --retry 2 --max-time 15 "$API" 2>/dev/null \
+  | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1 || true)
+LATEST=${LATEST:-"latest"}
+ok "Aavija ${LATEST}"
+
+case "$OS_VERSION" in
+  1[0-3].*|9.*) warn "Aavija targets macOS 14+ — it may not run on ${OS_VERSION}." ;;
+esac
+if [ -d "${INSTALL_DIR}/${APP_NAME}" ]; then
+  info "Existing install found — it will be replaced."
+fi
+
+# ------------------------------------------------------------- [2/5]
+step "Downloading ${ASSET}…"
+TMP=$(mktemp -d /tmp/aavija-install.XXXXXX)
+DMG="${TMP}/${ASSET}"
+if [ -t 2 ]; then
+  CURL_DL="curl -fL --retry 3 --connect-timeout 15 --progress-bar"
+else
+  CURL_DL="curl -fsSL --retry 3 --connect-timeout 15"
+  info "downloading…"
+fi
+
+# Up to 4 attempts, resuming a partial file when the connection drops
+DL_OK=0
+for attempt in 1 2 3 4; do
+  if [ "$attempt" -gt 1 ]; then
+    warn "Connection dropped — resuming (attempt ${attempt}/4)…"
+    sleep 2
+  fi
+  if [ -f "$DMG" ] && [ "$(stat -f%z "$DMG" 2>/dev/null || echo 0)" -gt 0 ]; then
+    RESUME="-C -"
+  else
+    RESUME=""
+  fi
+  if $CURL_DL $RESUME -o "$DMG" "$URL"; then
+    DL_OK=1
+    break
+  fi
+done
+clear_line
+[ "$DL_OK" = "1" ] || die "Download failed after 4 attempts — check your connection and try again."
+
+FILE_SIZE=$(stat -f%z "$DMG" 2>/dev/null || echo 0)
+[ "$FILE_SIZE" -ge 1048576 ] || die "Downloaded file looks corrupt (${FILE_SIZE} bytes)."
+ok "$(du -h "$DMG" | cut -f1 | tr -d ' ') downloaded"
+
+# ------------------------------------------------------------- [3/5]
+step "Verifying disk image…"
+if hdiutil verify "${TMP}/${ASSET}" -quiet; then
+  ok "Apple disk image integrity verified"
+else
+  warn "Could not verify disk image checksum — continuing."
+fi
+
+# ------------------------------------------------------------- [4/5]
+step "Installing ${APP_NAME} → ${INSTALL_DIR}…"
+MOUNT="${TMP}/mnt"
+mkdir -p "$MOUNT"
+hdiutil attach "${TMP}/${ASSET}" -nobrowse -readonly -mountpoint "$MOUNT" -quiet \
+  || die "Could not mount the disk image."
+[ -d "${MOUNT}/${APP_NAME}" ] || die "Disk image does not contain ${APP_NAME}."
+
+# Make sure the target folder exists (custom AAVIJA_INSTALL_DIR may not)
+if [ ! -d "$INSTALL_DIR" ]; then
+  if mkdir -p "$INSTALL_DIR" 2>/dev/null; then
+    :
+  else
+    sudo -p "  Password to create ${INSTALL_DIR}: " mkdir -p "$INSTALL_DIR" \
+      || die "Could not create ${INSTALL_DIR}."
+  fi
+fi
+
+if [ -w "$INSTALL_DIR" ]; then
+  rm -rf "${INSTALL_DIR}/${APP_NAME}"
+  ditto "${MOUNT}/${APP_NAME}" "${INSTALL_DIR}/${APP_NAME}"
+else
+  if ! ( : < /dev/tty ) 2>/dev/null; then
+    die "Administrator password required to write to ${INSTALL_DIR} — re-run in an interactive terminal."
+  fi
+  info "Administrator rights are required for ${INSTALL_DIR}."
+  sudo -p "  Password for ${INSTALL_DIR}: " rm -rf "${INSTALL_DIR}/${APP_NAME}" \
+    || die "Could not remove the existing install."
+  sudo -p "  Password for ${INSTALL_DIR}: " ditto "${MOUNT}/${APP_NAME}" "${INSTALL_DIR}/${APP_NAME}" \
+    || die "Installation failed."
+fi
+
+hdiutil detach "$MOUNT" -quiet >/dev/null 2>&1 || true
+MOUNT=""
+
+# Drop the Gatekeeper quarantine flag (curl downloads are unsigned builds)
+if [ -w "${INSTALL_DIR}/${APP_NAME}" ]; then
+  xattr -dr com.apple.quarantine "${INSTALL_DIR}/${APP_NAME}" 2>/dev/null || true
+else
+  sudo -p "  Password for ${INSTALL_DIR}: " \
+    xattr -dr com.apple.quarantine "${INSTALL_DIR}/${APP_NAME}" 2>/dev/null || true
+fi
+
+APP_VER=$(defaults read "${INSTALL_DIR}/${APP_NAME}/Contents/Info.plist" \
+  CFBundleShortVersionString 2>/dev/null || true)
+ok "${APP_NAME} installed${APP_VER:+ · version ${APP_VER}}"
+
+# ------------------------------------------------------------- [5/5]
+step "Verifying SHA-256…"
+COMPUTED=$(shasum -a 256 "${TMP}/${ASSET}" | awk '{print $1}')
+if curl -fsSL --retry 2 --max-time 15 -o "${TMP}/published.sha256" "$SUM_URL" 2>/dev/null; then
+  EXPECTED=$(awk 'NF {print $1; exit}' "${TMP}/published.sha256")
+  if [ -n "$EXPECTED" ] && [ "$(printf '%s' "$EXPECTED" | tr 'A-F' 'a-f')" = "$COMPUTED" ]; then
+    SHA_NOTE="verified against the published checksum"
+    ok "SHA-256 matches the published checksum"
+  else
+    die "SHA-256 mismatch — expected ${EXPECTED:-<none>}, got ${COMPUTED}."
+  fi
+else
+  SHA_NOTE="computed · no published checksum for ${LATEST} yet"
+  ok "SHA-256 computed"
+fi
+info "${D}${COMPUTED}${N}"
+
+printf '\n'
+printf '%s\n' "  ${G}${BOLD}✓ Aavija ${APP_VER:-$LATEST} installed${N}"
+printf '%s\n' "  ${D}  release ${LATEST} · macOS ${OS_VERSION} · ${ARCH_LABEL}${N}"
+printf '%s\n' "  ${D}  SHA-256 ${SHA_NOTE}${N}"
+printf '%s\n' "  ${D}  → Launch it from Applications, or run:  open -a Aavija${N}"
+printf '%s\n' "  ${D}  → Pair two devices on the same Wi-Fi with a 6-digit PIN,${N}"
+printf '%s\n' "  ${D}    then GRAB with a fist and RELEASE with an open palm.${N}"
+printf '\n'
+printf '%s\n' "  ${G1}Built with ${R}♥${G1} by ${BOLD}Preet Patel${N}${D} (@preert)${N}"
+printf '%s\n' "  ${D}github.com/preert/Aavija · aavija.ponsrischool.in${N}"
+printf '\n'
+
+rm -rf "$TMP" 2>/dev/null || true
+TMP=""
+
+if command -v open >/dev/null 2>&1; then
+  printf '%s\n' "  ${G3}▸${N} Launching Aavija…"
+  printf '\n'
+  open "${INSTALL_DIR}/${APP_NAME}" >/dev/null 2>&1 || true
+fi

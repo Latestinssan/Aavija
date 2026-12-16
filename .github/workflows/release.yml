@@ -208,6 +208,22 @@ jobs:
           find release-files -type f -exec cp {} dist/ \;
           ls -la dist/
 
+      - name: Generate SHA-256 Checksums
+        run: |
+          cd dist
+          ASSETS="Aavija.apk Aavija-macOS.dmg Aavija-macOS.app.zip Aavija.exe Aavija-windows.msix"
+          PRESENT=""
+          for f in $ASSETS; do
+            if [ -f "$f" ]; then
+              shasum -a 256 "$f" > "$f.sha256"
+              PRESENT="$PRESENT $f"
+            fi
+          done
+          if [ -n "$PRESENT" ]; then
+            shasum -a 256 $PRESENT > SHA256SUMS.txt
+            cat SHA256SUMS.txt
+          fi
+
       - name: Determine Tag
         id: tag
         run: |
@@ -253,5 +269,7 @@ jobs:
             dist/Aavija-macOS.app.zip
             dist/Aavija.exe
             dist/Aavija-windows.msix
+            dist/*.sha256
+            dist/SHA256SUMS.txt
           draft: false
           prerelease: false
