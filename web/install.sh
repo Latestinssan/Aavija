@@ -18,6 +18,9 @@ STEPS=5
 STEP=0
 MOUNT=""
 TMP=""
+BACKUP=""
+BACKUP_TAKEN=0
+INSTALL_OK=0
 
 # ---------------------------------------------------------------- colours
 # Site gradient: from-cyan-400 via-sky-400 to-blue-500 (tailwind palette)
@@ -201,6 +204,16 @@ warn() { printf '%s\n' "  ${Y}!${N} ${1}"; }
 die()  { printf '%s\n' "  ${R}✗${N} ${1}" >&2; cleanup; exit 1; }
 
 cleanup() {
+  # Roll back: if the new install never landed, put the old app back
+  if [ "$INSTALL_OK" != "1" ] && [ "$BACKUP_TAKEN" = "1" ] \
+     && [ -n "$BACKUP" ] && [ -d "$BACKUP" ] && [ ! -d "${INSTALL_DIR}/${APP_NAME}" ]; then
+    printf '%s\n' "  ${Y}!${N} Install did not finish — restoring the previous ${APP_NAME}." >&2
+    if [ -w "$INSTALL_DIR" ]; then
+      mv "$BACKUP" "${INSTALL_DIR}/${APP_NAME}" 2>/dev/null || true
+    else
+      sudo -p "  Password for ${INSTALL_DIR}: " mv "$BACKUP" "${INSTALL_DIR}/${APP_NAME}" 2>/dev/null || true
+    fi
+  fi
   if [ -t 1 ]; then
     printf '\033[?25h' 2>/dev/null || true
   fi
@@ -241,7 +254,7 @@ case "$OS_VERSION" in
   1[0-3].*|9.*) warn "Aavija targets macOS 14+ — it may not run on ${OS_VERSION}." ;;
 esac
 if [ -d "${INSTALL_DIR}/${APP_NAME}" ]; then
-  info "Existing install found — it will be replaced."
+  warn "Existing install found — it will be kept as ${APP_NAME}.backup"
 fi
 
 # ------------------------------------------------------------- [2/5]
@@ -249,9 +262,9 @@ step "Downloading ${ASSET}…"
 TMP=$(mktemp -d /tmp/aavija-install.XXXXXX)
 DMG="${TMP}/${ASSET}"
 if [ -t 2 ]; then
-  CURL_DL="curl -fL --retry 3 --connect-timeout 15 --progress-bar"
+  CURL_DL="curl -fL --retry 3 --connect-timeout 15 --progress-bar --max-time 900 --speed-limit 5120 --speed-time 30"
 else
-  CURL_DL="curl -fsSL --retry 3 --connect-timeout 15"
+  CURL_DL="curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 --speed-limit 5120 --speed-time 30"
   info "downloading…"
 fi
 
@@ -280,18 +293,34 @@ FILE_SIZE=$(stat -f%z "$DMG" 2>/dev/null || echo 0)
 ok "$(du -h "$DMG" | cut -f1 | tr -d ' ') downloaded"
 
 # ------------------------------------------------------------- [3/5]
-step "Verifying disk image…"
-if hdiutil verify "${TMP}/${ASSET}" -quiet; then
+step "Verifying SHA-256…"
+COMPUTED=$(shasum -a 256 "$DMG" | awk '{print $1}')
+if curl -fsSL --retry 2 --max-time 15 -o "${TMP}/published.sha256" "$SUM_URL" 2>/dev/null; then
+  EXPECTED=$(awk 'NF {print $1; exit}' "${TMP}/published.sha256")
+  if [ -n "$EXPECTED" ] && [ "$(printf '%s' "$EXPECTED" | tr 'A-F' 'a-f')" = "$COMPUTED" ]; then
+    SHA_NOTE="verified against the published checksum"
+    ok "SHA-256 matches the published checksum"
+  else
+    die "SHA-256 mismatch — expected ${EXPECTED:-<none>}, got ${COMPUTED}."
+  fi
+else
+  SHA_NOTE="computed · no published checksum for ${LATEST} yet"
+  warn "No published checksum for ${LATEST} — could not verify authenticity."
+  ok "SHA-256 computed (integrity only, not authenticity)"
+fi
+info "${D}${COMPUTED}${N}"
+
+# ------------------------------------------------------------- [4/5]
+step "Verifying disk image & installing → ${INSTALL_DIR}…"
+if hdiutil verify "$DMG" -quiet; then
   ok "Apple disk image integrity verified"
 else
   warn "Could not verify disk image checksum — continuing."
 fi
 
-# ------------------------------------------------------------- [4/5]
-step "Installing ${APP_NAME} → ${INSTALL_DIR}…"
 MOUNT="${TMP}/mnt"
 mkdir -p "$MOUNT"
-hdiutil attach "${TMP}/${ASSET}" -nobrowse -readonly -mountpoint "$MOUNT" -quiet \
+hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$MOUNT" -quiet \
   || die "Could not mount the disk image."
 [ -d "${MOUNT}/${APP_NAME}" ] || die "Disk image does not contain ${APP_NAME}."
 
@@ -305,19 +334,34 @@ if [ ! -d "$INSTALL_DIR" ]; then
   fi
 fi
 
+# Keep the previous install until the new one is in place (rollback on failure)
+BACKUP="${INSTALL_DIR}/${APP_NAME}.backup"
+BACKUP_TAKEN=0
+if [ -d "${INSTALL_DIR}/${APP_NAME}" ]; then
+  warn "Existing install found — keeping it as ${APP_NAME}.backup"
+  if [ -w "$INSTALL_DIR" ]; then
+    rm -rf "$BACKUP"
+    mv "${INSTALL_DIR}/${APP_NAME}" "$BACKUP"
+  else
+    sudo -p "  Password for ${INSTALL_DIR}: " rm -rf "$BACKUP"
+    sudo -p "  Password for ${INSTALL_DIR}: " mv "${INSTALL_DIR}/${APP_NAME}" "$BACKUP" \
+      || die "Could not move the existing install aside."
+  fi
+  BACKUP_TAKEN=1
+fi
+
 if [ -w "$INSTALL_DIR" ]; then
-  rm -rf "${INSTALL_DIR}/${APP_NAME}"
   ditto "${MOUNT}/${APP_NAME}" "${INSTALL_DIR}/${APP_NAME}"
 else
   if ! ( : < /dev/tty ) 2>/dev/null; then
     die "Administrator password required to write to ${INSTALL_DIR} — re-run in an interactive terminal."
   fi
   info "Administrator rights are required for ${INSTALL_DIR}."
-  sudo -p "  Password for ${INSTALL_DIR}: " rm -rf "${INSTALL_DIR}/${APP_NAME}" \
-    || die "Could not remove the existing install."
   sudo -p "  Password for ${INSTALL_DIR}: " ditto "${MOUNT}/${APP_NAME}" "${INSTALL_DIR}/${APP_NAME}" \
     || die "Installation failed."
 fi
+
+[ -d "${INSTALL_DIR}/${APP_NAME}" ] || die "Installation did not produce ${APP_NAME}."
 
 hdiutil detach "$MOUNT" -quiet >/dev/null 2>&1 || true
 MOUNT=""
@@ -332,24 +376,18 @@ fi
 
 APP_VER=$(defaults read "${INSTALL_DIR}/${APP_NAME}/Contents/Info.plist" \
   CFBundleShortVersionString 2>/dev/null || true)
+INSTALL_OK=1
 ok "${APP_NAME} installed${APP_VER:+ · version ${APP_VER}}"
 
 # ------------------------------------------------------------- [5/5]
-step "Verifying SHA-256…"
-COMPUTED=$(shasum -a 256 "${TMP}/${ASSET}" | awk '{print $1}')
-if curl -fsSL --retry 2 --max-time 15 -o "${TMP}/published.sha256" "$SUM_URL" 2>/dev/null; then
-  EXPECTED=$(awk 'NF {print $1; exit}' "${TMP}/published.sha256")
-  if [ -n "$EXPECTED" ] && [ "$(printf '%s' "$EXPECTED" | tr 'A-F' 'a-f')" = "$COMPUTED" ]; then
-    SHA_NOTE="verified against the published checksum"
-    ok "SHA-256 matches the published checksum"
-  else
-    die "SHA-256 mismatch — expected ${EXPECTED:-<none>}, got ${COMPUTED}."
-  fi
-else
-  SHA_NOTE="computed · no published checksum for ${LATEST} yet"
-  ok "SHA-256 computed"
+step "Cleaning up…"
+rm -rf "$TMP" 2>/dev/null || true
+TMP=""
+ok "Temporary files removed"
+if [ "$BACKUP_TAKEN" = "1" ]; then
+  info "Previous install kept at ${BACKUP}"
+  info "remove it with:  rm -rf \"${BACKUP}\""
 fi
-info "${D}${COMPUTED}${N}"
 
 printf '\n'
 printf '%s\n' "  ${G}${BOLD}✓ Aavija ${APP_VER:-$LATEST} installed${N}"
@@ -362,9 +400,6 @@ printf '\n'
 printf '%s\n' "  ${G1}Built with ${R}♥${G1} by ${BOLD}Preet Patel${N}${D} (@preert)${N}"
 printf '%s\n' "  ${D}github.com/preert/Aavija · aavija.ponsrischool.in${N}"
 printf '\n'
-
-rm -rf "$TMP" 2>/dev/null || true
-TMP=""
 
 if command -v open >/dev/null 2>&1; then
   printf '%s\n' "  ${G3}▸${N} Launching Aavija…"

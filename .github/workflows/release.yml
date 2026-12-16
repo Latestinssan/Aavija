@@ -233,36 +233,60 @@ jobs:
             echo "RELEASE_TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
           fi
 
+      - name: Extract release notes from CHANGELOG
+        id: notes
+        run: |
+          VER="${{ steps.tag.outputs.RELEASE_TAG }}"
+          VER="${VER#v}"
+          awk -v ver="$VER" 'BEGIN{p=0} /^## \[/{ if(p) exit; if(index($0,"[" ver "]")) p=1 } p' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "_See the repository CHANGELOG for details._" > notes.md
+          fi
+          {
+            echo "notes<<__AAVIJA_NOTES__"
+            cat notes.md
+            echo "__AAVIJA_NOTES__"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.RELEASE_TAG }}
           name: "Aavija ${{ steps.tag.outputs.RELEASE_TAG }}"
           body: |
-            ### આવી જા (Aavija) — Gesture AirDrop over Local Wi-Fi
-            
+            ### આવી જા (Aavija) ${{ steps.tag.outputs.RELEASE_TAG }} — Gesture AirDrop over Local Wi-Fi
+
             AirDrop for everyone: grab a file in mid-air on one device and release it on another. Android, Windows and Mac over local Wi-Fi — no cloud, no account required, just a hand gesture.
-            
-            #### 📦 Downloads:
-            - **Android (ARM64 / Universal)**: [`Aavija.apk`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.apk)
-            - **macOS Apple Silicon / Intel**: [`Aavija-macOS.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.dmg) or [`Aavija-macOS.app.zip`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.app.zip)
-            - **Windows 10 2004+**: [`Aavija-windows.msix`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.exe)
-            
-            #### 🤝 Support matrix:
+
+            #### 📝 What's changed
+
+            ${{ steps.notes.outputs.notes }}
+
+            #### 📦 Download
+
+            | Platform | Get it |
+            | :--- | :--- |
+            | 🤖 Android (Play Store) | https://play.google.com/store/apps/details?id=com.aartiq.aavija |
+            | 🤖 Android (APK) | [`Aavija.apk`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.apk) |
+            | 🍎 macOS (one-liner) | `curl -fsSL https://aavija.ponsrischool.in/install.sh \| sh` |
+            | 🍎 macOS (DMG / ZIP) | [`Aavija-macOS.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.dmg) · [`Aavija-macOS.app.zip`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.app.zip) |
+            | 🪟 Microsoft Store | https://apps.microsoft.com/detail/9PHCR9F31J06 |
+            | 🪟 Windows (MSIX / EXE) | [`Aavija-windows.msix`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-windows.msix) · [`Aavija.exe`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.exe) |
+
+            #### 🔒 Verify your download
+
+            Every asset ships with a `.sha256` companion file plus `SHA256SUMS.txt` in this release. The macOS installer checks it automatically in step 5 of `curl … | sh`.
+
+            #### 🤝 Support matrix
+
             - ✅ Android ↔ Android, Android ↔ macOS, Android ↔ Windows
-            - ⏳ Mac ↔ Windows: not yet
-            
-            #### ✨ Highlights:
-            - **Hand Gesture Sharing**: GRAB with a fist, RELEASE with an open palm — files travel over your local Wi-Fi and land in seconds.
-            - **Full Screen Edge-to-Edge Viewer**: With multi-touch pinch, zoom, and pan.
-            - **Magic Blackout Screen Mode**: Background gesture camera with hidden system bars.
-            - **Screen & Active App Sharing**: Choose between entire screen or frontmost app capture (macOS).
-            - **Local Security**: 6-digit PIN pairing, TLS 1.3 with SHA-256 certificate fingerprint pinning, no cloud tracking.
-            
-            #### 📝 Notes:
+            - ⏳ macOS ↔ Windows: not yet
+
+            #### 📝 Notes
+
             - Windows gesture detection is **beta** (MediaPipe sidecar).
-            - Google Play: coming soon (currently in closed testing).
             - Google Sign-In is optional — every feature works without an account.
+            - Docs: https://aavija.ponsrischool.in/docs · Privacy: https://aavija.ponsrischool.in/privacy
           files: |
             dist/Aavija.apk
             dist/Aavija-macOS.dmg

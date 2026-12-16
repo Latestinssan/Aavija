@@ -29,6 +29,7 @@
   <a href="https://youtu.be/MzRZ1XpqWqM">Trailer</a>
   &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in">Website</a>
   &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in/docs">Documentation</a>
+  &nbsp;|&nbsp; <a href="CHANGELOG.md">Changelog</a>
   &nbsp;|&nbsp; <a href="PRIVACY.md">Privacy</a>
 </p>
 
