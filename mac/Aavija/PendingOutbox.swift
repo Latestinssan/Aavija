@@ -41,7 +41,7 @@ final class PendingOutbox: ObservableObject {
     }
 
     /// Copies user-selected or share-extension URLs into the app's outbox storage.
-    nonisolated static func stageURLs(_ urls: [URL], into outboxDir: URL? = nil) -> [PreparedFile] {
+    nonisolated static func stageURLs(_ urls: [URL], into outboxDir: URL? = nil, maxBytes: Int64 = 200 * 1024 * 1024) -> [PreparedFile] {
         let baseDir: URL = {
             if let outboxDir { return outboxDir }
             let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
@@ -62,7 +62,7 @@ final class PendingOutbox: ObservableObject {
                 }
                 try FileManager.default.copyItem(at: url, to: dest)
                 let data = try Data(contentsOf: dest)
-                if data.count > 200 * 1024 * 1024 {
+                if Int64(data.count) > maxBytes {
                     try? FileManager.default.removeItem(at: dest)
                     continue
                 }
@@ -92,7 +92,7 @@ final class PendingOutbox: ObservableObject {
             options: [.skipsHiddenFiles]
         ))?.filter { $0.lastPathComponent != "manifest.json" } ?? []
 
-        let staged = Self.stageURLs(files, into: dir)
+        let staged = Self.stageURLs(files, into: dir, maxBytes: MacSettingsStore.shared.maxFileBytes)
         try? FileManager.default.removeItem(at: batchDir)
         return staged
     }

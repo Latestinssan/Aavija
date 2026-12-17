@@ -159,6 +159,10 @@ fun SettingsSheet(
         searchQuery,
         "auto open", "photo", "image", "viewer", "received", "transfer",
     )
+    val matchMaxFileSize = matchesQuery(
+        searchQuery,
+        "file size", "limit", "max", "mb", "gb", "unlimited", "transfer",
+    )
 
     val matchTheme = matchesQuery(
         searchQuery,
@@ -215,7 +219,7 @@ fun SettingsSheet(
 
     val anyVisible = matchAuthCard || matchPrivacyPolicy || matchAccountDeletionLink ||
         matchAutoStop || matchScreenCapture || matchCameraLens || matchSensitivity ||
-        matchAutoDiscovery || matchAutoOpenPhotos ||
+        matchAutoDiscovery || matchAutoOpenPhotos || matchMaxFileSize ||
         matchTheme || matchSounds || matchHaptics || matchKeepAwake ||
         matchBlackout || matchGuide || matchHelp || (onOpenGemini != null && matchAssistant) ||
         matchPairedDevices || matchClearCache || matchResetPairing || matchAbout
@@ -653,7 +657,7 @@ fun SettingsSheet(
                     }
 
                     // Section 2: Network & Transfers
-                    if (matchAutoDiscovery || matchAutoOpenPhotos) {
+                    if (matchAutoDiscovery || matchAutoOpenPhotos || matchMaxFileSize) {
                         SettingsSection(icon = Icons.Filled.Wifi, title = "Network & Transfers", isDark = isDark) {
                             var needsSpacer = false
                             if (matchAutoDiscovery) {
@@ -677,6 +681,30 @@ fun SettingsSheet(
                                     checked = settings.autoOpenReceivedPhotos,
                                     onCheckedChange = { enabled ->
                                         updateSettings { runtime.settingsStore.setAutoOpenReceivedPhotos(enabled) }
+                                    },
+                                    isDark = isDark,
+                                )
+                                needsSpacer = true
+                            }
+
+                            if (matchMaxFileSize) {
+                                if (needsSpacer) Spacer(Modifier.height(12.dp))
+                                val sizeOptions = listOf(50, 200, 500, 1024, 0)
+                                val currentLimit = if (settings.maxFileSizeMb in sizeOptions) settings.maxFileSizeMb else 200
+                                SettingsSegmentedRow(
+                                    title = "Max File Size Limit",
+                                    subtitle = "Maximum size allowed per shared or received file.",
+                                    options = sizeOptions,
+                                    selected = currentLimit,
+                                    labelOf = { mb ->
+                                        when (mb) {
+                                            0 -> "Unlimited"
+                                            1024 -> "1 GB"
+                                            else -> "$mb MB"
+                                        }
+                                    },
+                                    onSelect = { mb ->
+                                        updateSettings { runtime.settingsStore.setMaxFileSizeMb(mb) }
                                     },
                                     isDark = isDark,
                                 )

@@ -230,6 +230,14 @@ final class MacListener: ObservableObject {
                         case .ok(let path):
                             AavijaSound.shared.transferComplete()
                             AavijaNotifications.shared.notifyFileReceived(filename: filename, path: path)
+                            TransferHistoryStore.shared.add(
+                                direction: .received,
+                                fileName: filename,
+                                sizeBytes: Int64(size),
+                                peerName: "LAN Peer",
+                                filePath: path,
+                                success: true
+                            )
                             self.lastStatus = "Received \(filename) ✓"
                             self.sendJSON(["type": "received"], on: conn) { _ in conn.cancel() }
                         case .failed(let reason):

@@ -1,0 +1,4 @@
+• Translucent glassmorphic home-screen widget showing recent transfers & Wi-Fi status.
+• Recent file transfer history with live file status (Available, Deleted / Moved, Failed, Queued).
+• Configurable max file size limit (50 MB to Unlimited) in Settings.
+• Native Share Sheet, offline auto-send queue, and transfer notifications.

@@ -24,6 +24,8 @@ public class AppSettings
     public bool AutoDiscoveryEnabled { get; set; } = true;
     public bool ScreenCaptureEnabled { get; set; } = true;
     public string GestureSensitivity { get; set; } = "Balanced";
+    public int MaxFileSizeMb { get; set; } = 200;
+    public long MaxFileBytes => MaxFileSizeMb <= 0 ? long.MaxValue : (long)MaxFileSizeMb * 1024L * 1024L;
     public bool ShowFloatingEyeHud { get; set; } = true;
     public bool MinimizeToTrayOnClose { get; set; } = true;
     public bool AutoOpenReceivedImages { get; set; } = false;
@@ -54,6 +56,7 @@ public class AppSettingsStore
             _path = Path.Combine(dir, "settings.json");
         }
         Settings = Load();
+        Protocol.MaxFileBytes = Settings.MaxFileBytes;
     }
 
     private AppSettings Load()
@@ -72,6 +75,7 @@ public class AppSettingsStore
 
     public void Save()
     {
+        Protocol.MaxFileBytes = Settings.MaxFileBytes;
         lock (_lock)
         {
             var json = JsonSerializer.Serialize(Settings, new JsonSerializerOptions { WriteIndented = true });

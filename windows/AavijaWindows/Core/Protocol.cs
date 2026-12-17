@@ -15,7 +15,7 @@ namespace Aavija.Core;
 public static class Protocol
 {
     public const string Platform = "windows";
-    public const long MaxFileBytes = 200L * 1024 * 1024;
+    public static long MaxFileBytes { get; set; } = 200L * 1024 * 1024;
     public const int MaxHeaderLineBytes = 8192;
 
     public static string PairMessage(string name, string proofHex, string requestId) =>

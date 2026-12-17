@@ -736,7 +736,17 @@ class PeerConnector(
                 advertiser.removeOutgoing(file)
                 advertiser.markFileGrabbed(false)
                 AavijaSounds.transferComplete()
-                AavijaRuntime.get(context).onOutgoingFileDelivered(file.name, peer.name)
+                val runtime = AavijaRuntime.get(context)
+                runtime.historyStore.add(
+                    direction = TransferHistoryStore.Direction.SENT,
+                    fileName = file.name,
+                    sizeBytes = file.size,
+                    peerName = peer.name,
+                    uriString = file.uri.toString(),
+                    localPath = if (file.uri.scheme == "file") file.uri.path else null,
+                    success = true,
+                )
+                runtime.onOutgoingFileDelivered(file.name, peer.name)
                 advertiser.reportPeerTransfer(
                     "Sent ${file.name} to ${peer.name} ✓",
                     failed = false,
@@ -831,6 +841,14 @@ class PeerConnector(
                 val uri = sink.commit()
                 AavijaSounds.transferComplete()
                 AavijaNotifications.notifyFileReceived(context, uri, header.filename, peer.name)
+                AavijaRuntime.get(context).historyStore.add(
+                    direction = TransferHistoryStore.Direction.RECEIVED,
+                    fileName = header.filename,
+                    sizeBytes = header.size,
+                    peerName = peer.name,
+                    uriString = uri?.toString(),
+                    success = true,
+                )
                 advertiser.onPeerFileSaved(uri, header.filename)
                 advertiser.reportPeerTransfer(
                     "Saved ${header.filename} to ${ReceivedFiles.DISPLAY_FOLDER}",

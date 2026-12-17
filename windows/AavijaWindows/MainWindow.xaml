@@ -913,7 +913,7 @@
                         <CheckBox x:Name="ScreenCaptureToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="SettingsToggle_Click" />
                       </Grid>
 
-                      <Grid>
+                      <Grid Margin="0,0,0,12">
                         <StackPanel>
                           <TextBlock Text="Gesture Sensitivity" FontSize="13.5" FontWeight="SemiBold" />
                           <TextBlock Text="Balance speed vs stability for mid-air GRAB and RELEASE detection." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
@@ -922,6 +922,20 @@
                           <ComboBoxItem Content="Fast" />
                           <ComboBoxItem Content="Balanced" />
                           <ComboBoxItem Content="Precise" />
+                        </ComboBox>
+                      </Grid>
+
+                      <Grid>
+                        <StackPanel>
+                          <TextBlock Text="Max File Size Limit" FontSize="13.5" FontWeight="SemiBold" />
+                          <TextBlock Text="Maximum size allowed per shared or received file." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ComboBox x:Name="MaxFileSizeCombo" HorizontalAlignment="Right" VerticalAlignment="Center" Width="120" SelectionChanged="MaxFileSizeCombo_SelectionChanged">
+                          <ComboBoxItem Content="50 MB" Tag="50" />
+                          <ComboBoxItem Content="200 MB" Tag="200" />
+                          <ComboBoxItem Content="500 MB" Tag="500" />
+                          <ComboBoxItem Content="1 GB" Tag="1024" />
+                          <ComboBoxItem Content="Unlimited" Tag="0" />
                         </ComboBox>
                       </Grid>
                     </StackPanel>

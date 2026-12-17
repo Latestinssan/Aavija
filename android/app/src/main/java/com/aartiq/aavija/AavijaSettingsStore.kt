@@ -33,7 +33,11 @@ data class AavijaSettings(
     val hapticsEnabled: Boolean = true,
     val autoOpenReceivedPhotos: Boolean = true,
     val keepScreenAwake: Boolean = false,
-)
+    val maxFileSizeMb: Int = 200,
+) {
+    val maxFileBytes: Long
+        get() = if (maxFileSizeMb <= 0) Long.MAX_VALUE else maxFileSizeMb.toLong() * 1024L * 1024L
+}
 
 /**
  * Persisted settings store for Aavija, backed by SharedPreferences and exposed
@@ -54,6 +58,7 @@ class AavijaSettingsStore private constructor(context: Context) {
         private const val KEY_HAPTICS = "haptics_enabled"
         private const val KEY_AUTO_OPEN_PHOTOS = "auto_open_received_photos"
         private const val KEY_KEEP_SCREEN_AWAKE = "keep_screen_awake"
+        private const val KEY_MAX_FILE_SIZE_MB = "max_file_size_mb"
 
         @Volatile
         private var instance: AavijaSettingsStore? = null
@@ -94,6 +99,7 @@ class AavijaSettingsStore private constructor(context: Context) {
             hapticsEnabled = prefs.getBoolean(KEY_HAPTICS, true),
             autoOpenReceivedPhotos = prefs.getBoolean(KEY_AUTO_OPEN_PHOTOS, true),
             keepScreenAwake = prefs.getBoolean(KEY_KEEP_SCREEN_AWAKE, false),
+            maxFileSizeMb = prefs.getInt(KEY_MAX_FILE_SIZE_MB, 200),
         )
     }
 
@@ -111,6 +117,7 @@ class AavijaSettingsStore private constructor(context: Context) {
             .putBoolean(KEY_HAPTICS, updated.hapticsEnabled)
             .putBoolean(KEY_AUTO_OPEN_PHOTOS, updated.autoOpenReceivedPhotos)
             .putBoolean(KEY_KEEP_SCREEN_AWAKE, updated.keepScreenAwake)
+            .putInt(KEY_MAX_FILE_SIZE_MB, updated.maxFileSizeMb)
             .apply()
     }
 
@@ -118,6 +125,7 @@ class AavijaSettingsStore private constructor(context: Context) {
     fun setAutoStopOnBackground(enabled: Boolean) = update { it.copy(autoStopOnBackground = enabled) }
     fun setScreenCaptureEnabled(enabled: Boolean) = update { it.copy(screenCaptureEnabled = enabled) }
     fun setAutoDiscoveryEnabled(enabled: Boolean) = update { it.copy(autoDiscoveryEnabled = enabled) }
+    fun setMaxFileSizeMb(mb: Int) = update { it.copy(maxFileSizeMb = mb) }
     fun setCameraLens(lens: CameraLensPreference) = update { it.copy(cameraLens = lens) }
     fun setGestureSensitivity(sensitivity: GestureSensitivity) = update { it.copy(gestureSensitivity = sensitivity) }
     fun setSoundEffectsEnabled(enabled: Boolean) = update { it.copy(soundEffectsEnabled = enabled) }

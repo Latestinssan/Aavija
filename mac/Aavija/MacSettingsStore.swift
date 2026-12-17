@@ -48,6 +48,13 @@ final class MacSettingsStore: ObservableObject {
     @Published var downloadFolderPath: String {
         didSet { defaults.set(downloadFolderPath, forKey: Keys.downloadFolder) }
     }
+    @Published var maxFileSizeMb: Int {
+        didSet { defaults.set(maxFileSizeMb, forKey: Keys.maxFileSizeMb) }
+    }
+
+    var maxFileBytes: Int64 {
+        maxFileSizeMb <= 0 ? Int64.max : Int64(maxFileSizeMb) * 1024 * 1024
+    }
 
     static var defaultDownloadFolderPath: String {
         let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first!
@@ -66,6 +73,7 @@ final class MacSettingsStore: ObservableObject {
         static let showHud = "aavija.settings.showHud"
         static let sensitivity = "aavija.settings.sensitivity"
         static let downloadFolder = "aavija.settings.downloadFolder"
+        static let maxFileSizeMb = "aavija.settings.maxFileSizeMb"
     }
 
     private init() {
@@ -79,6 +87,7 @@ final class MacSettingsStore: ObservableObject {
         self.showGestureHud = d.object(forKey: Keys.showHud) as? Bool ?? true
         self.gestureSensitivity = GestureSensitivity(rawValue: d.string(forKey: Keys.sensitivity) ?? "") ?? .balanced
         self.downloadFolderPath = d.string(forKey: Keys.downloadFolder) ?? Self.defaultDownloadFolderPath
+        self.maxFileSizeMb = d.object(forKey: Keys.maxFileSizeMb) as? Int ?? 200
         applyAppearance()
     }
 

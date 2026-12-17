@@ -46,6 +46,8 @@ final class Connector: ObservableObject {
 
     /// Copy the file we're sending so later steps can name it in the result.
     private var sendingName: String?
+    private var sendingPath: String?
+    private var sendingSize: Int64 = 0
     /// SHA-256 computed off the main thread before the send began.
     private var sendingSHA: String?
 
@@ -872,6 +874,14 @@ final class Connector: ObservableObject {
                             self.transferStatus = "Saved \(header.filename) to \(path)"
                             AavijaSound.shared.transferComplete()
                             AavijaNotifications.shared.notifyFileReceived(filename: header.filename, path: path)
+                            TransferHistoryStore.shared.add(
+                                direction: .received,
+                                fileName: header.filename,
+                                sizeBytes: Int64(header.size),
+                                peerName: self.store.pairedPhoneName ?? "Device",
+                                filePath: path,
+                                success: true
+                            )
                             GestureEyeModel.shared.delivered("Saved \(header.filename)")
                             if MacSettingsStore.shared.autoOpenReceivedImages && Self.isImageFilename(header.filename) {
                                 NSWorkspace.shared.open(URL(fileURLWithPath: path))
@@ -1280,6 +1290,7 @@ final class Connector: ObservableObject {
                 guard let self else { return }
                 switch result {
                 case .success(let (data, sha)):
+                    self.sendingPath = url.path
                     self.beginSend(data: data, name: url.lastPathComponent, sha256: sha)
                 case .failure(let error):
                     self.transferStatus = "Couldn't read that file: \(error.localizedDescription)"
@@ -1345,8 +1356,10 @@ final class Connector: ObservableObject {
 
     /// The file is in memory; dial the phone and push it.
     private func beginSend(data: Data, name: String, sha256: String? = nil) {
-        guard data.count <= Self.maxFileBytes else {
-            transferStatus = "File too large (max 200 MB)."
+        let limit = MacSettingsStore.shared.maxFileBytes
+        guard Int64(data.count) <= limit else {
+            let mb = MacSettingsStore.shared.maxFileSizeMb
+            transferStatus = "File too large (max \(mb <= 0 ? "limit" : "\(mb) MB"))."
             return
         }
         // Re-read the endpoint/token here: time passed while the file loaded.
@@ -1356,6 +1369,7 @@ final class Connector: ObservableObject {
         }
 
         sendingName = name
+        sendingSize = Int64(data.count)
         sendingSHA = sha256
         transferStatus = "Sending \(name)…"
         isTransferring = true
@@ -1530,6 +1544,15 @@ final class Connector: ObservableObject {
                         filename: sentName,
                         toDevice: self.store.pairedPhoneName ?? "Phone"
                     )
+                    TransferHistoryStore.shared.add(
+                        direction: .sent,
+                        fileName: sentName,
+                        sizeBytes: self.sendingSize,
+                        peerName: self.store.pairedPhoneName ?? "Device",
+                        filePath: self.sendingPath,
+                        success: true
+                    )
+                    self.sendingPath = nil
                     self.onOutgoingDelivered?(sentName)
                     GestureEyeModel.shared.delivered("Sent \(sentName)")
                     // A held file has been delivered; don't keep its bytes in

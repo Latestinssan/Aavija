@@ -29,6 +29,7 @@
 		9E535AAC8BD1894EF86E0401 /* PendingOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470D66351A767330D8ECE62F /* PendingOutbox.swift */; };
 		A25CD042747FEE9E9BA21069 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85596E3ED35749CEF279C4B /* ShareViewController.swift */; };
 		ABE724C462E5EB189D67ECF5 /* MacSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6EBB2D3A5B8F7FDE40562A /* MacSettingsStore.swift */; };
+		AC13E9BAA23BBE890B34E486 /* TranslucentWidgetWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB42C2C1C078A97E1A861907 /* TranslucentWidgetWindow.swift */; };
 		B181F90A9ED24D2C83EB4D13 /* SharePopupWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */; };
 		BC3542EF73B63A034C907E81 /* TransferOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */; };
 		CF19EC9AFC5294C377251AD4 /* HandCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0109BD22B66A3E45056543F3 /* HandCamera.swift */; };
@@ -38,6 +39,7 @@
 		E6A1BE7F377FF19E7C1F2C8D /* transfer_complete.wav in Resources */ = {isa = PBXBuildFile; fileRef = 960B43B4D14B74045C6805EA /* transfer_complete.wav */; };
 		EDC806FC7C701B2870BB7B88 /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9DAC989855EAF1A0D3E5898 /* Browser.swift */; };
 		EE6F998F2182CBE972BEE6A0 /* Connector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D45A020BC700586810DA43 /* Connector.swift */; };
+		EF91B88476D986F1CF3E01DC /* TransferHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30863C033A579772A44F4C97 /* TransferHistoryStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -70,6 +72,7 @@
 		15B7DA5CA1D3516C20196B47 /* MacListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacListener.swift; sourceTree = "<group>"; };
 		19DAC04FF4F64456D78ACE57 /* Aavija.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aavija.entitlements; sourceTree = "<group>"; };
 		2CEE8621F650E427EA059331 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		30863C033A579772A44F4C97 /* TransferHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferHistoryStore.swift; sourceTree = "<group>"; };
 		3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureDetector.swift; sourceTree = "<group>"; };
 		43A87B37A70BB2A22A716222 /* AavijaShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AavijaShareExtension.entitlements; sourceTree = "<group>"; };
 		470D66351A767330D8ECE62F /* PendingOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingOutbox.swift; sourceTree = "<group>"; };
@@ -85,6 +88,7 @@
 		960B43B4D14B74045C6805EA /* transfer_complete.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = transfer_complete.wav; sourceTree = "<group>"; };
 		981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferOrbView.swift; sourceTree = "<group>"; };
 		AF942722696580D28476DAC7 /* AavijaShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AavijaShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB42C2C1C078A97E1A861907 /* TranslucentWidgetWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslucentWidgetWindow.swift; sourceTree = "<group>"; };
 		BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaSound.swift; sourceTree = "<group>"; };
 		BECFD9B47C4660B2821573C3 /* FileReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReceiver.swift; sourceTree = "<group>"; };
 		C356DD276DA70E39BC3CFBC2 /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
@@ -159,7 +163,9 @@
 				E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */,
 				FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */,
 				D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */,
+				30863C033A579772A44F4C97 /* TransferHistoryStore.swift */,
 				981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */,
+				BB42C2C1C078A97E1A861907 /* TranslucentWidgetWindow.swift */,
 				ADC7E72B7FF59294659E5846 /* InfoPlist.strings */,
 				8B230DD906265D788EFF1BEA /* Sounds */,
 			);
@@ -300,7 +306,9 @@
 				1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */,
 				B181F90A9ED24D2C83EB4D13 /* SharePopupWindow.swift in Sources */,
 				145FE2EF7AA2FFA634DC2D6B /* TlsIdentity.swift in Sources */,
+				EF91B88476D986F1CF3E01DC /* TransferHistoryStore.swift in Sources */,
 				BC3542EF73B63A034C907E81 /* TransferOrbView.swift in Sources */,
+				AC13E9BAA23BBE890B34E486 /* TranslucentWidgetWindow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -360,7 +368,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -379,7 +387,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.4;
+				MARKETING_VERSION = 1.2.5;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -507,7 +515,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -520,7 +528,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.4;
+				MARKETING_VERSION = 1.2.5;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

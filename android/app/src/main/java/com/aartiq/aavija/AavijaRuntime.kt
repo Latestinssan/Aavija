@@ -50,6 +50,7 @@ class AavijaRuntime private constructor(context: Context) {
     val gestureCamera = GestureCameraController(appContext)
     val screenCapture = ScreenCaptureController(appContext)
     val pendingOutbox = PendingOutbox(appContext)
+    val historyStore = TransferHistoryStore(appContext)
 
     private val outboxScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

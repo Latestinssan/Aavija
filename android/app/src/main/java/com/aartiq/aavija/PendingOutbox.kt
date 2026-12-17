@@ -64,6 +64,7 @@ class PendingOutbox(private val context: Context) {
             var total = 0L
             val buf = ByteArray(64 * 1024)
 
+            val maxBytes = AavijaSettingsStore.get(context).state.value.maxFileBytes
             val input = context.contentResolver.openInputStream(uri) ?: return null
             input.use { src ->
                 FileOutputStream(dest).use { dst ->
@@ -73,7 +74,7 @@ class PendingOutbox(private val context: Context) {
                         dst.write(buf, 0, read)
                         digest.update(buf, 0, read)
                         total += read
-                        if (total > MAX_FILE_BYTES) {
+                        if (total > maxBytes) {
                             dst.close()
                             dest.delete()
                             return null

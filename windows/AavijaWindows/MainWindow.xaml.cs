@@ -35,6 +35,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _outboxTimer = new() { Interval = TimeSpan.FromSeconds(2.5) };
     private bool _isDrainingOutbox;
     private SharePopupWindow? _activeSharePopup;
+    private TranslucentWidgetWindow? _desktopWidget;
     private DesktopListener? _listener;
     private FloatingHudWindow? _hud;
     private WinForms.NotifyIcon? _trayIcon;
@@ -271,6 +272,11 @@ public partial class MainWindow : Window
             try { _hud.Close(); } catch { }
             _hud = null;
         }
+        if (_desktopWidget is not null)
+        {
+            try { _desktopWidget.Close(); } catch { }
+            _desktopWidget = null;
+        }
         if (_trayIcon is not null)
         {
             _trayIcon.Visible = false;
@@ -310,6 +316,7 @@ public partial class MainWindow : Window
                 if (_gesture.IsRunning) StopGestureMode();
                 else StartGestureMode();
             }));
+            menu.Items.Add("Toggle Floating Widget", null, (_, _) => Dispatcher.Invoke(ToggleDesktopWidget));
             menu.Items.Add("Open Downloads Folder", null, (_, _) => Dispatcher.Invoke(() => TryOpenPath(Settings.DownloadFolder, createDir: true)));
             menu.Items.Add(new WinForms.ToolStripSeparator());
             menu.Items.Add("Quit Aavija", null, (_, _) => Dispatcher.Invoke(ForceQuit));
@@ -542,6 +549,7 @@ public partial class MainWindow : Window
 
         _discoveredPeers = _discovery.Peers.ToList();
         _activeSharePopup?.UpdateDevices(_discoveredPeers, _store.Peers);
+        RefreshDesktopWidget();
         if (_outbox.Items.Count > 0)
             _ = ProcessPendingOutboxAsync();
         _suppressUiEvents = true;
@@ -1175,15 +1183,21 @@ public partial class MainWindow : Window
         var sentBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xE5, 0xFF));
         var recvBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
 
-        var rows = items.Select(r => new HistoryRow(
-            r.FileName,
-            $"{r.DirectionLabel} • {r.FormattedSize} • {r.PeerName} • {r.FormattedTime}",
-            r.FilePath,
-            r.Direction == TransferDirection.Sent ? "↑" : "↓",
-            r.Direction == TransferDirection.Sent ? sentBrush : recvBrush)).ToList();
+        var rows = items.Select(r =>
+        {
+            var fileState = !r.Succeeded ? "Failed"
+                : (!string.IsNullOrWhiteSpace(r.FilePath) && File.Exists(r.FilePath) ? "Available" : "Deleted / Moved");
+            return new HistoryRow(
+                r.FileName,
+                $"{r.DirectionLabel} • {r.FormattedSize} • {r.PeerName} • {r.FormattedTime} • {fileState}",
+                r.FilePath,
+                r.Direction == TransferDirection.Sent ? "↑" : "↓",
+                r.Direction == TransferDirection.Sent ? sentBrush : recvBrush);
+        }).ToList();
 
         HistoryItemsControl.ItemsSource = rows;
         EmptyHistoryText.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        RefreshDesktopWidget();
 
         ActivityCountBadge.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         ActivityCountText.Text = rows.Count.ToString();
@@ -1221,6 +1235,14 @@ public partial class MainWindow : Window
         {
             "Fast" => 0,
             "Precise" => 2,
+            _ => 1,
+        };
+        MaxFileSizeCombo.SelectedIndex = Settings.MaxFileSizeMb switch
+        {
+            50 => 0,
+            500 => 2,
+            1024 => 3,
+            0 => 4,
             _ => 1,
         };
         HudToggle.IsChecked = Settings.ShowFloatingEyeHud;
@@ -1262,6 +1284,20 @@ public partial class MainWindow : Window
             Settings.GestureSensitivity = label;
             _settingsStore.Save();
             SetStatus($"Gesture sensitivity set to {label}.");
+        }
+    }
+
+    private void MaxFileSizeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressUiEvents) return;
+        if (MaxFileSizeCombo.SelectedItem is ComboBoxItem item &&
+            item.Tag is string tag &&
+            int.TryParse(tag, out var mb))
+        {
+            Settings.MaxFileSizeMb = mb;
+            _settingsStore.Save();
+            var label = mb <= 0 ? "Unlimited" : (mb == 1024 ? "1 GB" : $"{mb} MB");
+            SetStatus($"Max file size limit set to {label}.");
         }
     }
 
@@ -1525,6 +1561,30 @@ public partial class MainWindow : Window
         {
             await ProcessPendingOutboxAsync();
         }
+    }
+
+    private void ToggleDesktopWidget()
+    {
+        if (_desktopWidget is null)
+        {
+            _desktopWidget = new TranslucentWidgetWindow(paths => Dispatcher.Invoke(() => HandleIncomingSharedPaths(paths)));
+            _desktopWidget.Refresh(_discoveredPeers, _historyStore.Items, _outbox.Items.Count);
+            _desktopWidget.Show();
+        }
+        else if (_desktopWidget.IsVisible)
+        {
+            _desktopWidget.Hide();
+        }
+        else
+        {
+            _desktopWidget.Refresh(_discoveredPeers, _historyStore.Items, _outbox.Items.Count);
+            _desktopWidget.Show();
+        }
+    }
+
+    private void RefreshDesktopWidget()
+    {
+        _desktopWidget?.Refresh(_discoveredPeers, _historyStore.Items, _outbox.Items.Count);
     }
 
     private record SavedPeerRow(string Id, string Name, string EndpointLabel);

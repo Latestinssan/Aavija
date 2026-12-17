@@ -12,7 +12,7 @@ struct FileReceiver {
         case failed(reason: String)
     }
 
-    static func write(name: String, size: Int, sha256: String, data: Data, customFolder: String? = nil) -> Result {
+    static func write(name: String, size: Int, sha256: String, data: Data, customFolder: String? = nil, maxBytes: Int64 = 200 * 1024 * 1024) -> Result {
         guard !name.isEmpty, name.count <= 255 else {
             return .failed(reason: "unsafe filename")
         }
@@ -30,7 +30,7 @@ struct FileReceiver {
         guard sha256.count == 64 else {
             return .failed(reason: "bad sha256")
         }
-        guard size >= 0 && size <= 200 * 1024 * 1024 else {
+        guard size >= 0 && Int64(size) <= maxBytes else {
             return .failed(reason: "bad size")
         }
 

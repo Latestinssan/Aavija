@@ -712,6 +712,18 @@ fun AdvertiserScreen(
                     isAdvertising = state.isAdvertising,
                 )
 
+                val recentRecords by runtime.historyStore.records.collectAsState()
+                val queuedItems by runtime.pendingOutbox.items.collectAsState()
+                if (recentRecords.isNotEmpty() || queuedItems.isNotEmpty()) {
+                    Spacer(Modifier.height(14.dp))
+                    RecentTransfersCard(
+                        records = recentRecords,
+                        queuedItems = queuedItems,
+                        historyStore = runtime.historyStore,
+                        onClearHistory = { runtime.historyStore.clear() },
+                    )
+                }
+
                 // Client-side pairing status ("Waiting for Pixel…", "Wrong PIN").
                 if (!peerState.isPairing && peerState.pairingStatus != null) {
                     Spacer(Modifier.height(14.dp))

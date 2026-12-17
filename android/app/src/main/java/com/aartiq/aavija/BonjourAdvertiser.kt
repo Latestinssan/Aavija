@@ -467,8 +467,10 @@ class BonjourAdvertiser(private val context: Context) {
     }
 
     fun queueOutgoingFile(uri: Uri, name: String, size: Long, sha256Hex: String) {
-        if (size > MAX_FILE_BYTES) {
-            _state.value = _state.value.copy(transferFailed = true, transferStatus = "File too large (max 200 MB).")
+        val settings = AavijaSettingsStore.get(context).state.value
+        if (size > settings.maxFileBytes) {
+            val limitText = if (settings.maxFileSizeMb <= 0) "limit" else "${settings.maxFileSizeMb} MB"
+            _state.value = _state.value.copy(transferFailed = true, transferStatus = "File too large (max $limitText).")
             return
         }
         // The user deliberately picked a file. It replaces a staged screenshot:
@@ -524,10 +526,12 @@ class BonjourAdvertiser(private val context: Context) {
      * queued (too large, or a transfer is already using the queue).
      */
     fun queueScreenshot(file: File, name: String, size: Long, sha256Hex: String): Boolean {
-        if (size > MAX_FILE_BYTES) {
+        val settings = AavijaSettingsStore.get(context).state.value
+        if (size > settings.maxFileBytes) {
+            val limitText = if (settings.maxFileSizeMb <= 0) "limit" else "${settings.maxFileSizeMb} MB"
             _state.value = _state.value.copy(
                 transferFailed = true,
-                transferStatus = "Screenshot is larger than the 200 MB limit.",
+                transferStatus = "Screenshot is larger than the $limitText limit.",
             )
             return false
         }
@@ -1039,6 +1043,14 @@ class BonjourAdvertiser(private val context: Context) {
                 // than the same one coming back on a recomposition.
                 AavijaSounds.transferComplete()
                 AavijaNotifications.notifyFileReceived(context, savedUri, header.filename)
+                AavijaRuntime.get(context).historyStore.add(
+                    direction = TransferHistoryStore.Direction.RECEIVED,
+                    fileName = header.filename,
+                    sizeBytes = header.size,
+                    peerName = _state.value.pairedMacName ?: "Desktop",
+                    uriString = savedUri?.toString(),
+                    success = true,
+                )
                 if (savedUri != null && ReceivedFiles.isImageFile(header.filename)) {
                     val img = ReceivedImage(
                         uri = savedUri,
@@ -1118,7 +1130,17 @@ class BonjourAdvertiser(private val context: Context) {
             runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "received").toString()) }
             AavijaSounds.transferComplete()
             val deliveredTo = _state.value.pairedMacName ?: _state.value.selectedMac ?: "Device"
-            AavijaRuntime.get(context).onOutgoingFileDelivered(file.name, deliveredTo)
+            val runtime = AavijaRuntime.get(context)
+            runtime.historyStore.add(
+                direction = TransferHistoryStore.Direction.SENT,
+                fileName = file.name,
+                sizeBytes = file.size,
+                peerName = deliveredTo,
+                uriString = file.uri.toString(),
+                localPath = if (file.uri.scheme == "file") file.uri.path else null,
+                success = true,
+            )
+            runtime.onOutgoingFileDelivered(file.name, deliveredTo)
             _state.value = _state.value.copy(
                 isSending = false,
                 transferFailed = false,

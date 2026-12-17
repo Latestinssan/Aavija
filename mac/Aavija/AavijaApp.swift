@@ -74,7 +74,7 @@ struct AavijaApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            ContentView(browser: browser, connector: connector, gesture: gesture, listener: listener)
+            ContentView(browser: browser, connector: connector, gesture: gesture, listener: listener, outbox: outbox)
                 .onAppear {
                     wireIncomingURLs()
                 }

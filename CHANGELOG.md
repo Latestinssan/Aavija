@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.5] - 2026-12-17
+
+### Added
+- Translucent glassmorphic widgets on Android, macOS, and Windows.
+- Recent file transfer history on all platforms with live file status (`Available`, `Deleted / Moved`, `Failed`, `Queued`).
+- Configurable max file size limit (`50 MB`, `200 MB`, `500 MB`, `1 GB`, `Unlimited`) across Android, macOS, and Windows.
+
 ## [1.2.4] - 2026-12-17
 
 ### Added

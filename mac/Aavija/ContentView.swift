@@ -9,8 +9,11 @@ struct ContentView: View {
     @ObservedObject var connector: Connector
     @ObservedObject var gesture: GestureController
     @ObservedObject var listener: MacListener
+    @ObservedObject var outbox: PendingOutbox
     @ObservedObject private var settings = MacSettingsStore.shared
+    @ObservedObject private var history = TransferHistoryStore.shared
     @State private var showSettings = false
+    @State private var showHistory = false
     @AppStorage("aavija.mac.setupGuideComplete") private var setupGuideComplete = false
     @State private var guideStep = 0
 
@@ -363,6 +366,58 @@ struct ContentView: View {
                 .font(.caption2)
             }
 
+            DisclosureGroup("Recent Transfers (\(history.records.count))", isExpanded: $showHistory) {
+                if history.records.isEmpty {
+                    Text("No recent file transfers yet.")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .padding(.vertical, 4)
+                } else {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(history.records.prefix(6)) { rec in
+                            let st = history.status(for: rec)
+                            HStack(spacing: 8) {
+                                Text(rec.direction == .sent ? "↑" : "↓")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.tint)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(rec.fileName)
+                                        .font(.caption2.weight(.medium))
+                                        .lineLimit(1)
+                                    Text("\(rec.direction.rawValue) • \(rec.peerName)")
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Text(st.rawValue)
+                                    .font(.system(size: 9, weight: .semibold))
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(
+                                        Capsule().fill(
+                                            st == .available ? Color.green.opacity(0.18) : Color.orange.opacity(0.18)
+                                        )
+                                    )
+                                    .foregroundStyle(st == .available ? .green : .orange)
+                            }
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                if st == .available, let p = rec.filePath {
+                                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: p)])
+                                }
+                            }
+                        }
+                        HStack {
+                            Spacer()
+                            Button("Clear History") { history.clear() }
+                                .font(.caption2)
+                        }
+                    }
+                    .padding(.top, 4)
+                }
+            }
+            .font(.caption)
+
             DisclosureGroup("Customization Settings", isExpanded: $showSettings) {
                 VStack(alignment: .leading, spacing: 8) {
                     VStack(alignment: .leading, spacing: 3) {
@@ -406,6 +461,20 @@ struct ContentView: View {
                         .font(.caption)
 
                     VStack(alignment: .leading, spacing: 3) {
+                        Text("MAX FILE SIZE LIMIT")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.secondary)
+                        Picker("Max File Size", selection: $settings.maxFileSizeMb) {
+                            Text("50 MB").tag(50)
+                            Text("200 MB").tag(200)
+                            Text("500 MB").tag(500)
+                            Text("1 GB").tag(1024)
+                            Text("Unlimited").tag(0)
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    VStack(alignment: .leading, spacing: 3) {
                         Text("DOWNLOAD FOLDER")
                             .font(.system(size: 9, weight: .bold))
                             .foregroundStyle(.secondary)
@@ -423,6 +492,15 @@ struct ContentView: View {
                     }
                 }
                 .padding(.top, 6)
+            }
+            .font(.caption)
+
+            Button("Toggle Floating Widget") {
+                TranslucentWidgetCoordinator.shared.toggle(
+                    browser: browser,
+                    connector: connector,
+                    outbox: outbox
+                )
             }
             .font(.caption)
 
@@ -492,5 +570,5 @@ private struct MacSetupGuide: View {
 }
 
 #Preview {
-    ContentView(browser: Browser(), connector: Connector(), gesture: GestureController(), listener: MacListener())
+    ContentView(browser: Browser(), connector: Connector(), gesture: GestureController(), listener: MacListener(), outbox: PendingOutbox())
 }
