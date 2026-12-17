@@ -376,19 +376,6 @@ struct ContentView: View {
                 .font(.caption2)
             }
 
-            let shortcutLabel = GlobalHotkeyManager.displayString(
-                keyCode: settings.widgetShortcutKeyCode,
-                carbonModifiers: settings.widgetShortcutModifiers
-            )
-            Button(shortcutLabel == "None" ? "Toggle Floating Widget" : "Toggle Floating Widget (\(shortcutLabel))") {
-                TranslucentWidgetCoordinator.shared.toggle(
-                    browser: browser,
-                    connector: connector,
-                    outbox: outbox
-                )
-            }
-            .font(.caption)
-
             Button("Quit Aavija") {
                 NSApplication.shared.terminate(nil)
             }

@@ -5,8 +5,26 @@ import SwiftUI
 final class AavijaAppDelegate: NSObject, NSApplicationDelegate {
     var onOpenURLs: (([URL]) -> Void)?
 
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.servicesProvider = self
+        NSUpdateDynamicServices()
+    }
+
     func application(_ application: NSApplication, open urls: [URL]) {
         onOpenURLs?(urls)
+    }
+
+    @objc func sendFilesFromService(
+        _ pboard: NSPasteboard,
+        userData: String?,
+        error: AutoreleasingUnsafeMutablePointer<NSString?>
+    ) {
+        let options: [NSPasteboard.ReadingOptionKey: Any] = [
+            .urlReadingFileURLsOnly: true
+        ]
+        if let urls = pboard.readObjects(forClasses: [NSURL.self], options: options) as? [URL], !urls.isEmpty {
+            onOpenURLs?(urls)
+        }
     }
 }
 
@@ -71,17 +89,32 @@ struct AavijaApp: App {
 
         macAdvertiser.start()
 
+        MacSettingsStore.shared.onFloatingWidgetChanged = { visible in
+            if visible {
+                TranslucentWidgetCoordinator.shared.show(
+                    browser: browser,
+                    connector: connector,
+                    outbox: outbox
+                )
+            } else {
+                TranslucentWidgetCoordinator.shared.hide()
+            }
+        }
+        if MacSettingsStore.shared.showFloatingWidget {
+            TranslucentWidgetCoordinator.shared.show(
+                browser: browser,
+                connector: connector,
+                outbox: outbox
+            )
+        }
+
         let registerHotkey: () -> Void = {
             let s = MacSettingsStore.shared
             GlobalHotkeyManager.shared.register(
                 keyCode: s.widgetShortcutKeyCode,
                 carbonModifiers: s.widgetShortcutModifiers
             ) {
-                TranslucentWidgetCoordinator.shared.toggle(
-                    browser: browser,
-                    connector: connector,
-                    outbox: outbox
-                )
+                MacSettingsStore.shared.showFloatingWidget.toggle()
             }
         }
         MacSettingsStore.shared.onWidgetShortcutChanged = registerHotkey

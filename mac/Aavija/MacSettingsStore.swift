@@ -42,6 +42,9 @@ final class MacSettingsStore: ObservableObject {
     @Published var showGestureHud: Bool {
         didSet { defaults.set(showGestureHud, forKey: Keys.showHud) }
     }
+    @Published var showFloatingWidget: Bool {
+        didSet { defaults.set(showFloatingWidget, forKey: Keys.showFloatingWidget); onFloatingWidgetChanged?(showFloatingWidget) }
+    }
     @Published var gestureSensitivity: GestureSensitivity {
         didSet { defaults.set(gestureSensitivity.rawValue, forKey: Keys.sensitivity) }
     }
@@ -61,6 +64,7 @@ final class MacSettingsStore: ObservableObject {
     }
 
     var onWidgetShortcutChanged: (() -> Void)?
+    var onFloatingWidgetChanged: ((Bool) -> Void)?
 
     var maxFileBytes: Int64 {
         maxFileSizeMb <= 0 ? Int64.max : Int64(maxFileSizeMb) * 1024 * 1024
@@ -81,6 +85,7 @@ final class MacSettingsStore: ObservableObject {
         static let autoOpenImages = "aavija.settings.autoOpenImages"
         static let screenCapture = "aavija.settings.screenCapture"
         static let showHud = "aavija.settings.showHud"
+        static let showFloatingWidget = "aavija.settings.showFloatingWidget"
         static let sensitivity = "aavija.settings.sensitivity"
         static let downloadFolder = "aavija.settings.downloadFolder"
         static let maxFileSizeMb = "aavija.settings.maxFileSizeMb"
@@ -97,6 +102,7 @@ final class MacSettingsStore: ObservableObject {
         self.autoOpenReceivedImages = d.object(forKey: Keys.autoOpenImages) as? Bool ?? false
         self.screenCaptureEnabled = d.object(forKey: Keys.screenCapture) as? Bool ?? true
         self.showGestureHud = d.object(forKey: Keys.showHud) as? Bool ?? true
+        self.showFloatingWidget = d.object(forKey: Keys.showFloatingWidget) as? Bool ?? false
         self.gestureSensitivity = GestureSensitivity(rawValue: d.string(forKey: Keys.sensitivity) ?? "") ?? .balanced
         self.downloadFolderPath = d.string(forKey: Keys.downloadFolder) ?? Self.defaultDownloadFolderPath
         self.maxFileSizeMb = d.object(forKey: Keys.maxFileSizeMb) as? Int ?? 200

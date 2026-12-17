@@ -65,6 +65,16 @@ targets:
             LSHandlerRank: Alternate
             LSItemContentTypes:
               - public.item
+        NSServices:
+          - NSMenuItem:
+              default: "Send with Aavija"
+            NSMessage: sendFilesFromService
+            NSPortName: Aavija
+            NSSendTypes:
+              - NSFilenamesPboardType
+              - public.file-url
+            NSSendFileTypes:
+              - public.item
     dependencies:
       - target: AavijaShareExtension
 

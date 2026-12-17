@@ -107,6 +107,7 @@ private struct MacSettingsAndHistoryView: View {
                         Toggle("Sound effects", isOn: $settings.soundEffectsEnabled)
                         Toggle("Transfer notifications", isOn: $settings.notificationsEnabled)
                         Toggle("Show Gesture Eye HUD", isOn: $settings.showGestureHud)
+                        Toggle("Show Floating Desktop Widget", isOn: $settings.showFloatingWidget)
                     }
                     .padding(8)
                     .frame(maxWidth: .infinity, alignment: .leading)
