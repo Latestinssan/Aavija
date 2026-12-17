@@ -268,10 +268,15 @@ jobs:
             | :--- | :--- |
             | Android (Google Play) | https://play.google.com/store/apps/details?id=com.aartiq.aavija |
             | Android (APK) | [`Aavija.apk`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.apk) |
-            | macOS (CLI Installer) | `curl -fsSL https://aavija.ponsrischool.in/install.sh \| sh` |
             | macOS (DMG / ZIP) | [`Aavija-macOS.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.dmg) · [`Aavija-macOS.app.zip`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.app.zip) |
             | Microsoft Store | https://apps.microsoft.com/detail/9PHCR9F31J06 |
             | Windows (MSIX / EXE) | [`Aavija-windows.msix`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-windows.msix) · [`Aavija.exe`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.exe) |
+
+            **macOS CLI Installer**
+
+            ```bash
+            curl -fsSL https://aavija.ponsrischool.in/install.sh | sh
+            ```
 
             #### Checksum Verification
 

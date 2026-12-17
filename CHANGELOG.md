@@ -32,6 +32,15 @@
 ### Fixed
 - Android build: restored `HandGesture.configure` and `AavijaAuthManager.deleteAccount`.
 
+## [1.2.2] - 2026-12-11
+
+### Added
+- **Play App Bundle CI & Store Localization**: Added automated `.aab` build output in CI and refreshed Google Play store listings across 9 locales.
+- **Privacy Policy & SEO**: Rewrote privacy policy and improved landing page SEO and discoverability.
+
+### Fixed
+- **Android Build**: Added `HandGesture.configure` and `AavijaAuthManager.deleteAccount` fixes ahead of the 1.2.3 onboarding release.
+
 ## [1.2.1] - 2026-12-10
 
 ### Added
