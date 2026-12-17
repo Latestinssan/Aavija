@@ -3,18 +3,20 @@
 ## [1.2.5] - 2026-12-17
 
 ### Added
-- Translucent glassmorphic widgets on Android, macOS, and Windows.
-- Recent file transfer history on all platforms with live file status (`Available`, `Deleted / Moved`, `Failed`, `Queued`).
-- Configurable max file size limit (`50 MB`, `200 MB`, `500 MB`, `1 GB`, `Unlimited`) across Android, macOS, and Windows.
+- **Translucent Desktop & Home-Screen Widgets**: Added glassmorphic home-screen widgets on Android (`AavijaRecentWidgetProvider`) and translucent floating desktop widgets on macOS (`NSVisualEffectView`) and Windows (WPF layered glass) with drag-and-drop quick sharing and live peer status.
+- **Recent File Transfer History**: Added persistent transfer history across Android, macOS, and Windows showing direction, peer name, timestamp, and live file availability (`Available`, `Deleted / Moved`, `Failed`, or `Queued`).
+- **Configurable File Size Limit**: Added a user-configurable maximum file size setting (`50 MB`, `200 MB`, `500 MB`, `1 GB`, or `Unlimited`) enforced across sends, receives, and offline queuing on all three platforms.
+
+### Changed
+- **Unified Customization Settings**: Expanded macOS and Windows Settings to match Android's controls (theme, gesture sensitivity, sound effects, transfer notifications, Wi-Fi auto-discovery, auto-open received images, screen capture toggle, and download folder).
 
 ## [1.2.4] - 2026-12-17
 
 ### Added
-- Native Share Sheet / Share Extension / Explorer context menu integration on Android, macOS, and Windows with a floating device-picker popup.
-- Persistent offline outbox on Android, macOS, and Windows: files shared to an offline device queue automatically and send as soon as it reconnects.
-- Cross-platform transfer notifications and sound effects for received, sent, queued, and failed files.
-- Full customization settings on macOS and Windows matching Android (theme, gesture sensitivity, sound effects, transfer notifications, auto-discovery, auto-open images, screen capture toggle, and download folder).
-- Direct macOS ↔ Windows discovery, TLS PIN pairing, and encrypted file transfer support.
+- **Native OS Share Integration**: Added Android Share Sheet (`ACTION_SEND` / `ACTION_SEND_MULTIPLE`), macOS Share Extension (`AavijaShareExtension`), and Windows File Explorer context menu (`Send with Aavija`) with a floating device-picker popup.
+- **Offline Auto-Send Outbox**: Files shared to an offline device are copied to a persistent outbox and transmitted automatically as soon as the target device reconnects on local Wi-Fi.
+- **Transfer Notifications & Audio Feedback**: Added system notifications and synchronized sound cues for received, sent, queued, and failed transfers across Android, macOS, and Windows.
+- **macOS and Windows Direct Pairing & Sharing**: Added TLS listener (`MacListener`) and mDNS service discovery (`_aavija-mac._tcp` and `_aavija-win._tcp`) enabling direct macOS-to-Windows and Windows-to-macOS pairing and encrypted transfers.
 
 ## [1.2.3] - 2026-12-12
 
@@ -44,7 +46,7 @@
 
 ### Added
 - Unified mid-air camera gesture mode with photo & file beam selector.
-- Hands-free gesture sharing: ✊ Fist to lock file, 🖐 Open palm to beam directly to paired devices.
+- Hands-free gesture sharing: Fist (GRAB) to lock file, Open palm (RELEASE) to beam directly to paired devices.
 - Background & minimized reception: automatic high-priority wake with Gujarati "આવતું છે" (Aavtu Chhe) living quantum orb animation unfolding into received media viewer.
 - Google Sign-In with Firebase Authentication integration and verified identity badge.
 - Permanent release signing configuration and automated CI release workflow.

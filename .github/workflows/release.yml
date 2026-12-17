@@ -254,39 +254,39 @@ jobs:
           tag_name: ${{ steps.tag.outputs.RELEASE_TAG }}
           name: "Aavija ${{ steps.tag.outputs.RELEASE_TAG }}"
           body: |
-            ### આવી જા (Aavija) ${{ steps.tag.outputs.RELEASE_TAG }} — Gesture AirDrop over Local Wi-Fi
+            ### Aavija ${{ steps.tag.outputs.RELEASE_TAG }} — Local Wi-Fi File & Gesture Sharing
 
-            AirDrop for everyone: grab a file in mid-air on one device and release it on another. Android, Windows and Mac over local Wi-Fi — no cloud, no account required, just a hand gesture.
+            Private, encrypted peer-to-peer file sharing across Android, macOS, and Windows over local Wi-Fi — no cloud uploads and no account required.
 
-            #### 📝 What's changed
+            #### What's Changed
 
             ${{ steps.notes.outputs.notes }}
 
-            #### 📦 Download
+            #### Downloads
 
-            | Platform | Get it |
+            | Platform | Download / Install |
             | :--- | :--- |
-            | 🤖 Android (Play Store) | https://play.google.com/store/apps/details?id=com.aartiq.aavija |
-            | 🤖 Android (APK) | [`Aavija.apk`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.apk) |
-            | 🍎 macOS (one-liner) | `curl -fsSL https://aavija.ponsrischool.in/install.sh \| sh` |
-            | 🍎 macOS (DMG / ZIP) | [`Aavija-macOS.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.dmg) · [`Aavija-macOS.app.zip`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.app.zip) |
-            | 🪟 Microsoft Store | https://apps.microsoft.com/detail/9PHCR9F31J06 |
-            | 🪟 Windows (MSIX / EXE) | [`Aavija-windows.msix`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-windows.msix) · [`Aavija.exe`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.exe) |
+            | Android (Google Play) | https://play.google.com/store/apps/details?id=com.aartiq.aavija |
+            | Android (APK) | [`Aavija.apk`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.apk) |
+            | macOS (CLI Installer) | `curl -fsSL https://aavija.ponsrischool.in/install.sh \| sh` |
+            | macOS (DMG / ZIP) | [`Aavija-macOS.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.dmg) · [`Aavija-macOS.app.zip`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.app.zip) |
+            | Microsoft Store | https://apps.microsoft.com/detail/9PHCR9F31J06 |
+            | Windows (MSIX / EXE) | [`Aavija-windows.msix`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-windows.msix) · [`Aavija.exe`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.exe) |
 
-            #### 🔒 Verify your download
+            #### Checksum Verification
 
-            Every asset ships with a `.sha256` companion file plus `SHA256SUMS.txt` in this release. The macOS installer checks it automatically in step 5 of `curl … | sh`.
+            Every release asset includes a `.sha256` companion file alongside `SHA256SUMS.txt`. The macOS installer verifies checksums automatically during installation.
 
-            #### 🤝 Support matrix
+            #### Platform Support Matrix
 
-            - ✅ Android ↔ Android, Android ↔ macOS, Android ↔ Windows
-            - ⏳ macOS ↔ Windows: not yet
+            - Android <-> Android, Android <-> macOS, Android <-> Windows
+            - macOS <-> Windows (direct TLS pairing and encrypted transfer)
 
-            #### 📝 Notes
+            #### Release Notes
 
-            - Windows gesture detection is **beta** (MediaPipe sidecar).
-            - Google Sign-In is optional — every feature works without an account.
-            - Docs: https://aavija.ponsrischool.in/docs · Privacy: https://aavija.ponsrischool.in/privacy
+            - Windows gesture detection is in beta (MediaPipe sidecar).
+            - Google Sign-In is optional; all core sharing and gesture features work offline on local Wi-Fi.
+            - Documentation: https://aavija.ponsrischool.in/docs · Privacy Policy: https://aavija.ponsrischool.in/privacy
           files: |
             dist/Aavija.apk
             dist/Aavija-macOS.dmg
