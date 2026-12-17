@@ -120,6 +120,8 @@ jobs:
           mkdir -p artifacts
           APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "Aavija.app" -type d | head -n 1)
           echo "Found app at: $APP_PATH"
+          codesign --force --sign - --entitlements mac/AavijaShareExtension/AavijaShareExtension.entitlements "$APP_PATH/Contents/PlugIns/AavijaShareExtension.appex"
+          codesign --force --sign - --entitlements mac/Aavija/Aavija.entitlements "$APP_PATH"
           
           # Create zip
           ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" artifacts/Aavija-macOS.app.zip
