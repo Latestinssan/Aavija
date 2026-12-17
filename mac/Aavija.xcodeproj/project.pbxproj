@@ -18,6 +18,7 @@
 		3CEFFCF919ADFFABD2AE6FAF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB9F73B030AF09D953D88541 /* ContentView.swift */; };
 		3E60D9198555CCC29DEEB305 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C356DD276DA70E39BC3CFBC2 /* Pairing.swift */; };
 		42503E06F950C1E4328F7DF1 /* eyes_close.wav in Resources */ = {isa = PBXBuildFile; fileRef = C51DCF4DB6EF74ADE74787E8 /* eyes_close.wav */; };
+		557B92892B14E7C42AC9DD2A /* SetupGuideWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFF18623BD68307F4EA87BE /* SetupGuideWindow.swift */; };
 		6E0E04C6B3008851EA7D0762 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ADC7E72B7FF59294659E5846 /* InfoPlist.strings */; };
 		753E8FE6857119FBFF5C63B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 571CC738AB5B2F7F318FD6DF /* Assets.xcassets */; };
 		7620FD67B0F9A99D802DA78A /* AavijaNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE76714D2B7CA12EB9A85B3 /* AavijaNotifications.swift */; };
@@ -106,6 +107,7 @@
 		E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRecordingPermission.swift; sourceTree = "<group>"; };
 		E4D9D102A9FECCF8A3ACA768 /* MacAdvertiser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAdvertiser.swift; sourceTree = "<group>"; };
 		EB9F73B030AF09D953D88541 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ECFF18623BD68307F4EA87BE /* SetupGuideWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuideWindow.swift; sourceTree = "<group>"; };
 		FD7A4D895FF68F07B0F5F396 /* LiquidGlassCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassCapture.swift; sourceTree = "<group>"; };
 		FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePopupWindow.swift; sourceTree = "<group>"; };
 		FFE76714D2B7CA12EB9A85B3 /* AavijaNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaNotifications.swift; sourceTree = "<group>"; };
@@ -167,6 +169,7 @@
 				470D66351A767330D8ECE62F /* PendingOutbox.swift */,
 				E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */,
 				36609ED5DD6777C2A4A7BC16 /* SettingsWindow.swift */,
+				ECFF18623BD68307F4EA87BE /* SetupGuideWindow.swift */,
 				FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */,
 				D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */,
 				30863C033A579772A44F4C97 /* TransferHistoryStore.swift */,
@@ -312,6 +315,7 @@
 				9E535AAC8BD1894EF86E0401 /* PendingOutbox.swift in Sources */,
 				1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */,
 				D3F718E00C8EC0197426151C /* SettingsWindow.swift in Sources */,
+				557B92892B14E7C42AC9DD2A /* SetupGuideWindow.swift in Sources */,
 				B181F90A9ED24D2C83EB4D13 /* SharePopupWindow.swift in Sources */,
 				145FE2EF7AA2FFA634DC2D6B /* TlsIdentity.swift in Sources */,
 				EF91B88476D986F1CF3E01DC /* TransferHistoryStore.swift in Sources */,

@@ -29,6 +29,10 @@
 				<key>NSExtensionActivationSupportsMovieWithMaxCount</key>
 				<integer>25</integer>
 			</dict>
+			<key>NSExtensionServiceAllowsFinderPreviewItem</key>
+			<true/>
+			<key>NSExtensionServiceAllowsTouchBarItem</key>
+			<true/>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.share-services</string>

@@ -120,6 +120,7 @@ final class Connector: ObservableObject {
 
     /// Where the pinned fingerprint + session token live (survives relaunch).
     let store: PairingStore
+    weak var outbox: PendingOutbox?
     var onOutgoingDelivered: ((_ fileName: String) -> Void)?
     private var activeOutboxItemId: String?
 
@@ -1264,12 +1265,25 @@ final class Connector: ObservableObject {
             transferStatus = "Finish pairing first."
             return
         }
-        guard pollEndpoint != nil else {
-            transferStatus = "No phone found on the Wi-Fi yet — is its Wi-Fi on?"
+        guard store.isPaired, store.sessionToken != nil else {
+            transferStatus = "Pair with your phone before sending."
             return
         }
-        guard store.sessionToken != nil else {
-            transferStatus = "Pair with your phone before sending."
+        if pollEndpoint == nil {
+            if let outbox {
+                let targetName = pairedPhoneName ?? store.pairedPhoneName ?? "Phone"
+                let staged = PendingOutbox.stageURLs([url], maxBytes: MacSettingsStore.shared.maxFileBytes)
+                if let first = staged.first {
+                    outbox.enqueue(staged, targetId: targetName, targetName: targetName)
+                    AavijaSound.shared.eyesClose()
+                    AavijaNotifications.shared.notifyFileQueued(filename: first.fileName, toDevice: targetName)
+                    transferStatus = "Queued \(first.fileName) — sends automatically when \(targetName) reconnects."
+                } else {
+                    transferStatus = "Couldn't queue \(url.lastPathComponent)."
+                }
+                return
+            }
+            transferStatus = "No phone found on the Wi-Fi yet — is its Wi-Fi on?"
             return
         }
 

@@ -585,6 +585,7 @@ class AavijaRuntime private constructor(context: Context) {
 
         when (ready.targetKind) {
             PendingOutbox.TargetKind.DESKTOP -> {
+                advertiser.setMacTargetActive(true)
                 advertiser.selectMac(ready.targetName)
                 advertiser.triggerDirectRelease()
             }

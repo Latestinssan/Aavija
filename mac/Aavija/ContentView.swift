@@ -11,8 +11,6 @@ struct ContentView: View {
     @ObservedObject var listener: MacListener
     @ObservedObject var outbox: PendingOutbox
     @ObservedObject private var settings = MacSettingsStore.shared
-    @AppStorage("aavija.mac.setupGuideComplete") private var setupGuideComplete = false
-    @State private var guideStep = 0
 
     var body: some View {
         VStack(spacing: 10) {
@@ -29,28 +27,6 @@ struct ContentView: View {
                 .accessibilityLabel("Settings")
             }
 
-            if !setupGuideComplete {
-                MacSetupGuide(step: $guideStep, onFinish: { setupGuideComplete = true })
-                if let peerName = listener.incomingPairRequestFrom, let pin = listener.incomingPairPin {
-                VStack(spacing: 4) {
-                    Text("\(peerName) wants to pair")
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                    Text(pin)
-                        .font(.title2.monospacedDigit().bold())
-                    Text("Enter this PIN on \(peerName)")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                    Button("Dismiss") { listener.dismissIncomingPair() }
-                        .font(.caption2)
-                }
-                .padding(10)
-                .frame(maxWidth: .infinity)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.14)))
-            }
-
-            Divider()
-            }
             Image("Logo")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -93,8 +69,12 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
 
-            // List of phones we've found. Empty state explains what to do.
-            if browser.devices.isEmpty {
+            // List of phones we've found, plus any past paired phone when offline.
+            let pairedName = connector.pairedPhoneName ?? connector.store.pairedPhoneName
+            let pairedIsOnline = pairedName != nil && browser.devices.contains {
+                $0.name.caseInsensitiveCompare(pairedName!) == .orderedSame
+            }
+            if browser.devices.isEmpty && (!connector.isPaired || pairedName == nil) {
                 Text(browser.isSearching
                      ? "No devices found yet. Open Aavija on your phone."
                      : "Discovery is off.")
@@ -104,10 +84,6 @@ struct ContentView: View {
             } else {
                 VStack(spacing: 6) {
                     ForEach(browser.devices) { device in
-                        // Normally the PIN appears on its own the moment you
-                        // tap this Mac on your phone (the Mac polls the phone
-                        // and is told to start). The button stays as a manual
-                        // fallback for when that poll can't get through.
                         Button {
                             connector.pair(with: device.endpoint)
                         } label: {
@@ -125,6 +101,21 @@ struct ContentView: View {
                             .padding(.horizontal, 4)
                         }
                         .buttonStyle(.plain)
+                    }
+
+                    if connector.isPaired, let pairedName, !pairedIsOnline {
+                        HStack(spacing: 8) {
+                            Circle()
+                                .fill(.orange)
+                                .frame(width: 8, height: 8)
+                            Text(pairedName)
+                                .font(.callout)
+                            Spacer()
+                            Text("Offline • Paired")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                        }
+                        .padding(.horizontal, 4)
                     }
                 }
                 Text("Or open Aavija on your phone and tap this Mac — the PIN appears here by itself.")
@@ -393,51 +384,6 @@ struct ContentView: View {
             .spring(response: 0.35, dampingFraction: 0.68),
             value: connector.isTransferring
         )
-    }
-}
-
-private struct MacSetupGuide: View {
-    @Binding var step: Int
-    let onFinish: () -> Void
-    @State private var drift = false
-    private let pages: [(String, String, String)] = [
-        ("Come here.", "Aavija brings files to you over your local Wi-Fi.", "Let’s begin"),
-        ("Find your phone.", "Keep both devices on the same Wi-Fi. Open Aavija on your phone and tap this Mac.", "Next"),
-        ("Confirm the PIN.", "A secure one-time PIN appears here. Enter it on your phone to pair.", "Next"),
-        ("Share with a gesture.", "Enable Gesture mode when you want it. A fist grabs; an open palm releases within ten seconds.", "Finish setup"),
-    ]
-    var body: some View {
-        VStack(spacing: 10) {
-            ZStack {
-                RadialGradient(colors: [Color(red: 0.12, green: 0.56, blue: 0.66).opacity(0.48), Color(red: 0.02, green: 0.06, blue: 0.11)], center: .center, startRadius: 4, endRadius: 135)
-                    .scaleEffect(x: 1.4, y: 0.68)
-                ForEach(0..<22, id: \.self) { i in
-                    Circle().fill(Color.cyan.opacity(0.55))
-                        .frame(width: i % 4 == 0 ? 3 : 2, height: i % 4 == 0 ? 3 : 2)
-                        .offset(x: drift ? CGFloat((i * 31) % 126 - 63) : CGFloat((i * 19) % 92 - 46), y: drift ? CGFloat((i * 17) % 54 - 27) : CGFloat((i * 13) % 42 - 21))
-                }
-                Circle().fill(.white.opacity(0.82)).frame(width: 25, height: 25).shadow(color: .cyan, radius: 20)
-            }
-            .frame(height: 90).clipped()
-            .animation(.easeInOut(duration: 4).repeatForever(autoreverses: true), value: drift)
-            Text("\(step + 1) / \(pages.count)").font(.caption2).foregroundStyle(.cyan)
-            Text(pages[step].0).font(.system(size: 19, weight: .bold, design: .rounded))
-            Text(pages[step].1).font(.caption).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                if step > 0 { Button("Back") { withAnimation(.easeInOut) { step -= 1 } }.buttonStyle(.borderless) }
-                Spacer()
-                Button(pages[step].2) {
-                    withAnimation(.easeInOut) {
-                        if step == pages.count - 1 { onFinish() } else { step += 1 }
-                    }
-                }.buttonStyle(.borderedProminent).tint(Color(red: 0.18, green: 0.72, blue: 0.82))
-                Button("Skip") { onFinish() }.buttonStyle(.borderless)
-            }
-        }
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.02, green: 0.08, blue: 0.13).opacity(0.78)))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(.cyan.opacity(0.24)))
-        .onAppear { drift = true }
     }
 }
 

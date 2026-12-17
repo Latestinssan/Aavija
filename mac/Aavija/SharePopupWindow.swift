@@ -84,7 +84,7 @@ private struct ShareDevicePickerView: View {
     private var targets: [TargetRow] {
         var rows: [TargetRow] = []
         var seenNames: Set<String> = []
-        let pairedName = connector.store.pairedPhoneName
+        let pairedName = connector.pairedPhoneName ?? connector.store.pairedPhoneName
 
         for dev in browser.devices {
             let isPaired = pairedName?.caseInsensitiveCompare(dev.name) == .orderedSame
@@ -94,6 +94,8 @@ private struct ShareDevicePickerView: View {
 
         if let pairedName, !pairedName.isEmpty, !seenNames.contains(pairedName.lowercased()) {
             rows.append(TargetRow(id: pairedName, name: pairedName, online: false, paired: true))
+        } else if connector.isPaired, rows.isEmpty {
+            rows.append(TargetRow(id: "PairedPhone", name: "Paired Phone", online: false, paired: true))
         }
 
         return rows.sorted {

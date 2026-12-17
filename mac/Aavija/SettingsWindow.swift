@@ -173,20 +173,36 @@ private struct MacSettingsAndHistoryView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                GroupBox("Shortcuts") {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Toggle Floating Widget")
-                                .fontWeight(.medium)
-                            Text("Global shortcut to show or hide the translucent desktop widget.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                GroupBox("Shortcuts & Guide") {
+                    VStack(spacing: 10) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Toggle Floating Widget")
+                                    .fontWeight(.medium)
+                                Text("Global shortcut to show or hide the translucent desktop widget.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            ShortcutRecorderButton(
+                                keyCode: $settings.widgetShortcutKeyCode,
+                                modifiers: $settings.widgetShortcutModifiers
+                            )
                         }
-                        Spacer()
-                        ShortcutRecorderButton(
-                            keyCode: $settings.widgetShortcutKeyCode,
-                            modifiers: $settings.widgetShortcutModifiers
-                        )
+                        Divider()
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Setup Guide")
+                                    .fontWeight(.medium)
+                                Text("Open the interactive Aavija walkthrough window.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button("Open Setup Guide") {
+                                SetupGuideWindowCoordinator.shared.show()
+                            }
+                        }
                     }
                     .padding(8)
                 }

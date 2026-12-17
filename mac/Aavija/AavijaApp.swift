@@ -64,6 +64,7 @@ struct AavijaApp: App {
         let connector = Connector()
         let gesture = GestureController()
         let outbox = PendingOutbox()
+        connector.outbox = outbox
         let listener = MacListener()
         let advertiser = macAdvertiser
 
@@ -105,6 +106,7 @@ struct AavijaApp: App {
         _listener = StateObject(wrappedValue: listener)
 
         macAdvertiser.start()
+        SetupGuideWindowCoordinator.shared.showIfNeeded()
 
         MacSettingsStore.shared.onFloatingWidgetChanged = { visible in
             if visible {
