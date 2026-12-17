@@ -3,7 +3,16 @@ import SwiftUI
 
 @MainActor
 final class AavijaAppDelegate: NSObject, NSApplicationDelegate {
-    var onOpenURLs: (([URL]) -> Void)?
+    private var pendingURLs: [URL] = []
+    var onOpenURLs: (([URL]) -> Void)? {
+        didSet {
+            if let onOpenURLs, !pendingURLs.isEmpty {
+                let queued = pendingURLs
+                pendingURLs.removeAll()
+                onOpenURLs(queued)
+            }
+        }
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = self
@@ -11,7 +20,11 @@ final class AavijaAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        onOpenURLs?(urls)
+        if let onOpenURLs {
+            onOpenURLs(urls)
+        } else {
+            pendingURLs.append(contentsOf: urls)
+        }
     }
 
     @objc func sendFilesFromService(
@@ -23,7 +36,11 @@ final class AavijaAppDelegate: NSObject, NSApplicationDelegate {
             .urlReadingFileURLsOnly: true
         ]
         if let urls = pboard.readObjects(forClasses: [NSURL.self], options: options) as? [URL], !urls.isEmpty {
-            onOpenURLs?(urls)
+            if let onOpenURLs {
+                onOpenURLs(urls)
+            } else {
+                pendingURLs.append(contentsOf: urls)
+            }
         }
     }
 }
@@ -119,24 +136,7 @@ struct AavijaApp: App {
         }
         MacSettingsStore.shared.onWidgetShortcutChanged = registerHotkey
         registerHotkey()
-    }
 
-    var body: some Scene {
-        MenuBarExtra {
-            ContentView(browser: browser, connector: connector, gesture: gesture, listener: listener, outbox: outbox)
-                .onAppear {
-                    wireIncomingURLs()
-                }
-        } label: {
-            Text("આવી જા")
-                .onAppear {
-                    wireIncomingURLs()
-                }
-        }
-        .menuBarExtraStyle(.window)
-    }
-
-    private func wireIncomingURLs() {
         appDelegate.onOpenURLs = { [browser, connector, outbox] urls in
             var staged: [PendingOutbox.PreparedFile] = []
             var fileURLs: [URL] = []
@@ -152,7 +152,7 @@ struct AavijaApp: App {
             }
 
             if !fileURLs.isEmpty {
-                staged.append(contentsOf: PendingOutbox.stageURLs(fileURLs))
+                staged.append(contentsOf: PendingOutbox.stageURLs(fileURLs, maxBytes: MacSettingsStore.shared.maxFileBytes))
             }
 
             if !staged.isEmpty {
@@ -164,5 +164,14 @@ struct AavijaApp: App {
                 )
             }
         }
+    }
+
+    var body: some Scene {
+        MenuBarExtra {
+            ContentView(browser: browser, connector: connector, gesture: gesture, listener: listener, outbox: outbox)
+        } label: {
+            Text("આવી જા")
+        }
+        .menuBarExtraStyle(.window)
     }
 }

@@ -5,19 +5,52 @@ import UniformTypeIdentifiers
 /// macOS Share Extension entry point.
 ///
 /// Appears in Finder, Photos, Preview, and other macOS apps under Share -> Aavija.
-/// Copies shared file(s) into the shared App Group container and hands off to
-/// the main Aavija app via `aavija://share?batch=<uuid>`, which immediately opens
-/// the floating Device Picker popup.
+/// Hands shared file URLs directly to the host Aavija.app via
+/// `NSWorkspace.shared.open(_:withApplicationAt:)` so macOS LaunchServices
+/// grants sandbox read access without requiring a provisioning-profile App Group.
 final class ShareViewController: NSViewController {
-    private static let appGroupId = "group.com.aartiq.aavija"
+
+    private let statusLabel = NSTextField(labelWithString: "Opening Aavija…")
+    private var didStart = false
 
     override func loadView() {
-        view = NSView(frame: NSRect(x: 0, y: 0, width: 1, height: 1))
+        let root = NSView(frame: NSRect(x: 0, y: 0, width: 260, height: 88))
+        statusLabel.alignment = .center
+        statusLabel.font = .systemFont(ofSize: 13, weight: .medium)
+        statusLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let spinner = NSProgressIndicator()
+        spinner.style = .spinning
+        spinner.controlSize = .small
+        spinner.startAnimation(nil)
+        spinner.translatesAutoresizingMaskIntoConstraints = false
+
+        root.addSubview(spinner)
+        root.addSubview(statusLabel)
+        NSLayoutConstraint.activate([
+            spinner.centerXAnchor.constraint(equalTo: root.centerXAnchor),
+            spinner.topAnchor.constraint(equalTo: root.topAnchor, constant: 18),
+            statusLabel.centerXAnchor.constraint(equalTo: root.centerXAnchor),
+            statusLabel.topAnchor.constraint(equalTo: spinner.bottomAnchor, constant: 10),
+        ])
+
+        self.view = root
+        self.preferredContentSize = NSSize(width: 260, height: 88)
     }
 
     override func viewDidAppear() {
         super.viewDidAppear()
+        guard !didStart else { return }
+        didStart = true
         handleShare()
+    }
+
+    private func hostAppURL() -> URL {
+        // .../Aavija.app/Contents/PlugIns/AavijaShareExtension.appex -> .../Aavija.app
+        Bundle.main.bundleURL
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
     }
 
     private func handleShare() {
@@ -32,18 +65,13 @@ final class ShareViewController: NSViewController {
             return
         }
 
-        let batchId = UUID().uuidString
-        guard let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: Self.appGroupId) else {
-            extensionContext?.completeRequest(returningItems: nil)
-            return
-        }
-
-        let batchDir = groupURL.appendingPathComponent("PendingShares/\(batchId)", isDirectory: true)
-        try? FileManager.default.createDirectory(at: batchDir, withIntermediateDirectories: true)
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AavijaShare_\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
 
         let group = DispatchGroup()
         let lock = NSLock()
-        var savedCount = 0
+        var urlsToOpen: [URL] = []
 
         for provider in providers {
             if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
@@ -53,15 +81,13 @@ final class ShareViewController: NSViewController {
                     let sourceURL: URL? = {
                         if let url = item as? URL { return url }
                         if let data = item as? Data { return URL(dataRepresentation: data, relativeTo: nil) }
+                        if let str = item as? String { return URL(string: str) }
                         return nil
                     }()
-                    guard let sourceURL else { return }
-                    let dest = batchDir.appendingPathComponent(sourceURL.lastPathComponent)
-                    if (try? FileManager.default.copyItem(at: sourceURL, to: dest)) != nil {
-                        lock.lock()
-                        savedCount += 1
-                        lock.unlock()
-                    }
+                    guard let sourceURL, sourceURL.isFileURL else { return }
+                    lock.lock()
+                    urlsToOpen.append(sourceURL)
+                    lock.unlock()
                 }
             } else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
                 group.enter()
@@ -69,10 +95,10 @@ final class ShareViewController: NSViewController {
                     defer { group.leave() }
                     guard let url else { return }
                     let name = url.lastPathComponent.isEmpty ? "shared_image.png" : url.lastPathComponent
-                    let dest = batchDir.appendingPathComponent(name)
+                    let dest = tempDir.appendingPathComponent(name)
                     if (try? FileManager.default.copyItem(at: url, to: dest)) != nil {
                         lock.lock()
-                        savedCount += 1
+                        urlsToOpen.append(dest)
                         lock.unlock()
                     }
                 }
@@ -82,10 +108,10 @@ final class ShareViewController: NSViewController {
                     defer { group.leave() }
                     guard let url else { return }
                     let name = url.lastPathComponent.isEmpty ? "shared_file" : url.lastPathComponent
-                    let dest = batchDir.appendingPathComponent(name)
+                    let dest = tempDir.appendingPathComponent(name)
                     if (try? FileManager.default.copyItem(at: url, to: dest)) != nil {
                         lock.lock()
-                        savedCount += 1
+                        urlsToOpen.append(dest)
                         lock.unlock()
                     }
                 }
@@ -93,12 +119,20 @@ final class ShareViewController: NSViewController {
         }
 
         group.notify(queue: .main) { [weak self] in
-            if savedCount > 0, let url = URL(string: "aavija://share?batch=\(batchId)") {
-                NSWorkspace.shared.open(url)
-            } else {
-                try? FileManager.default.removeItem(at: batchDir)
+            guard let self else { return }
+            guard !urlsToOpen.isEmpty else {
+                self.extensionContext?.completeRequest(returningItems: nil)
+                return
             }
-            self?.extensionContext?.completeRequest(returningItems: nil)
+
+            let appURL = self.hostAppURL()
+            let config = NSWorkspace.OpenConfiguration()
+            config.activates = true
+            NSWorkspace.shared.open(urlsToOpen, withApplicationAt: appURL, configuration: config) { _, _ in
+                DispatchQueue.main.async {
+                    self.extensionContext?.completeRequest(returningItems: nil)
+                }
+            }
         }
     }
 }
