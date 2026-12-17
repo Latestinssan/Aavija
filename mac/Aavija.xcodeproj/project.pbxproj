@@ -13,6 +13,7 @@
 		1AF6F1FA6B70650A86CF0FA8 /* GestureDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */; };
 		1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */; };
 		218732851168638D76D0F1A5 /* capture.wav in Resources */ = {isa = PBXBuildFile; fileRef = 68A0B1E5EE874A7FE6020F75 /* capture.wav */; };
+		34A9A18DCCCFAF990D438188 /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8902848BB723052BE7B2CEB4 /* GlobalHotkeyManager.swift */; };
 		38749B88108B0D5CA3EE82FB /* transfer_start.wav in Resources */ = {isa = PBXBuildFile; fileRef = DF84D07AFE1DAAFB9E1D2A55 /* transfer_start.wav */; };
 		3CEFFCF919ADFFABD2AE6FAF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB9F73B030AF09D953D88541 /* ContentView.swift */; };
 		3E60D9198555CCC29DEEB305 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C356DD276DA70E39BC3CFBC2 /* Pairing.swift */; };
@@ -34,6 +35,7 @@
 		BC3542EF73B63A034C907E81 /* TransferOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */; };
 		CF19EC9AFC5294C377251AD4 /* HandCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0109BD22B66A3E45056543F3 /* HandCamera.swift */; };
 		D3944AF25760514FD440FF24 /* AavijaSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */; };
+		D3F718E00C8EC0197426151C /* SettingsWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36609ED5DD6777C2A4A7BC16 /* SettingsWindow.swift */; };
 		D7D8D1B43D1CD275B5114471 /* LiquidGlassCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD7A4D895FF68F07B0F5F396 /* LiquidGlassCapture.swift */; };
 		E5337D063FE5188E09BCE73D /* FileReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECFD9B47C4660B2821573C3 /* FileReceiver.swift */; };
 		E6A1BE7F377FF19E7C1F2C8D /* transfer_complete.wav in Resources */ = {isa = PBXBuildFile; fileRef = 960B43B4D14B74045C6805EA /* transfer_complete.wav */; };
@@ -73,6 +75,7 @@
 		19DAC04FF4F64456D78ACE57 /* Aavija.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aavija.entitlements; sourceTree = "<group>"; };
 		2CEE8621F650E427EA059331 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		30863C033A579772A44F4C97 /* TransferHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferHistoryStore.swift; sourceTree = "<group>"; };
+		36609ED5DD6777C2A4A7BC16 /* SettingsWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindow.swift; sourceTree = "<group>"; };
 		3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureDetector.swift; sourceTree = "<group>"; };
 		43A87B37A70BB2A22A716222 /* AavijaShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AavijaShareExtension.entitlements; sourceTree = "<group>"; };
 		470D66351A767330D8ECE62F /* PendingOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingOutbox.swift; sourceTree = "<group>"; };
@@ -83,6 +86,7 @@
 		74D45A020BC700586810DA43 /* Connector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connector.swift; sourceTree = "<group>"; };
 		75D67A8BD4EF0956BA8B041C /* GestureEyeHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureEyeHUD.swift; sourceTree = "<group>"; };
 		7654A2412D6F8CDD738A540E /* Aavija.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aavija.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8902848BB723052BE7B2CEB4 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
 		8F3E8E423662A2EC968C0FC7 /* eyes_open.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = eyes_open.wav; sourceTree = "<group>"; };
 		8F6EBB2D3A5B8F7FDE40562A /* MacSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsStore.swift; sourceTree = "<group>"; };
 		960B43B4D14B74045C6805EA /* transfer_complete.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = transfer_complete.wav; sourceTree = "<group>"; };
@@ -151,6 +155,7 @@
 				3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */,
 				75D67A8BD4EF0956BA8B041C /* GestureEyeHUD.swift */,
 				CB8EED84DE86F23DAE093D6B /* GestureMatcher.swift */,
+				8902848BB723052BE7B2CEB4 /* GlobalHotkeyManager.swift */,
 				0109BD22B66A3E45056543F3 /* HandCamera.swift */,
 				4E5B31A66AE1AA51448AFEE9 /* Info.plist */,
 				FD7A4D895FF68F07B0F5F396 /* LiquidGlassCapture.swift */,
@@ -161,6 +166,7 @@
 				C356DD276DA70E39BC3CFBC2 /* Pairing.swift */,
 				470D66351A767330D8ECE62F /* PendingOutbox.swift */,
 				E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */,
+				36609ED5DD6777C2A4A7BC16 /* SettingsWindow.swift */,
 				FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */,
 				D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */,
 				30863C033A579772A44F4C97 /* TransferHistoryStore.swift */,
@@ -231,9 +237,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
+				LastUpgradeCheck = 2700;
 			};
 			buildConfigurationList = FA0ECF0B62D266E4BBF1A647 /* Build configuration list for PBXProject "Aavija" */;
 			developmentRegion = en;
@@ -295,6 +299,7 @@
 				1AF6F1FA6B70650A86CF0FA8 /* GestureDetector.swift in Sources */,
 				7CC075D077FDACE1DEB538A6 /* GestureEyeHUD.swift in Sources */,
 				8DDB4C60AC2C43CADE2BB782 /* GestureMatcher.swift in Sources */,
+				34A9A18DCCCFAF990D438188 /* GlobalHotkeyManager.swift in Sources */,
 				CF19EC9AFC5294C377251AD4 /* HandCamera.swift in Sources */,
 				D7D8D1B43D1CD275B5114471 /* LiquidGlassCapture.swift in Sources */,
 				08288A577CA1637E64D25502 /* MacAdvertiser.swift in Sources */,
@@ -304,6 +309,7 @@
 				3E60D9198555CCC29DEEB305 /* Pairing.swift in Sources */,
 				9E535AAC8BD1894EF86E0401 /* PendingOutbox.swift in Sources */,
 				1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */,
+				D3F718E00C8EC0197426151C /* SettingsWindow.swift in Sources */,
 				B181F90A9ED24D2C83EB4D13 /* SharePopupWindow.swift in Sources */,
 				145FE2EF7AA2FFA634DC2D6B /* TlsIdentity.swift in Sources */,
 				EF91B88476D986F1CF3E01DC /* TransferHistoryStore.swift in Sources */,
@@ -369,9 +375,11 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 6;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -393,6 +401,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -403,8 +412,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = AavijaShareExtension/AavijaShareExtension.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AavijaShareExtension/Info.plist;
@@ -415,6 +427,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac.share;
 				PRODUCT_NAME = AavijaShareExtension;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -424,8 +438,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Aavija/Aavija.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Aavija/Info.plist;
@@ -436,6 +453,8 @@
 				OTHER_CODE_SIGN_FLAGS = "--requirements $(SRCROOT)/Aavija/Aavija.requirements";
 				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac;
 				PRODUCT_NAME = Aavija;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -444,8 +463,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = AavijaShareExtension/AavijaShareExtension.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AavijaShareExtension/Info.plist;
@@ -456,6 +478,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac.share;
 				PRODUCT_NAME = AavijaShareExtension;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -465,8 +489,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Aavija/Aavija.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Aavija/Info.plist;
@@ -477,6 +504,8 @@
 				OTHER_CODE_SIGN_FLAGS = "--requirements $(SRCROOT)/Aavija/Aavija.requirements";
 				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac;
 				PRODUCT_NAME = Aavija;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -516,9 +545,11 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 6;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -533,6 +564,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;

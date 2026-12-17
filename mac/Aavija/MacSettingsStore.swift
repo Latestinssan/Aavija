@@ -51,6 +51,16 @@ final class MacSettingsStore: ObservableObject {
     @Published var maxFileSizeMb: Int {
         didSet { defaults.set(maxFileSizeMb, forKey: Keys.maxFileSizeMb) }
     }
+    /// Carbon keyCode for global floating-widget toggle (-1 = disabled).
+    @Published var widgetShortcutKeyCode: Int {
+        didSet { defaults.set(widgetShortcutKeyCode, forKey: Keys.widgetShortcutKeyCode); onWidgetShortcutChanged?() }
+    }
+    /// Carbon modifier flags for global floating-widget toggle.
+    @Published var widgetShortcutModifiers: UInt32 {
+        didSet { defaults.set(Int(widgetShortcutModifiers), forKey: Keys.widgetShortcutModifiers); onWidgetShortcutChanged?() }
+    }
+
+    var onWidgetShortcutChanged: (() -> Void)?
 
     var maxFileBytes: Int64 {
         maxFileSizeMb <= 0 ? Int64.max : Int64(maxFileSizeMb) * 1024 * 1024
@@ -74,6 +84,8 @@ final class MacSettingsStore: ObservableObject {
         static let sensitivity = "aavija.settings.sensitivity"
         static let downloadFolder = "aavija.settings.downloadFolder"
         static let maxFileSizeMb = "aavija.settings.maxFileSizeMb"
+        static let widgetShortcutKeyCode = "aavija.settings.widgetShortcutKeyCode"
+        static let widgetShortcutModifiers = "aavija.settings.widgetShortcutModifiers"
     }
 
     private init() {
@@ -88,6 +100,10 @@ final class MacSettingsStore: ObservableObject {
         self.gestureSensitivity = GestureSensitivity(rawValue: d.string(forKey: Keys.sensitivity) ?? "") ?? .balanced
         self.downloadFolderPath = d.string(forKey: Keys.downloadFolder) ?? Self.defaultDownloadFolderPath
         self.maxFileSizeMb = d.object(forKey: Keys.maxFileSizeMb) as? Int ?? 200
+        // Default shortcut: Option+Command+W (keyCode 13, cmdKey 256 | optionKey 2048)
+        self.widgetShortcutKeyCode = d.object(forKey: Keys.widgetShortcutKeyCode) as? Int ?? 13
+        let savedMods = d.object(forKey: Keys.widgetShortcutModifiers) as? Int
+        self.widgetShortcutModifiers = savedMods != nil ? UInt32(savedMods!) : UInt32(256 | 2048)
         applyAppearance()
     }
 

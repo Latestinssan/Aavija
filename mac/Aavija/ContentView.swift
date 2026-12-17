@@ -11,14 +11,24 @@ struct ContentView: View {
     @ObservedObject var listener: MacListener
     @ObservedObject var outbox: PendingOutbox
     @ObservedObject private var settings = MacSettingsStore.shared
-    @ObservedObject private var history = TransferHistoryStore.shared
-    @State private var showSettings = false
-    @State private var showHistory = false
     @AppStorage("aavija.mac.setupGuideComplete") private var setupGuideComplete = false
     @State private var guideStep = 0
 
     var body: some View {
         VStack(spacing: 10) {
+            HStack {
+                Spacer()
+                Button {
+                    SettingsWindowCoordinator.shared.show(browser: browser, outbox: outbox)
+                } label: {
+                    Image(systemName: "gearshape")
+                        .font(.system(size: 13, weight: .medium))
+                }
+                .buttonStyle(.plain)
+                .help("Settings & Recent Transfers")
+                .accessibilityLabel("Settings")
+            }
+
             if !setupGuideComplete {
                 MacSetupGuide(step: $guideStep, onFinish: { setupGuideComplete = true })
                 if let peerName = listener.incomingPairRequestFrom, let pin = listener.incomingPairPin {
@@ -366,136 +376,11 @@ struct ContentView: View {
                 .font(.caption2)
             }
 
-            DisclosureGroup("Recent Transfers (\(history.records.count))", isExpanded: $showHistory) {
-                if history.records.isEmpty {
-                    Text("No recent file transfers yet.")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .padding(.vertical, 4)
-                } else {
-                    VStack(alignment: .leading, spacing: 6) {
-                        ForEach(history.records.prefix(6)) { rec in
-                            let st = history.status(for: rec)
-                            HStack(spacing: 8) {
-                                Text(rec.direction == .sent ? "↑" : "↓")
-                                    .font(.caption.bold())
-                                    .foregroundStyle(.tint)
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(rec.fileName)
-                                        .font(.caption2.weight(.medium))
-                                        .lineLimit(1)
-                                    Text("\(rec.direction.rawValue) • \(rec.peerName)")
-                                        .font(.system(size: 10))
-                                        .foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                Text(st.rawValue)
-                                    .font(.system(size: 9, weight: .semibold))
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 2)
-                                    .background(
-                                        Capsule().fill(
-                                            st == .available ? Color.green.opacity(0.18) : Color.orange.opacity(0.18)
-                                        )
-                                    )
-                                    .foregroundStyle(st == .available ? .green : .orange)
-                            }
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                if st == .available, let p = rec.filePath {
-                                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: p)])
-                                }
-                            }
-                        }
-                        HStack {
-                            Spacer()
-                            Button("Clear History") { history.clear() }
-                                .font(.caption2)
-                        }
-                    }
-                    .padding(.top, 4)
-                }
-            }
-            .font(.caption)
-
-            DisclosureGroup("Customization Settings", isExpanded: $showSettings) {
-                VStack(alignment: .leading, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("THEME")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.secondary)
-                        Picker("Theme", selection: $settings.themeMode) {
-                            ForEach(MacSettingsStore.ThemeMode.allCases) { mode in
-                                Text(mode.rawValue).tag(mode)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("GESTURE SENSITIVITY")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.secondary)
-                        Picker("Sensitivity", selection: $settings.gestureSensitivity) {
-                            ForEach(MacSettingsStore.GestureSensitivity.allCases) { s in
-                                Text(s.rawValue).tag(s)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-
-                    Toggle("Sound effects", isOn: $settings.soundEffectsEnabled)
-                        .font(.caption)
-                    Toggle("Transfer notifications", isOn: $settings.notificationsEnabled)
-                        .font(.caption)
-                    Toggle("Auto-discover on Wi-Fi", isOn: $settings.autoDiscoveryEnabled)
-                        .font(.caption)
-                        .onChange(of: settings.autoDiscoveryEnabled) { _, on in
-                            if on { browser.start() } else { browser.stop() }
-                        }
-                    Toggle("Auto-open received images", isOn: $settings.autoOpenReceivedImages)
-                        .font(.caption)
-                    Toggle("Screen capture on GRAB", isOn: $settings.screenCaptureEnabled)
-                        .font(.caption)
-                    Toggle("Show Gesture Eye HUD", isOn: $settings.showGestureHud)
-                        .font(.caption)
-
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("MAX FILE SIZE LIMIT")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.secondary)
-                        Picker("Max File Size", selection: $settings.maxFileSizeMb) {
-                            Text("50 MB").tag(50)
-                            Text("200 MB").tag(200)
-                            Text("500 MB").tag(500)
-                            Text("1 GB").tag(1024)
-                            Text("Unlimited").tag(0)
-                        }
-                        .pickerStyle(.segmented)
-                    }
-
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("DOWNLOAD FOLDER")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.secondary)
-                        Text(settings.downloadFolderPath)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                        HStack(spacing: 8) {
-                            Button("Choose…") { settings.chooseDownloadFolder() }
-                                .font(.caption2)
-                            Button("Reset") { settings.resetDownloadFolder() }
-                                .font(.caption2)
-                        }
-                    }
-                }
-                .padding(.top, 6)
-            }
-            .font(.caption)
-
-            Button("Toggle Floating Widget") {
+            let shortcutLabel = GlobalHotkeyManager.displayString(
+                keyCode: settings.widgetShortcutKeyCode,
+                carbonModifiers: settings.widgetShortcutModifiers
+            )
+            Button(shortcutLabel == "None" ? "Toggle Floating Widget" : "Toggle Floating Widget (\(shortcutLabel))") {
                 TranslucentWidgetCoordinator.shared.toggle(
                     browser: browser,
                     connector: connector,

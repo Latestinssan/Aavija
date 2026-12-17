@@ -70,6 +70,22 @@ struct AavijaApp: App {
         _listener = StateObject(wrappedValue: listener)
 
         macAdvertiser.start()
+
+        let registerHotkey: () -> Void = {
+            let s = MacSettingsStore.shared
+            GlobalHotkeyManager.shared.register(
+                keyCode: s.widgetShortcutKeyCode,
+                carbonModifiers: s.widgetShortcutModifiers
+            ) {
+                TranslucentWidgetCoordinator.shared.toggle(
+                    browser: browser,
+                    connector: connector,
+                    outbox: outbox
+                )
+            }
+        }
+        MacSettingsStore.shared.onWidgetShortcutChanged = registerHotkey
+        registerHotkey()
     }
 
     var body: some Scene {
