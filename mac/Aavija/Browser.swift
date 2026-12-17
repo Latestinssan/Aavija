@@ -13,14 +13,16 @@ import SwiftUI
 @MainActor
 final class Browser: ObservableObject {
 
-    /// Our Bonjour service type — must match the phone's exactly.
+    /// Our Bonjour service types: Android phones + Windows PCs.
     static let serviceType = "_gestureshare._tcp"
+    static let winServiceType = "_aavija-win._tcp"
 
     /// One device the Mac has found on the network.
     struct Device: Identifiable, Equatable {
         let id: String          // unique per service instance (the Bonjour name)
-        let name: String        // human-readable, e.g. "SM-A176B"
+        let name: String        // human-readable, e.g. "SM-A176B" or "DESKTOP-PC"
         let endpoint: NWEndpoint // the full network address — needed to connect
+        let isDesktop: Bool
     }
 
     @Published private(set) var devices: [Device] = []
@@ -35,6 +37,9 @@ final class Browser: ObservableObject {
     var onDevicesChanged: (([Device]) -> Void)?
 
     private var browser: NWBrowser?
+    private var winBrowser: NWBrowser?
+    private var phoneDevices: [Device] = []
+    private var winDevices: [Device] = []
 
     /// Kick off browsing as soon as the object is created (at app launch),
     /// so the Mac is discoverable-to-phones even while the panel is closed.
@@ -84,36 +89,47 @@ final class Browser: ObservableObject {
 
         browser.start(queue: .main)
         self.browser = browser
+
+        let wb = NWBrowser(
+            for: .bonjour(type: Self.winServiceType, domain: nil),
+            using: .tcp
+        )
+        wb.browseResultsChangedHandler = { [weak self] results, _ in
+            MainActor.assumeIsolated {
+                self?.apply(results: results, isDesktop: true)
+            }
+        }
+        wb.start(queue: .main)
+        self.winBrowser = wb
     }
 
     /// Stop browsing (called on quit / teardown).
     func stop() {
         browser?.cancel()
         browser = nil
+        winBrowser?.cancel()
+        winBrowser = nil
+        phoneDevices = []
+        winDevices = []
         isSearching = false
         devices = []
     }
 
-    /// Turn NWBrowser's raw results into our simple [Device] list.
-    ///
-    /// API shape (this tripped me up, so noted for the record):
-    ///   NWBrowser.Result is a *struct* with an `endpoint` + `interface`.
-    ///   The endpoint is an *enum*; for Bonjour it's the `.service` case,
-    ///   whose associated `name` is the instance name (e.g. "SM-A176B").
-    private func apply(results: Set<NWBrowser.Result>) {
+    private func apply(results: Set<NWBrowser.Result>, isDesktop: Bool = false) {
         var found: [Device] = []
         for result in results {
             if case .service(let name, _, _, _) = result.endpoint {
-                // Keep the whole endpoint so we can dial this exact phone later.
-                found.append(Device(id: name, name: name, endpoint: result.endpoint))
+                found.append(Device(id: name, name: name, endpoint: result.endpoint, isDesktop: isDesktop))
             }
         }
-        // Sort by name so the list doesn't jump around as results change.
-        let sorted = found.sorted { $0.name < $1.name }
-        // Only announce real changes: NWBrowser replays its whole result set
-        // often, and waking the poller on every replay would be pointless work.
-        guard sorted != devices else { return }
-        devices = sorted
-        onDevicesChanged?(sorted)
+        if isDesktop {
+            winDevices = found
+        } else {
+            phoneDevices = found
+        }
+        let merged = (phoneDevices + winDevices).sorted { $0.name < $1.name }
+        guard merged != devices else { return }
+        devices = merged
+        onDevicesChanged?(merged)
     }
 }

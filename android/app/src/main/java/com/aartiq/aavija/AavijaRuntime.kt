@@ -1,7 +1,14 @@
 package com.aartiq.aavija
 
 import android.content.Context
+import android.net.Uri
 import android.util.Log
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.io.File
 
 /**
  * App-wide owner of the pieces that must outlive a single screen.
@@ -42,6 +49,15 @@ class AavijaRuntime private constructor(context: Context) {
     val peerConnector = PeerConnector(appContext, advertiser, peerDiscovery)
     val gestureCamera = GestureCameraController(appContext)
     val screenCapture = ScreenCaptureController(appContext)
+    val pendingOutbox = PendingOutbox(appContext)
+
+    private val outboxScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    @Volatile
+    private var activeOutboxItemId: String? = null
+
+    @Volatile
+    private var activeOutboxStartedAtMs: Long = 0L
 
     private val lock = Any()
 
@@ -81,6 +97,7 @@ class AavijaRuntime private constructor(context: Context) {
             onLocalGesture(event)
         }
         peerConnector.setScreenshotPendingProvider { screenCapture.isCapturing() }
+        startOutboxObserver()
     }
 
     // MARK: - lifecycle
@@ -150,7 +167,7 @@ class AavijaRuntime private constructor(context: Context) {
         if (!uiVisible) stopNetworkIfIdle()
     }
 
-    private fun ensureNetworkStarted() {
+    fun ensureNetworkStarted() {
         synchronized(lock) {
             if (!networkStarted) {
                 networkStarted = true
@@ -167,7 +184,7 @@ class AavijaRuntime private constructor(context: Context) {
         }
     }
 
-    private fun startDiscovery() {
+    fun startDiscovery() {
         synchronized(lock) {
             if (discoveryStarted) return
             discoveryStarted = true
@@ -455,6 +472,132 @@ class AavijaRuntime private constructor(context: Context) {
             } else {
                 advertiser.triggerDirectRelease()
                 advertiser.reportStatus("🖐 Direct Release armed: Tap or aim at a device to beam ${file.name}!")
+            }
+        }
+    }
+
+    /**
+     * Enqueues shared files for [targetName]. Returns true if the target is
+     * currently online and transfer begins immediately, or false if offline
+     * (queued to send automatically upon reconnection).
+     */
+    fun enqueueSharedFiles(
+        files: List<PendingOutbox.PreparedFile>,
+        targetId: String,
+        targetName: String,
+        targetKind: PendingOutbox.TargetKind,
+    ): Boolean {
+        ensureNetworkStarted()
+        startDiscovery()
+        files.forEach { prepared ->
+            pendingOutbox.enqueue(prepared, targetId, targetName, targetKind)
+        }
+        val online = when (targetKind) {
+            PendingOutbox.TargetKind.DESKTOP -> isDesktopOnline(targetName)
+            PendingOutbox.TargetKind.ANDROID_PEER -> isPeerOnline(targetId, targetName)
+        }
+        if (online) {
+            processPendingOutbox()
+        } else {
+            files.forEach { prepared ->
+                AavijaNotifications.notifyFileQueued(appContext, prepared.fileName, targetName)
+            }
+        }
+        return online
+    }
+
+    fun isDesktopOnline(name: String): Boolean {
+        val discovered = macDiscovery.macs.value.any { it.name.equals(name, ignoreCase = true) }
+        val pairedPolling = advertiser.state.value.pairedMacName?.equals(name, ignoreCase = true) == true &&
+            advertiser.isMacRecentlyPolling()
+        return discovered || pairedPolling
+    }
+
+    fun isPeerOnline(id: String, name: String): Boolean =
+        peerDiscovery.peers.value.any { it.id == id || it.name.equals(name, ignoreCase = true) }
+
+    fun onOutgoingFileDelivered(fileName: String, targetName: String) {
+        val activeId = activeOutboxItemId
+        val matched = pendingOutbox.items.value.find { it.id == activeId }
+            ?: pendingOutbox.items.value.find {
+                it.fileName == fileName && it.targetName.equals(targetName, ignoreCase = true)
+            }
+        if (matched != null) {
+            pendingOutbox.markDelivered(matched.id)
+            if (activeOutboxItemId == matched.id) {
+                activeOutboxItemId = null
+            }
+        }
+        AavijaNotifications.notifyFileSent(appContext, fileName, targetName)
+        processPendingOutbox()
+    }
+
+    private fun startOutboxObserver() {
+        outboxScope.launch {
+            macDiscovery.macs.collect { processPendingOutbox() }
+        }
+        outboxScope.launch {
+            peerDiscovery.peers.collect { processPendingOutbox() }
+        }
+        outboxScope.launch {
+            while (true) {
+                delay(2500)
+                if (pendingOutbox.items.value.isNotEmpty()) {
+                    processPendingOutbox()
+                }
+            }
+        }
+    }
+
+    fun processPendingOutbox() {
+        val items = pendingOutbox.items.value
+        if (items.isEmpty()) return
+
+        val now = System.currentTimeMillis()
+        val currentActive = activeOutboxItemId
+        if (currentActive != null) {
+            // If an in-flight desktop pull timed out after 14s (e.g. device went offline mid-poll),
+            // release the lock so it can retry when the device reconnects.
+            if (now - activeOutboxStartedAtMs < 14_000L || advertiser.state.value.isSending) {
+                return
+            }
+            activeOutboxItemId = null
+        }
+
+        val ready = items.firstOrNull { item ->
+            when (item.targetKind) {
+                PendingOutbox.TargetKind.DESKTOP -> isDesktopOnline(item.targetName)
+                PendingOutbox.TargetKind.ANDROID_PEER -> isPeerOnline(item.targetId, item.targetName)
+            }
+        } ?: return
+
+        val file = File(ready.localPath)
+        if (!file.exists()) {
+            pendingOutbox.markDelivered(ready.id)
+            return
+        }
+
+        activeOutboxItemId = ready.id
+        activeOutboxStartedAtMs = now
+        val uri = Uri.fromFile(file)
+        advertiser.queueOutgoingFile(uri, ready.fileName, ready.size, ready.sha256Hex)
+
+        when (ready.targetKind) {
+            PendingOutbox.TargetKind.DESKTOP -> {
+                advertiser.selectMac(ready.targetName)
+                advertiser.triggerDirectRelease()
+            }
+            PendingOutbox.TargetKind.ANDROID_PEER -> {
+                val peer = peerDiscovery.peers.value.find {
+                    it.id == ready.targetId || it.name.equals(ready.targetName, ignoreCase = true)
+                }
+                if (peer != null) {
+                    peerConnector.pairWith(peer)
+                    peerConnector.triggerDirectPush()
+                    AavijaSounds.transferStart()
+                } else {
+                    activeOutboxItemId = null
+                }
             }
         }
     }

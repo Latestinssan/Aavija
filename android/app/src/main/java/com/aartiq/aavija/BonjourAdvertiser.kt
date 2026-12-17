@@ -434,6 +434,12 @@ class BonjourAdvertiser(private val context: Context) {
     /** Increments once per saved image, so the viewer opens only for new ones. */
     @Volatile
     private var receivedImageEventId = 0L
+
+    @Volatile
+    private var lastMacPollAtMs = 0L
+
+    fun isMacRecentlyPolling(): Boolean =
+        System.currentTimeMillis() - lastMacPollAtMs < 6_000L
     @Volatile
     private var gestureModeOn = false
     @Volatile
@@ -952,6 +958,9 @@ class BonjourAdvertiser(private val context: Context) {
         val obj = try { JSONObject(headerLine) } catch (_: Exception) { null }
         if (obj != null && obj.optString("type") == "receive") {
             val fromPhone = obj.optString("platform") == PeerProtocol.PLATFORM_ANDROID
+            if (!fromPhone) {
+                lastMacPollAtMs = System.currentTimeMillis()
+            }
             if (!PeerProtocol.queueVisibleTo(
                     fromPhone = fromPhone,
                     peerClientActive = peerClientActive,
@@ -1029,6 +1038,7 @@ class BonjourAdvertiser(private val context: Context) {
                 // The event id is what tells the UI this is a NEW photo rather
                 // than the same one coming back on a recomposition.
                 AavijaSounds.transferComplete()
+                AavijaNotifications.notifyFileReceived(context, savedUri, header.filename)
                 if (savedUri != null && ReceivedFiles.isImageFile(header.filename)) {
                     val img = ReceivedImage(
                         uri = savedUri,
@@ -1041,7 +1051,6 @@ class BonjourAdvertiser(private val context: Context) {
                     val runtime = AavijaRuntime.get(context)
                     if (!runtime.uiVisible) {
                         runtime.pendingReceivedImage.value = img
-                        postReceivedImageNotification(context, savedUri, header.filename)
                     }
                 } else {
                     _state.value = saved
@@ -1108,12 +1117,14 @@ class BonjourAdvertiser(private val context: Context) {
             // into a "failed" row on the phone.
             runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "received").toString()) }
             AavijaSounds.transferComplete()
+            val deliveredTo = _state.value.pairedMacName ?: _state.value.selectedMac ?: "Device"
+            AavijaRuntime.get(context).onOutgoingFileDelivered(file.name, deliveredTo)
             _state.value = _state.value.copy(
                 isSending = false,
                 transferFailed = false,
                 isStagedFileGrabbed = false,
                 stagedFileName = null,
-                transferStatus = "Sent ${file.name} to Mac ✓",
+                transferStatus = "Sent ${file.name} to $deliveredTo ✓",
             )
         } catch (e: Exception) {
             runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "failed").put("reason", e.message ?: "send failed").toString()) }

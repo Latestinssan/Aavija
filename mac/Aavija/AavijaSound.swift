@@ -20,6 +20,7 @@ final class AavijaSound {
     private var players: [AVAudioPlayer] = []
 
     private func play(_ name: String, volume: Float) {
+        guard MacSettingsStore.shared.soundEffectsEnabled else { return }
         // Reap finished players before adding another.
         players.removeAll { !$0.isPlaying }
 

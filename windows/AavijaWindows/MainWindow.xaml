@@ -881,12 +881,48 @@
                         <CheckBox x:Name="AutoGestureToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="SettingsToggle_Click" />
                       </Grid>
 
-                      <Grid>
+                      <Grid Margin="0,0,0,12">
                         <StackPanel>
                           <TextBlock Text="Start Aavija with Windows" FontSize="13.5" FontWeight="SemiBold" />
                           <TextBlock Text="Launch quietly in the system tray when you sign in, so your phone can always find this PC." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
                         </StackPanel>
                         <CheckBox x:Name="StartWithWindowsToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="StartWithWindowsToggle_Click" />
+                      </Grid>
+
+                      <Grid Margin="0,12,0,12">
+                        <StackPanel>
+                          <TextBlock Text="Transfer Notifications" FontSize="13.5" FontWeight="SemiBold" />
+                          <TextBlock Text="Show Windows tray notifications when files are received, sent, or queued." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <CheckBox x:Name="NotificationsToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="SettingsToggle_Click" />
+                      </Grid>
+
+                      <Grid Margin="0,0,0,12">
+                        <StackPanel>
+                          <TextBlock Text="Auto-Discover Devices on Wi-Fi" FontSize="13.5" FontWeight="SemiBold" />
+                          <TextBlock Text="Continuously scan local Wi-Fi for phones, Macs, and other Aavija devices." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <CheckBox x:Name="AutoDiscoveryToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="SettingsToggle_Click" />
+                      </Grid>
+
+                      <Grid Margin="0,0,0,12">
+                        <StackPanel>
+                          <TextBlock Text="Screen Capture on GRAB" FontSize="13.5" FontWeight="SemiBold" />
+                          <TextBlock Text="Allow capturing the screen automatically when you close your fist with no file staged." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <CheckBox x:Name="ScreenCaptureToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="SettingsToggle_Click" />
+                      </Grid>
+
+                      <Grid>
+                        <StackPanel>
+                          <TextBlock Text="Gesture Sensitivity" FontSize="13.5" FontWeight="SemiBold" />
+                          <TextBlock Text="Balance speed vs stability for mid-air GRAB and RELEASE detection." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ComboBox x:Name="SensitivityCombo" HorizontalAlignment="Right" VerticalAlignment="Center" Width="120" SelectionChanged="SensitivityCombo_SelectionChanged">
+                          <ComboBoxItem Content="Fast" />
+                          <ComboBoxItem Content="Balanced" />
+                          <ComboBoxItem Content="Precise" />
+                        </ComboBox>
                       </Grid>
                     </StackPanel>
                   </Border>

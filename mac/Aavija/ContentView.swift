@@ -8,6 +8,9 @@ struct ContentView: View {
     @ObservedObject var browser: Browser
     @ObservedObject var connector: Connector
     @ObservedObject var gesture: GestureController
+    @ObservedObject var listener: MacListener
+    @ObservedObject private var settings = MacSettingsStore.shared
+    @State private var showSettings = false
     @AppStorage("aavija.mac.setupGuideComplete") private var setupGuideComplete = false
     @State private var guideStep = 0
 
@@ -15,7 +18,25 @@ struct ContentView: View {
         VStack(spacing: 10) {
             if !setupGuideComplete {
                 MacSetupGuide(step: $guideStep, onFinish: { setupGuideComplete = true })
-                Divider()
+                if let peerName = listener.incomingPairRequestFrom, let pin = listener.incomingPairPin {
+                VStack(spacing: 4) {
+                    Text("\(peerName) wants to pair")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                    Text(pin)
+                        .font(.title2.monospacedDigit().bold())
+                    Text("Enter this PIN on \(peerName)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Button("Dismiss") { listener.dismissIncomingPair() }
+                        .font(.caption2)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.14)))
+            }
+
+            Divider()
             }
             Image("Logo")
                 .resizable()
@@ -28,6 +49,24 @@ struct ContentView: View {
             Text("Gesture sharing over Wi-Fi")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            if let peerName = listener.incomingPairRequestFrom, let pin = listener.incomingPairPin {
+                VStack(spacing: 4) {
+                    Text("\(peerName) wants to pair")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                    Text(pin)
+                        .font(.title2.monospacedDigit().bold())
+                    Text("Enter this PIN on \(peerName)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Button("Dismiss") { listener.dismissIncomingPair() }
+                        .font(.caption2)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.14)))
+            }
 
             Divider()
 
@@ -166,7 +205,25 @@ struct ContentView: View {
                 }
 
                 // ---- Phase 6: gesture mode (OFF by default) ----------------
-                Divider()
+                if let peerName = listener.incomingPairRequestFrom, let pin = listener.incomingPairPin {
+                VStack(spacing: 4) {
+                    Text("\(peerName) wants to pair")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                    Text(pin)
+                        .font(.title2.monospacedDigit().bold())
+                    Text("Enter this PIN on \(peerName)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Button("Dismiss") { listener.dismissIncomingPair() }
+                        .font(.caption2)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.14)))
+            }
+
+            Divider()
 
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 1) {
@@ -306,6 +363,69 @@ struct ContentView: View {
                 .font(.caption2)
             }
 
+            DisclosureGroup("Customization Settings", isExpanded: $showSettings) {
+                VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("THEME")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.secondary)
+                        Picker("Theme", selection: $settings.themeMode) {
+                            ForEach(MacSettingsStore.ThemeMode.allCases) { mode in
+                                Text(mode.rawValue).tag(mode)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("GESTURE SENSITIVITY")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.secondary)
+                        Picker("Sensitivity", selection: $settings.gestureSensitivity) {
+                            ForEach(MacSettingsStore.GestureSensitivity.allCases) { s in
+                                Text(s.rawValue).tag(s)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    Toggle("Sound effects", isOn: $settings.soundEffectsEnabled)
+                        .font(.caption)
+                    Toggle("Transfer notifications", isOn: $settings.notificationsEnabled)
+                        .font(.caption)
+                    Toggle("Auto-discover on Wi-Fi", isOn: $settings.autoDiscoveryEnabled)
+                        .font(.caption)
+                        .onChange(of: settings.autoDiscoveryEnabled) { _, on in
+                            if on { browser.start() } else { browser.stop() }
+                        }
+                    Toggle("Auto-open received images", isOn: $settings.autoOpenReceivedImages)
+                        .font(.caption)
+                    Toggle("Screen capture on GRAB", isOn: $settings.screenCaptureEnabled)
+                        .font(.caption)
+                    Toggle("Show Gesture Eye HUD", isOn: $settings.showGestureHud)
+                        .font(.caption)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("DOWNLOAD FOLDER")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.secondary)
+                        Text(settings.downloadFolderPath)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        HStack(spacing: 8) {
+                            Button("Choose…") { settings.chooseDownloadFolder() }
+                                .font(.caption2)
+                            Button("Reset") { settings.resetDownloadFolder() }
+                                .font(.caption2)
+                        }
+                    }
+                }
+                .padding(.top, 6)
+            }
+            .font(.caption)
+
             Button("Quit Aavija") {
                 NSApplication.shared.terminate(nil)
             }
@@ -372,5 +492,5 @@ private struct MacSetupGuide: View {
 }
 
 #Preview {
-    ContentView(browser: Browser(), connector: Connector(), gesture: GestureController())
+    ContentView(browser: Browser(), connector: Connector(), gesture: GestureController(), listener: MacListener())
 }

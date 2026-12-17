@@ -9,4 +9,11 @@
     </style>
     <color name="splash_bg_light">#FFFFFF</color>
     <color name="splash_bg_dark">#080B11</color>
+
+    <style name="Theme.Aavija.ShareDialog" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
 </resources>

@@ -117,7 +117,9 @@ final class Connector: ObservableObject {
     @Published private(set) var pairedPhoneName: String?
 
     /// Where the pinned fingerprint + session token live (survives relaunch).
-    private let store: PairingStore
+    let store: PairingStore
+    var onOutgoingDelivered: ((_ fileName: String) -> Void)?
+    private var activeOutboxItemId: String?
 
     private var connection: NWConnection?
 
@@ -858,12 +860,22 @@ final class Connector: ObservableObject {
                     }
                     if box.data.count >= header.size {
                         let payload = box.data.prefix(header.size)
-                        let res = FileReceiver.write(name: header.filename, size: header.size, sha256: header.sha256, data: Data(payload))
+                        let res = FileReceiver.write(
+                            name: header.filename,
+                            size: header.size,
+                            sha256: header.sha256,
+                            data: Data(payload),
+                            customFolder: MacSettingsStore.shared.downloadFolderPath
+                        )
                         switch res {
                         case .ok(let path):
                             self.transferStatus = "Saved \(header.filename) to \(path)"
                             AavijaSound.shared.transferComplete()
+                            AavijaNotifications.shared.notifyFileReceived(filename: header.filename, path: path)
                             GestureEyeModel.shared.delivered("Saved \(header.filename)")
+                            if MacSettingsStore.shared.autoOpenReceivedImages && Self.isImageFilename(header.filename) {
+                                NSWorkspace.shared.open(URL(fileURLWithPath: path))
+                            }
                         case .failed(let reason):
                             self.transferStatus = "Received \(header.filename) but failed: \(reason)"
                             GestureEyeModel.shared.failure("File failed its checksum")
@@ -1276,8 +1288,59 @@ final class Connector: ObservableObject {
         }
     }
 
+    func processPendingOutbox(outbox: PendingOutbox, devices: [Browser.Device]) {
+        guard !isTransferring, pairingEndpoint == nil else { return }
+        guard store.sessionToken != nil else { return }
+
+        guard let item = outbox.items.first(where: { pending in
+            devices.contains {
+                $0.id == pending.targetId ||
+                $0.name.caseInsensitiveCompare(pending.targetName) == .orderedSame
+            }
+        }) else { return }
+
+        guard let device = devices.first(where: {
+            $0.id == item.targetId ||
+            $0.name.caseInsensitiveCompare(item.targetName) == .orderedSame
+        }) else { return }
+
+        if pollEndpoint == nil {
+            phoneWasFound(device.endpoint)
+        }
+
+        let fileURL = URL(fileURLWithPath: item.localPath)
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            outbox.markDelivered(id: item.id)
+            return
+        }
+
+        activeOutboxItemId = item.id
+        transferStatus = "Sending \(item.fileName)…"
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let result = Result { () -> (Data, String) in
+                let data = try Data(contentsOf: fileURL)
+                return (data, Self.sha256Hex(data))
+            }
+            await MainActor.run {
+                guard let self else { return }
+                switch result {
+                case .success(let (data, sha)):
+                    self.beginSend(data: data, name: item.fileName, sha256: sha)
+                case .failure(let error):
+                    self.activeOutboxItemId = nil
+                    self.transferStatus = "Couldn't read queued file: \(error.localizedDescription)"
+                }
+            }
+        }
+    }
+
     nonisolated private static func sha256Hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    nonisolated private static func isImageFilename(_ name: String) -> Bool {
+        let ext = URL(fileURLWithPath: name).pathExtension.lowercased()
+        return ["png", "jpg", "jpeg", "webp", "gif", "heic", "bmp"].contains(ext)
     }
 
     /// The file is in memory; dial the phone and push it.
@@ -1460,9 +1523,15 @@ final class Connector: ObservableObject {
                 }
                 switch obj["type"] as? String ?? "" {
                 case "received":
-                    self.transferStatus = "Sent \(self.sendingName ?? "file") ✓"
+                    let sentName = self.sendingName ?? "file"
+                    self.transferStatus = "Sent \(sentName) ✓"
                     AavijaSound.shared.transferComplete()
-                    GestureEyeModel.shared.delivered("Sent \(self.sendingName ?? "file")")
+                    AavijaNotifications.shared.notifyFileSent(
+                        filename: sentName,
+                        toDevice: self.store.pairedPhoneName ?? "Phone"
+                    )
+                    self.onOutgoingDelivered?(sentName)
+                    GestureEyeModel.shared.delivered("Sent \(sentName)")
                     // A held file has been delivered; don't keep its bytes in
                     // memory or offer it to a later gesture.
                     if self.stagedFile?.name == self.sendingName {

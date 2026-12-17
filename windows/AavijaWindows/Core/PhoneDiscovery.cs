@@ -13,8 +13,14 @@ public class PhoneDiscovery
 {
     // Android advertises this via NsdManager (BonjourAdvertiser.SERVICE_TYPE).
     public const string PhoneServiceType = "_gestureshare._tcp.local.";
-    // Some stacks expose it without the .local suffix; try both.
-    private static readonly string[] ServiceTypes = { "_gestureshare._tcp.local.", "_gestureshare._tcp." };
+    // Android (_gestureshare._tcp) + macOS (_aavija-mac._tcp)
+    private static readonly string[] ServiceTypes =
+    {
+        "_gestureshare._tcp.local.",
+        "_gestureshare._tcp.",
+        "_aavija-mac._tcp.local.",
+        "_aavija-mac._tcp.",
+    };
 
     private readonly object _lock = new();
     private List<PhonePeer> _peers = new();
@@ -102,16 +108,18 @@ public class PhoneDiscovery
 
                     foreach (var svc in r.Services.Values)
                     {
-                        if (svc.Port <= 0) continue;
+                        if (svc.Port <= 9) continue; // skip dummy port 9 advertisements
                         var name = !string.IsNullOrWhiteSpace(r.DisplayName) ? r.DisplayName.Trim()
                             : !string.IsNullOrWhiteSpace(r.Id) ? r.Id.Trim()
                             : (addrs.FirstOrDefault() ?? "Phone");
                         if (name.EndsWith(".local", StringComparison.OrdinalIgnoreCase))
                             name = name[..^".local".Length];
                         // strip service suffix if resolver includes it
-                        var suffix = "._gestureshare._tcp";
-                        var idx = name.IndexOf(suffix, StringComparison.OrdinalIgnoreCase);
-                        if (idx > 0) name = name[..idx].TrimEnd('.');
+                        foreach (var suffix in new[] { "._gestureshare._tcp", "._aavija-mac._tcp" })
+                        {
+                            var idx = name.IndexOf(suffix, StringComparison.OrdinalIgnoreCase);
+                            if (idx > 0) name = name[..idx].TrimEnd('.');
+                        }
 
                         // Pick best address: prefer private IPv4, avoid loopback/link-local.
                         var bestAddr = addrs

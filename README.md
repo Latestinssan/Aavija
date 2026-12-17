@@ -106,8 +106,8 @@ Transfers work between the following pairs of devices:
 | From / To | Android | macOS | Windows |
 | :--- | :---: | :---: | :---: |
 | **Android** | Yes | Yes | Yes |
-| **macOS** | Yes | n/a | Not yet |
-| **Windows** | Yes | Not yet | n/a |
+| **macOS** | Yes | n/a | Yes |
+| **Windows** | Yes | Yes | n/a |
 
 All transfers happen directly over your local Wi-Fi network.
 

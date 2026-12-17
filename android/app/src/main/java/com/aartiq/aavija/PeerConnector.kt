@@ -736,6 +736,7 @@ class PeerConnector(
                 advertiser.removeOutgoing(file)
                 advertiser.markFileGrabbed(false)
                 AavijaSounds.transferComplete()
+                AavijaRuntime.get(context).onOutgoingFileDelivered(file.name, peer.name)
                 advertiser.reportPeerTransfer(
                     "Sent ${file.name} to ${peer.name} ✓",
                     failed = false,
@@ -829,6 +830,7 @@ class PeerConnector(
             if (got == header.sha256Hex) {
                 val uri = sink.commit()
                 AavijaSounds.transferComplete()
+                AavijaNotifications.notifyFileReceived(context, uri, header.filename, peer.name)
                 advertiser.onPeerFileSaved(uri, header.filename)
                 advertiser.reportPeerTransfer(
                     "Saved ${header.filename} to ${ReceivedFiles.DISPLAY_FOLDER}",

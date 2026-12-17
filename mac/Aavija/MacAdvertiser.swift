@@ -61,19 +61,18 @@ final class MacAdvertiser {
     /// True once mDNSResponder accepted our registration.
     private(set) var isAdvertising = false
 
-    /// Start announcing. Safe to call more than once.
-    func start() {
-        guard serviceRef == nil else { return }
+    private var advertisedPort: UInt16 = 0
 
-        // Host.current().localizedName is macOS's "Computer Name" — the same
-        // string shown in Finder's sidebar. Fall back to the raw hostname if
-        // it's unavailable so we never register an empty instance name.
+    /// Start announcing on [port] (or dummy port 9 until listener binds).
+    func start(port: UInt16 = 9) {
+        if serviceRef != nil {
+            if advertisedPort == port { return }
+            stop()
+        }
+        advertisedPort = port
+
         let name = Self.displayName()
         machineName = name
-
-        // A dummy port: nobody dials this. mDNS needs *a* port field, and 0
-        // can be rejected by some resolvers, so we advertise a closed one.
-        let dummyPort: UInt16 = 9 // 9 = "discard" — intentionally nothing.
 
         var ref: DNSServiceRef?
         let error = DNSServiceRegister(
@@ -84,7 +83,7 @@ final class MacAdvertiser {
             Self.serviceType,   // type, e.g. "_aavija-mac._tcp"
             nil,                // domain: nil = default (.local)
             nil,                // host: nil = let the system answer
-            dummyPort,          // port (network byte order handled by the API)
+            port.bigEndian,     // port in network byte order
             0,                  // txtLen: no TXT record needed
             nil,                // txtRecord
             nil,                // callback: dns_sd.h says "may be NULL"

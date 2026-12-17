@@ -20,6 +20,10 @@ public class AppSettings
 
     public ScreenshotMode ScreenshotMode { get; set; } = ScreenshotMode.EntireScreen;
     public bool SoundEffectsEnabled { get; set; } = true;
+    public bool NotificationsEnabled { get; set; } = true;
+    public bool AutoDiscoveryEnabled { get; set; } = true;
+    public bool ScreenCaptureEnabled { get; set; } = true;
+    public string GestureSensitivity { get; set; } = "Balanced";
     public bool ShowFloatingEyeHud { get; set; } = true;
     public bool MinimizeToTrayOnClose { get; set; } = true;
     public bool AutoOpenReceivedImages { get; set; } = false;

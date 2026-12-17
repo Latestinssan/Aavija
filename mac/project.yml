@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.2.3"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "1.2.4"
+    CURRENT_PROJECT_VERSION: "5"
 
 targets:
   Aavija:
@@ -53,9 +53,39 @@ targets:
         NSScreenCaptureUsageDescription: "Aavija captures your screen when you grab with no file selected to share it."
         NSBonjourServices:
           - _gestureshare._tcp
-          # Phase 5a: the Mac's OWN announcement, so a phone can list this
-          # machine as an available device (distinct from the phone's service).
           - _aavija-mac._tcp
+          - _aavija-win._tcp
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aartiq.aavija.share
+            CFBundleURLSchemes:
+              - aavija
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: All Files
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.item
+    dependencies:
+      - target: AavijaShareExtension
+
+  AavijaShareExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: AavijaShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aartiq.aavija.mac.share
+        PRODUCT_NAME: AavijaShareExtension
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: AavijaShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: AavijaShareExtension/AavijaShareExtension.entitlements
+        ENABLE_HARDENED_RUNTIME: "YES"
+        CODE_SIGN_IDENTITY: "-"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+          - "@executable_path/../../../../Frameworks"
 
 schemes:
   Aavija:

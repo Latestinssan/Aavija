@@ -1,0 +1,112 @@
+<Window x:Class="Aavija.SharePopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Send with Aavija"
+        Width="400"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen">
+    <Border Background="#F2111622"
+            BorderBrush="#38FFFFFF"
+            BorderThickness="1"
+            CornerRadius="18"
+            Padding="20">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.55" Color="#000000" />
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock Text="Send with Aavija"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="#FFFFFF" />
+            <TextBlock x:Name="FileSummaryText"
+                       Margin="0,4,0,14"
+                       FontSize="12.5"
+                       Foreground="#B0BACB"
+                       TextTrimming="CharacterEllipsis" />
+
+            <TextBlock Text="Select a device"
+                       FontSize="11.5"
+                       FontWeight="SemiBold"
+                       Foreground="#7C8BA1"
+                       Margin="0,0,0,8" />
+
+            <TextBlock x:Name="EmptyStateText"
+                       Text="Searching for devices on Wi-Fi…&#x0a;Make sure Aavija is open on your phone."
+                       FontSize="12.5"
+                       Foreground="#9AA6B8"
+                       TextAlignment="Center"
+                       Margin="0,18,0,18"
+                       Visibility="Collapsed" />
+
+            <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="DeviceList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Click="DeviceRow_Click"
+                                    Tag="{Binding}"
+                                    Margin="0,0,0,8"
+                                    Padding="12,10"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="#18FFFFFF"
+                                    BorderBrush="#22FFFFFF"
+                                    BorderThickness="1"
+                                    Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="12"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="9" Height="9"
+                                             VerticalAlignment="Center"
+                                             Margin="0,0,12,0"
+                                             Fill="{Binding StatusBrush}" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#FFFFFF"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Subtitle}"
+                                                   FontSize="11.5"
+                                                   Foreground="{Binding StatusBrush}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2"
+                                               Text="📱"
+                                               FontSize="15"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                <Button Content="Cancel"
+                        Click="Cancel_Click"
+                        Padding="14,6"
+                        Background="Transparent"
+                        Foreground="#B0BACB"
+                        BorderThickness="0"
+                        Cursor="Hand" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

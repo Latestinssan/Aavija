@@ -1,0 +1,5 @@
+• Share directly to Aavija from Android's Share Sheet (Gallery, Files, Photos) with a floating device-picker popup.
+• Offline auto-send queue: files shared to an offline device send automatically as soon as it reconnects.
+• Instant notifications & sound effects when files are sent, queued, or received.
+• Full macOS ↔ Windows direct pairing and file sharing support.
+• Expanded customization settings on macOS and Windows.

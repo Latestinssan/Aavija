@@ -12,7 +12,7 @@ struct FileReceiver {
         case failed(reason: String)
     }
 
-    static func write(name: String, size: Int, sha256: String, data: Data) -> Result {
+    static func write(name: String, size: Int, sha256: String, data: Data, customFolder: String? = nil) -> Result {
         guard !name.isEmpty, name.count <= 255 else {
             return .failed(reason: "unsafe filename")
         }
@@ -34,8 +34,13 @@ struct FileReceiver {
             return .failed(reason: "bad size")
         }
 
-        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first!
-        let dir = downloads.appendingPathComponent(subdir)
+        let dir: URL = {
+            if let customFolder, !customFolder.isEmpty {
+                return URL(fileURLWithPath: customFolder, isDirectory: true)
+            }
+            let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first!
+            return downloads.appendingPathComponent(subdir)
+        }()
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true, attributes: nil)
         let dest = dir.appendingPathComponent(name)
 

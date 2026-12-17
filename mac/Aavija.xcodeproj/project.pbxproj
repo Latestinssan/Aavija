@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		069F55B1544E7B8EABBC0D12 /* MacScreenshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A4B3607BCF8042F96FE7DE /* MacScreenshot.swift */; };
 		08288A577CA1637E64D25502 /* MacAdvertiser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D9D102A9FECCF8A3ACA768 /* MacAdvertiser.swift */; };
+		145FE2EF7AA2FFA634DC2D6B /* TlsIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */; };
 		1AF6F1FA6B70650A86CF0FA8 /* GestureDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */; };
 		1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */; };
 		218732851168638D76D0F1A5 /* capture.wav in Resources */ = {isa = PBXBuildFile; fileRef = 68A0B1E5EE874A7FE6020F75 /* capture.wav */; };
@@ -18,10 +19,17 @@
 		42503E06F950C1E4328F7DF1 /* eyes_close.wav in Resources */ = {isa = PBXBuildFile; fileRef = C51DCF4DB6EF74ADE74787E8 /* eyes_close.wav */; };
 		6E0E04C6B3008851EA7D0762 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ADC7E72B7FF59294659E5846 /* InfoPlist.strings */; };
 		753E8FE6857119FBFF5C63B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 571CC738AB5B2F7F318FD6DF /* Assets.xcassets */; };
+		7620FD67B0F9A99D802DA78A /* AavijaNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE76714D2B7CA12EB9A85B3 /* AavijaNotifications.swift */; };
+		77DBA3DC7D50BC242FD2D259 /* MacListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B7DA5CA1D3516C20196B47 /* MacListener.swift */; };
 		79A669859BC59800AE83EB70 /* eyes_open.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8F3E8E423662A2EC968C0FC7 /* eyes_open.wav */; };
 		7CC075D077FDACE1DEB538A6 /* GestureEyeHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D67A8BD4EF0956BA8B041C /* GestureEyeHUD.swift */; };
+		89EB71095A8F6169E05A055B /* AavijaShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF942722696580D28476DAC7 /* AavijaShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8DDB4C60AC2C43CADE2BB782 /* GestureMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8EED84DE86F23DAE093D6B /* GestureMatcher.swift */; };
 		8EF875FB29B928AA4C39227F /* AavijaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F950ECC52E74D712B85ECC /* AavijaApp.swift */; };
+		9E535AAC8BD1894EF86E0401 /* PendingOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470D66351A767330D8ECE62F /* PendingOutbox.swift */; };
+		A25CD042747FEE9E9BA21069 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85596E3ED35749CEF279C4B /* ShareViewController.swift */; };
+		ABE724C462E5EB189D67ECF5 /* MacSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6EBB2D3A5B8F7FDE40562A /* MacSettingsStore.swift */; };
+		B181F90A9ED24D2C83EB4D13 /* SharePopupWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */; };
 		BC3542EF73B63A034C907E81 /* TransferOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */; };
 		CF19EC9AFC5294C377251AD4 /* HandCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0109BD22B66A3E45056543F3 /* HandCamera.swift */; };
 		D3944AF25760514FD440FF24 /* AavijaSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */; };
@@ -32,11 +40,39 @@
 		EE6F998F2182CBE972BEE6A0 /* Connector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D45A020BC700586810DA43 /* Connector.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C0E8F52CA9EAB00129E19227 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 37922A0861C0DC26C7AF6E66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8E2BEED13FC1FA7CDD858C29;
+			remoteInfo = AavijaShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		83190556E3F60AD214A04752 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				89EB71095A8F6169E05A055B /* AavijaShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		0109BD22B66A3E45056543F3 /* HandCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandCamera.swift; sourceTree = "<group>"; };
+		0FEED21C82C8AC6282F64AD0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		15B7DA5CA1D3516C20196B47 /* MacListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacListener.swift; sourceTree = "<group>"; };
 		19DAC04FF4F64456D78ACE57 /* Aavija.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aavija.entitlements; sourceTree = "<group>"; };
 		2CEE8621F650E427EA059331 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureDetector.swift; sourceTree = "<group>"; };
+		43A87B37A70BB2A22A716222 /* AavijaShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AavijaShareExtension.entitlements; sourceTree = "<group>"; };
+		470D66351A767330D8ECE62F /* PendingOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingOutbox.swift; sourceTree = "<group>"; };
 		4E5B31A66AE1AA51448AFEE9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		571CC738AB5B2F7F318FD6DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		65F950ECC52E74D712B85ECC /* AavijaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaApp.swift; sourceTree = "<group>"; };
@@ -45,20 +81,26 @@
 		75D67A8BD4EF0956BA8B041C /* GestureEyeHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureEyeHUD.swift; sourceTree = "<group>"; };
 		7654A2412D6F8CDD738A540E /* Aavija.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aavija.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F3E8E423662A2EC968C0FC7 /* eyes_open.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = eyes_open.wav; sourceTree = "<group>"; };
+		8F6EBB2D3A5B8F7FDE40562A /* MacSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsStore.swift; sourceTree = "<group>"; };
 		960B43B4D14B74045C6805EA /* transfer_complete.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = transfer_complete.wav; sourceTree = "<group>"; };
 		981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferOrbView.swift; sourceTree = "<group>"; };
+		AF942722696580D28476DAC7 /* AavijaShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AavijaShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaSound.swift; sourceTree = "<group>"; };
 		BECFD9B47C4660B2821573C3 /* FileReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReceiver.swift; sourceTree = "<group>"; };
 		C356DD276DA70E39BC3CFBC2 /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
 		C51DCF4DB6EF74ADE74787E8 /* eyes_close.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = eyes_close.wav; sourceTree = "<group>"; };
+		C85596E3ED35749CEF279C4B /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		CB8EED84DE86F23DAE093D6B /* GestureMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureMatcher.swift; sourceTree = "<group>"; };
 		D4A4B3607BCF8042F96FE7DE /* MacScreenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacScreenshot.swift; sourceTree = "<group>"; };
+		D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TlsIdentity.swift; sourceTree = "<group>"; };
 		D9DAC989855EAF1A0D3E5898 /* Browser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
 		DF84D07AFE1DAAFB9E1D2A55 /* transfer_start.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = transfer_start.wav; sourceTree = "<group>"; };
 		E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRecordingPermission.swift; sourceTree = "<group>"; };
 		E4D9D102A9FECCF8A3ACA768 /* MacAdvertiser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAdvertiser.swift; sourceTree = "<group>"; };
 		EB9F73B030AF09D953D88541 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		FD7A4D895FF68F07B0F5F396 /* LiquidGlassCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassCapture.swift; sourceTree = "<group>"; };
+		FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePopupWindow.swift; sourceTree = "<group>"; };
+		FFE76714D2B7CA12EB9A85B3 /* AavijaNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaNotifications.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -66,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				7654A2412D6F8CDD738A540E /* Aavija.app */,
+				AF942722696580D28476DAC7 /* AavijaShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -74,8 +117,19 @@
 			isa = PBXGroup;
 			children = (
 				7FDBB10B9F257F364A825744 /* Aavija */,
+				7C07166DC83818811E2F3229 /* AavijaShareExtension */,
 				3AB89C3A1B3BD1365C692F4A /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		7C07166DC83818811E2F3229 /* AavijaShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				43A87B37A70BB2A22A716222 /* AavijaShareExtension.entitlements */,
+				0FEED21C82C8AC6282F64AD0 /* Info.plist */,
+				C85596E3ED35749CEF279C4B /* ShareViewController.swift */,
+			);
+			path = AavijaShareExtension;
 			sourceTree = "<group>";
 		};
 		7FDBB10B9F257F364A825744 /* Aavija */ = {
@@ -83,6 +137,7 @@
 			children = (
 				19DAC04FF4F64456D78ACE57 /* Aavija.entitlements */,
 				65F950ECC52E74D712B85ECC /* AavijaApp.swift */,
+				FFE76714D2B7CA12EB9A85B3 /* AavijaNotifications.swift */,
 				BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */,
 				571CC738AB5B2F7F318FD6DF /* Assets.xcassets */,
 				D9DAC989855EAF1A0D3E5898 /* Browser.swift */,
@@ -96,9 +151,14 @@
 				4E5B31A66AE1AA51448AFEE9 /* Info.plist */,
 				FD7A4D895FF68F07B0F5F396 /* LiquidGlassCapture.swift */,
 				E4D9D102A9FECCF8A3ACA768 /* MacAdvertiser.swift */,
+				15B7DA5CA1D3516C20196B47 /* MacListener.swift */,
 				D4A4B3607BCF8042F96FE7DE /* MacScreenshot.swift */,
+				8F6EBB2D3A5B8F7FDE40562A /* MacSettingsStore.swift */,
 				C356DD276DA70E39BC3CFBC2 /* Pairing.swift */,
+				470D66351A767330D8ECE62F /* PendingOutbox.swift */,
 				E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */,
+				FF083206B01AE193BB91EAB0 /* SharePopupWindow.swift */,
+				D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */,
 				981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */,
 				ADC7E72B7FF59294659E5846 /* InfoPlist.strings */,
 				8B230DD906265D788EFF1BEA /* Sounds */,
@@ -121,16 +181,35 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		8E2BEED13FC1FA7CDD858C29 /* AavijaShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAAB139C0EA80D0DF5EF2E09 /* Build configuration list for PBXNativeTarget "AavijaShareExtension" */;
+			buildPhases = (
+				1403DCBE7C5CA71CB89211BC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AavijaShareExtension;
+			packageProductDependencies = (
+			);
+			productName = AavijaShareExtension;
+			productReference = AF942722696580D28476DAC7 /* AavijaShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		A300D1477AC05338EC39D3B4 /* Aavija */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = DBD8F2A3BB01895102DF4908 /* Build configuration list for PBXNativeTarget "Aavija" */;
 			buildPhases = (
 				690CC22FED6246BFE6C6A6DB /* Sources */,
 				0AC84897BCBB3C6B1F5EE212 /* Resources */,
+				83190556E3F60AD214A04752 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				44CA569DFE1BFEE168DEAEFC /* PBXTargetDependency */,
 			);
 			name = Aavija;
 			packageProductDependencies = (
@@ -165,6 +244,7 @@
 			projectRoot = "";
 			targets = (
 				A300D1477AC05338EC39D3B4 /* Aavija */,
+				8E2BEED13FC1FA7CDD858C29 /* AavijaShareExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -187,11 +267,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1403DCBE7C5CA71CB89211BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A25CD042747FEE9E9BA21069 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		690CC22FED6246BFE6C6A6DB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				8EF875FB29B928AA4C39227F /* AavijaApp.swift in Sources */,
+				7620FD67B0F9A99D802DA78A /* AavijaNotifications.swift in Sources */,
 				D3944AF25760514FD440FF24 /* AavijaSound.swift in Sources */,
 				EDC806FC7C701B2870BB7B88 /* Browser.swift in Sources */,
 				EE6F998F2182CBE972BEE6A0 /* Connector.swift in Sources */,
@@ -203,14 +292,27 @@
 				CF19EC9AFC5294C377251AD4 /* HandCamera.swift in Sources */,
 				D7D8D1B43D1CD275B5114471 /* LiquidGlassCapture.swift in Sources */,
 				08288A577CA1637E64D25502 /* MacAdvertiser.swift in Sources */,
+				77DBA3DC7D50BC242FD2D259 /* MacListener.swift in Sources */,
 				069F55B1544E7B8EABBC0D12 /* MacScreenshot.swift in Sources */,
+				ABE724C462E5EB189D67ECF5 /* MacSettingsStore.swift in Sources */,
 				3E60D9198555CCC29DEEB305 /* Pairing.swift in Sources */,
+				9E535AAC8BD1894EF86E0401 /* PendingOutbox.swift in Sources */,
 				1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */,
+				B181F90A9ED24D2C83EB4D13 /* SharePopupWindow.swift in Sources */,
+				145FE2EF7AA2FFA634DC2D6B /* TlsIdentity.swift in Sources */,
 				BC3542EF73B63A034C907E81 /* TransferOrbView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		44CA569DFE1BFEE168DEAEFC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8E2BEED13FC1FA7CDD858C29 /* AavijaShareExtension */;
+			targetProxy = C0E8F52CA9EAB00129E19227 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		ADC7E72B7FF59294659E5846 /* InfoPlist.strings */ = {
@@ -258,7 +360,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -277,7 +379,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.4;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -286,6 +388,26 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		31FCDE2234F6AF209C7455FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AavijaShareExtension/AavijaShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AavijaShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac.share;
+				PRODUCT_NAME = AavijaShareExtension;
+				SDKROOT = macosx;
 			};
 			name = Debug;
 		};
@@ -306,6 +428,26 @@
 				OTHER_CODE_SIGN_FLAGS = "--requirements $(SRCROOT)/Aavija/Aavija.requirements";
 				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac;
 				PRODUCT_NAME = Aavija;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		BB1D00A4E0B05F4F0323E556 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AavijaShareExtension/AavijaShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AavijaShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.mac.share;
+				PRODUCT_NAME = AavijaShareExtension;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -365,7 +507,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -378,7 +520,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -406,6 +548,15 @@
 			buildConfigurations = (
 				300DB837C424EE4B7F5210E9 /* Debug */,
 				F1C0AF36CA091C0302869906 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FAAB139C0EA80D0DF5EF2E09 /* Build configuration list for PBXNativeTarget "AavijaShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31FCDE2234F6AF209C7455FF /* Debug */,
+				BB1D00A4E0B05F4F0323E556 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

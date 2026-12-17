@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.4] - 2026-12-17
+
+### Added
+- Native Share Sheet / Share Extension / Explorer context menu integration on Android, macOS, and Windows with a floating device-picker popup.
+- Persistent offline outbox on Android, macOS, and Windows: files shared to an offline device queue automatically and send as soon as it reconnects.
+- Cross-platform transfer notifications and sound effects for received, sent, queued, and failed files.
+- Full customization settings on macOS and Windows matching Android (theme, gesture sensitivity, sound effects, transfer notifications, auto-discovery, auto-open images, screen capture toggle, and download folder).
+- Direct macOS ↔ Windows discovery, TLS PIN pairing, and encrypted file transfer support.
+
 ## [1.2.3] - 2026-12-12
 
 ### Added

@@ -6,6 +6,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,6 +30,11 @@ public partial class MainWindow : Window
     private readonly GestureController _gesture = new();
     private readonly PhoneClient _client;
     private readonly SoundPlayerService _sound;
+    private readonly PendingOutbox _outbox = new();
+    private readonly CancellationTokenSource _pipeCts = new();
+    private readonly DispatcherTimer _outboxTimer = new() { Interval = TimeSpan.FromSeconds(2.5) };
+    private bool _isDrainingOutbox;
+    private SharePopupWindow? _activeSharePopup;
     private DesktopListener? _listener;
     private FloatingHudWindow? _hud;
     private WinForms.NotifyIcon? _trayIcon;
@@ -101,7 +107,10 @@ public partial class MainWindow : Window
             }
         });
         _client.StagedFileChanged += staged => Dispatcher.Invoke(() => RefreshStagedCard(staged));
-        _client.AutoCaptureRequested += () => Dispatcher.Invoke(() => CaptureForGestureAuto());
+        _client.AutoCaptureRequested += () => Dispatcher.Invoke(() =>
+        {
+            if (Settings.ScreenCaptureEnabled) CaptureForGestureAuto();
+        });
         _client.TransferStarted += (dir, name, total) => Dispatcher.Invoke(() =>
         {
             _sound.PlayTransferStart();
@@ -118,13 +127,22 @@ public partial class MainWindow : Window
             _sound.PlayTransferComplete();
             _historyStore.Add(record);
             ShowHud(GestureHudPhase.Success, $"{record.DirectionLabel} ✓", record.FileName);
-            if (record.Direction == TransferDirection.Received && record.IsImage && Settings.AutoOpenReceivedImages)
-                TryOpenPath(record.FilePath);
+            if (record.Direction == TransferDirection.Received)
+            {
+                _trayIcon?.ShowBalloonTip(3500, "Aavija • File Received", $"Saved {record.FileName}", WinForms.ToolTipIcon.Info);
+                if (record.IsImage && Settings.AutoOpenReceivedImages)
+                    TryOpenPath(record.FilePath);
+            }
+            else if (record.Direction == TransferDirection.Sent)
+            {
+                _trayIcon?.ShowBalloonTip(2800, "Aavija • File Sent", $"Sent {record.FileName} to {record.PeerName}", WinForms.ToolTipIcon.Info);
+            }
         });
         _client.TransferFailed += (name, reason) => Dispatcher.Invoke(() =>
         {
             TransferOrb.HideOverlay();
             ShowHud(GestureHudPhase.Failure, "Transfer failed", $"{name}: {reason}");
+            _trayIcon?.ShowBalloonTip(3500, "Aavija • Transfer Failed", $"{name}: {reason}", WinForms.ToolTipIcon.Error);
         });
         _client.GestureDetected += g => Dispatcher.Invoke(() =>
         {
@@ -205,7 +223,24 @@ public partial class MainWindow : Window
         _discoveryTimer.Tick += async (_, _) => await RefreshDiscoveryAsync(silent: true);
         _discoveryTimer.Start();
         _discovery.StartContinuous();
+
+        ShareIntegration.RegisterExplorerContextMenu();
+        ShareIntegration.StartPipeServer(paths => Dispatcher.Invoke(() => HandleIncomingSharedPaths(paths)), _pipeCts.Token);
+
+        _outboxTimer.Tick += async (_, _) => await ProcessPendingOutboxAsync();
+        _outboxTimer.Start();
+
         await RefreshDiscoveryAsync(silent: false);
+
+        if (App.InitialSharedFiles.Count > 0)
+        {
+            HandleIncomingSharedPaths(App.InitialSharedFiles);
+            App.InitialSharedFiles.Clear();
+        }
+        else if (_outbox.Items.Count > 0)
+        {
+            _ = ProcessPendingOutboxAsync();
+        }
     }
 
     private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -223,6 +258,8 @@ public partial class MainWindow : Window
 
     private void CleanupBeforeExit()
     {
+        _pipeCts.Cancel();
+        _outboxTimer.Stop();
         _discoveryTimer.Stop();
         _discovery.Stop();
         _gesture.Dispose();
@@ -504,6 +541,9 @@ public partial class MainWindow : Window
         await _discovery.StartAsync();
 
         _discoveredPeers = _discovery.Peers.ToList();
+        _activeSharePopup?.UpdateDevices(_discoveredPeers, _store.Peers);
+        if (_outbox.Items.Count > 0)
+            _ = ProcessPendingOutboxAsync();
         _suppressUiEvents = true;
         PhoneCombo.Items.Clear();
         foreach (var p in _discoveredPeers)
@@ -1174,6 +1214,15 @@ public partial class MainWindow : Window
         DownloadFolderBox.Text = Settings.DownloadFolder;
         ScreenshotFolderBox.Text = Settings.ScreenshotFolder;
         SoundToggle.IsChecked = Settings.SoundEffectsEnabled;
+        NotificationsToggle.IsChecked = Settings.NotificationsEnabled;
+        AutoDiscoveryToggle.IsChecked = Settings.AutoDiscoveryEnabled;
+        ScreenCaptureToggle.IsChecked = Settings.ScreenCaptureEnabled;
+        SensitivityCombo.SelectedIndex = Settings.GestureSensitivity switch
+        {
+            "Fast" => 0,
+            "Precise" => 2,
+            _ => 1,
+        };
         HudToggle.IsChecked = Settings.ShowFloatingEyeHud;
         AutoOpenImagesToggle.IsChecked = Settings.AutoOpenReceivedImages;
         TrayCloseToggle.IsChecked = Settings.MinimizeToTrayOnClose;
@@ -1188,12 +1237,32 @@ public partial class MainWindow : Window
     {
         if (_suppressUiEvents) return;
         Settings.SoundEffectsEnabled = SoundToggle.IsChecked == true;
+        Settings.NotificationsEnabled = NotificationsToggle.IsChecked == true;
+        var prevDiscovery = Settings.AutoDiscoveryEnabled;
+        Settings.AutoDiscoveryEnabled = AutoDiscoveryToggle.IsChecked == true;
+        Settings.ScreenCaptureEnabled = ScreenCaptureToggle.IsChecked == true;
         Settings.ShowFloatingEyeHud = HudToggle.IsChecked == true;
         Settings.AutoOpenReceivedImages = AutoOpenImagesToggle.IsChecked == true;
         Settings.MinimizeToTrayOnClose = TrayCloseToggle.IsChecked == true;
         Settings.AutoStartGestureMode = AutoGestureToggle.IsChecked == true;
         _settingsStore.Save();
+        if (prevDiscovery != Settings.AutoDiscoveryEnabled)
+        {
+            if (Settings.AutoDiscoveryEnabled) _discovery.StartContinuous();
+            else _discovery.Stop();
+        }
         SetStatus("Preferences saved.");
+    }
+
+    private void SensitivityCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressUiEvents) return;
+        if (SensitivityCombo.SelectedItem is ComboBoxItem item && item.Content is string label)
+        {
+            Settings.GestureSensitivity = label;
+            _settingsStore.Save();
+            SetStatus($"Gesture sensitivity set to {label}.");
+        }
     }
 
     private void ChooseDownloadFolder_Click(object sender, RoutedEventArgs e)
@@ -1364,6 +1433,97 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             SetStatus($"Couldn't create shortcut: {ex.Message}");
+        }
+    }
+
+    private void HandleIncomingSharedPaths(List<string> paths)
+    {
+        var staged = _outbox.StageFiles(paths);
+        if (staged.Count == 0)
+        {
+            _trayIcon?.ShowBalloonTip(2500, "Aavija", "No readable files under 200 MB to share.", WinForms.ToolTipIcon.Warning);
+            return;
+        }
+
+        _activeSharePopup?.Close();
+        _activeSharePopup = new SharePopupWindow(
+            staged,
+            _discoveredPeers,
+            _store.Peers,
+            onSelected: target =>
+            {
+                _activeSharePopup = null;
+                _outbox.Enqueue(staged, target.Id, target.Name);
+                if (target.Online)
+                {
+                    _ = ProcessPendingOutboxAsync();
+                }
+                else
+                {
+                    _sound.PlayEyesClose();
+                    var label = staged.Count == 1 ? staged[0].FileName : $"{staged.Count} files";
+                    _trayIcon?.ShowBalloonTip(
+                        3500,
+                        $"Aavija • Queued ({target.Name} offline)",
+                        $"{label} will send automatically when {target.Name} reconnects.",
+                        WinForms.ToolTipIcon.Info);
+                }
+            },
+            onCancelled: () =>
+            {
+                _activeSharePopup = null;
+                _outbox.DiscardStaged(staged);
+            });
+        _activeSharePopup.Show();
+        _activeSharePopup.Activate();
+    }
+
+    private async Task ProcessPendingOutboxAsync()
+    {
+        if (_isDrainingOutbox) return;
+        var items = _outbox.Items;
+        if (items.Count == 0) return;
+
+        var ready = items.FirstOrDefault(item =>
+            _discoveredPeers.Any(p =>
+                string.Equals(p.Id, item.TargetId, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(p.Name, item.TargetName, StringComparison.OrdinalIgnoreCase)));
+
+        if (ready is null) return;
+
+        var peer = _discoveredPeers.First(p =>
+            string.Equals(p.Id, ready.TargetId, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(p.Name, ready.TargetName, StringComparison.OrdinalIgnoreCase));
+
+        if (_store.Find(peer.Id) is null)
+        {
+            // Device isn't paired yet; prompt user to finish 1-time pairing.
+            _client.SetTargetPeer(peer);
+            HostBox.Text = peer.Host;
+            PortBox.Text = peer.Port.ToString();
+            Show();
+            WindowState = WindowState.Normal;
+            Activate();
+            return;
+        }
+
+        _isDrainingOutbox = true;
+        try
+        {
+            var sent = await _client.PushFileAsync(peer, ready.LocalPath);
+            if (sent)
+            {
+                _outbox.MarkDelivered(ready.Id);
+            }
+        }
+        finally
+        {
+            _isDrainingOutbox = false;
+        }
+
+        if (_outbox.Items.Count > 0)
+        {
+            await ProcessPendingOutboxAsync();
         }
     }
 
