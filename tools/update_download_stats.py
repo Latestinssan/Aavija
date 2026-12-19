@@ -40,6 +40,7 @@ DEFAULT_KEY_PATH = REPO_ROOT / "fastlane" / "play-service-account.json"
 DEFAULT_OUTPUT = REPO_ROOT / "web" / "stats.json"
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "preert/Aavija")
 DEFAULT_PROJECT = os.environ.get("FIREBASE_PROJECT_ID", "aavija")
+DEFAULT_PROPERTY_ID = "563192952"
 SCOPES = ["https://www.googleapis.com/auth/analytics.readonly"]
 
 ANALYTICS_DATA_URL = "https://analyticsdata.googleapis.com/v1beta"
@@ -264,7 +265,8 @@ def main() -> None:
     parser.add_argument(
         "--property",
         default=os.environ.get("GA4_PROPERTY_ID")
-        or os.environ.get("FIREBASE_GA4_PROPERTY_ID"),
+        or os.environ.get("FIREBASE_GA4_PROPERTY_ID")
+        or DEFAULT_PROPERTY_ID,
         help="GA4 property ID, e.g. 123456789 (auto-discovered when omitted)",
     )
     parser.add_argument("--project", default=DEFAULT_PROJECT, help="Firebase project ID")

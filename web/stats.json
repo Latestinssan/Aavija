@@ -1,9 +1,9 @@
 {
-  "downloads": 125,
-  "githubDownloads": 125,
+  "downloads": 172,
+  "githubDownloads": 172,
   "playInstalls": 0,
   "baseline": 0,
-  "generatedAt": "2026-12-19T16:42:50Z",
+  "generatedAt": "2026-12-19T18:10:03Z",
   "source": "GitHub releases + Firebase Analytics first_open",
   "dateRange": {
     "start": "2020-01-01",

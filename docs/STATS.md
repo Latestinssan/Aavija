@@ -13,10 +13,15 @@ If `web/stats.json` is missing, the page falls back to live GitHub release downl
 ## Run locally
 
 ```bash
-python3 -m pip install google-auth requests
-python3 tools/update_download_stats.py --probe          # print only
-python3 tools/update_download_stats.py                  # write web/stats.json
+python3 -m venv .venv
+.venv/bin/pip install google-auth requests
+.venv/bin/python tools/update_download_stats.py --probe          # print only
+.venv/bin/python tools/update_download_stats.py --baseline 500    # write web/stats.json
 ```
+
+The GA4 property ID defaults to `563192952`; override it with `--property` or
+`GA4_PROPERTY_ID`. Replace `500` above with the number of installs that predate
+Firebase Analytics.
 
 The script reads `fastlane/play-service-account.json` by default (`--key` overrides).
 The service account needs the **Firebase Analytics Viewer** role

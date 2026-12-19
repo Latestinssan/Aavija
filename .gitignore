@@ -31,6 +31,9 @@ web/.vercel/
 dist/
 *.mp4
 
+# Local Python environments
+.venv/
+
 # Google Play / Fastlane secrets
 fastlane/*.json
 fastlane/play-service-account.json
