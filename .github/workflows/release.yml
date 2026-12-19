@@ -120,8 +120,12 @@ jobs:
           mkdir -p artifacts
           APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "Aavija.app" -type d | head -n 1)
           echo "Found app at: $APP_PATH"
-          codesign --force --sign - --entitlements mac/AavijaShareExtension/AavijaShareExtension.entitlements "$APP_PATH/Contents/PlugIns/AavijaShareExtension.appex"
-          codesign --force --sign - --entitlements mac/Aavija/Aavija.entitlements "$APP_PATH"
+          # Ad-hoc sign nested dylibs first, then the extension and app.
+          find "$APP_PATH" -type f \( -name '*.dylib' -o -name '*.framework' \) -print0 | while IFS= read -r -d '' nested; do
+            codesign --force --sign - "$nested"
+          done
+          codesign --force --deep --sign - --entitlements mac/AavijaShareExtension/AavijaShareExtension.entitlements "$APP_PATH/Contents/PlugIns/AavijaShareExtension.appex"
+          codesign --force --deep --sign - --entitlements mac/Aavija/Aavija.entitlements "$APP_PATH"
           
           # Create zip
           ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" artifacts/Aavija-macOS.app.zip
