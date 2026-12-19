@@ -13,7 +13,7 @@ If `web/stats.json` is missing, the page falls back to live GitHub release downl
 ## Run locally
 
 ```bash
-python3 -m pip install google-auth
+python3 -m pip install google-auth requests
 python3 tools/update_download_stats.py --probe          # print only
 python3 tools/update_download_stats.py                  # write web/stats.json
 ```

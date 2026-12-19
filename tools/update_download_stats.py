@@ -14,7 +14,7 @@ Usage:
   python3 tools/update_download_stats.py --start-date 2026-01-01 --baseline 1200
 
 Requirements:
-  python3 -m pip install google-auth
+  python3 -m pip install google-auth requests
 
 Auth:
   Service account JSON (default: fastlane/play-service-account.json) must have
@@ -58,7 +58,7 @@ def build_session(key_path: Path):
         from google.oauth2 import service_account
     except ImportError:
         raise SystemExit(
-            "Missing dependency. Install it with: python3 -m pip install google-auth"
+            "Missing dependency. Install it with: python3 -m pip install google-auth requests"
         )
 
     if not key_path.exists():
@@ -79,27 +79,78 @@ def normalize_property(value: str | None) -> str | None:
     return value if value.startswith("properties/") else f"properties/{value}"
 
 
+def project_number() -> str | None:
+    """Read the Firebase project number from the Android config when present."""
+    from_env = os.environ.get("FIREBASE_PROJECT_NUMBER")
+    if from_env:
+        return from_env
+    config = REPO_ROOT / "android" / "app" / "google-services.json"
+    if config.exists():
+        try:
+            data = json.loads(config.read_text(encoding="utf-8"))
+            return str(data.get("project_info", {}).get("project_number") or "") or None
+        except (OSError, ValueError):
+            return None
+    return None
+
+
 def discover_property(session, project_id: str) -> str | None:
-    """Find the first GA4 property the service account can access."""
-    try:
-        response = session.get(
-            f"{ANALYTICS_ADMIN_URL}/properties",
-            params={"filter": f"parent:projects/{project_id}", "pageSize": 100},
-            timeout=30,
-        )
+    """Find a GA4 property the service account can access."""
+    number = project_number()
+    filters = []
+    if number:
+        # Analytics Admin v1beta only accepts account/project-number filters.
+        filters += [
+            f"firebase_project:{number}",
+            f"ancestor:accounts/{number}",
+            f"parent:accounts/{number}",
+        ]
+
+    properties = []
+    for filter_value in filters:
+        try:
+            response = session.get(
+                f"{ANALYTICS_ADMIN_URL}/properties",
+                params={"filter": filter_value, "pageSize": 100},
+                timeout=30,
+            )
+        except Exception as exc:  # network / parsing issues
+            log(f"GA4 property discovery failed for {filter_value!r}: {exc}")
+            continue
         if response.status_code != 200:
-            log(f"GA4 property discovery returned {response.status_code}")
-            return None
+            log(
+                f"GA4 property discovery filter {filter_value!r} returned "
+                f"{response.status_code}"
+            )
+            continue
         properties = response.json().get("properties") or []
-        if not properties:
-            return None
-        for prop in properties:
-            if DEFAULT_PROJECT.lower() in prop.get("displayName", "").lower():
-                return prop.get("name")
-        return properties[0].get("name")
-    except Exception as exc:  # network / parsing issues
-        log(f"GA4 property discovery failed: {exc}")
-        return None
+        if properties:
+            break
+
+    if not properties:
+        try:
+            response = session.get(
+                f"{ANALYTICS_ADMIN_URL}/accountSummaries", timeout=30
+            )
+            if response.ok:
+                for account in response.json().get("accountSummaries") or []:
+                    for summary in account.get("propertySummaries") or []:
+                        properties.append(
+                            {
+                                "name": summary.get("property"),
+                                "displayName": summary.get("displayName"),
+                            }
+                        )
+        except Exception as exc:
+            log(f"GA4 account discovery failed: {exc}")
+
+    for prop in properties:
+        if DEFAULT_PROJECT.lower() in (prop.get("displayName") or "").lower():
+            return prop.get("name")
+    for prop in properties:
+        if prop.get("name"):
+            return prop["name"]
+    return None
 
 
 def fetch_play_installs(
@@ -252,7 +303,9 @@ def main() -> None:
     )
     if not property_id:
         raise SystemExit(
-            "No GA4 property found. Pass --property <ID> or set GA4_PROPERTY_ID."
+            "No GA4 property accessible. Enable Firebase Analytics for the app, "
+            "grant the service account Firebase Analytics Viewer on the GA4 "
+            "property, then pass --property <ID> or set GA4_PROPERTY_ID."
         )
 
     play_installs = fetch_play_installs(
