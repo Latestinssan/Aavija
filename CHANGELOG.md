@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.6] - 2026-12-19
+
+### Added
+- Firebase Analytics in the Android app so install (`first_open`) events can be reported to the combined download statistics.
+
 ## [1.2.5] - 2026-12-17
 
 ### Added
