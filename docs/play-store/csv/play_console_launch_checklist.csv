@@ -1,0 +1,19 @@
+﻿Phase,Category,Item,Status,Notes_or_Path
+Pre-Build,Firebase,google-services.json placed in android/app/,Done,android/app/google-services.json
+Pre-Build,Signing,Upload keystore android/aavija-release.jks created/restored,Pending,Required to sign app-release.aab
+Pre-Build,Build,Signed app-release.aab built via ./gradlew bundleRelease,Verified Unsigned,Re-run once aavija-release.jks is added
+Pre-Build,Firebase,Play App Signing SHA-1 & SHA-256 added to Firebase Console,Pending,Copy from Play Console -> App signing after 1st upload
+Web & Legal,Privacy,Deploy web/privacy.html to live HTTPS URL,Ready to Deploy,web/privacy.html (/privacy)
+Web & Legal,Deletion,Deploy web/account-deletion.html to live HTTPS URL,Ready to Deploy,web/account-deletion.html (/account-deletion)
+Web & Legal,Contact,Verify latestinssan@icloud.com inbox in web/*.html,Pending,Must be a monitored email address
+App Content,Privacy Policy,Enter live Privacy Policy URL in Play Console,Pending,https://aavija.ponsrischool.in/privacy
+App Content,Data Safety,Declare optional Firebase Auth/Google Sign-In & deletion URL,Ready,docs/play-store/APP_CONTENT_AND_COMPLIANCE.md
+App Content,Foreground Service,Declare camera & mediaProjection + upload 30-60s demo video,Pending,"Show Gesture Mode toggle, consent, notification & auto-stop"
+App Content,App Access,Declare core features work without login (Google Sign-In optional),Ready,docs/play-store/APP_CONTENT_AND_COMPLIANCE.md
+App Content,Ads & Rating,Declare No Ads + complete IARC Content Rating + 13+/18+ Audience,Ready,docs/play-store/APP_CONTENT_AND_COMPLIANCE.md
+Store Listing,Copy,Import localized listings for 8 languages from CSV/Fastlane,Ready,docs/play-store/csv/store_listing_translations.csv
+Store Listing,Graphics,Upload 512x512 icon & 1024x500 featureGraphic,Ready,fastlane/metadata/android/en-US/images/
+Store Listing,Screenshots,Capture & upload 2-8 phone screenshots,Pending,Capture from Android device/emulator
+Testing,Internal Testing,Upload signed .aab to Internal Testing & verify all flows,Pending,"Verify Google Sign-In, camera auto-stop, MediaProjection"
+Testing,Closed Testing,"Import >=12 testers CSV, opt-in >=12 testers for >=14 days",Pending,docs/play-store/csv/closed_testing_testers_template.csv
+Production,Production Access,Submit production access questionnaire after 14-day closed test,Pending,docs/play-store/PLAY_STORE_RELEASE_GUIDE.md

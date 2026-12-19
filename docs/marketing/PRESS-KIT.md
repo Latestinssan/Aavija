@@ -29,7 +29,7 @@ domain.
 | Docs | https://aavija.ponsrischool.in/docs |
 | Trailer | https://youtu.be/MzRZ1XpqWqM |
 | Creator | Preet Patel — GitHub [@preert](https://github.com/preert), Instagram [@_preert_](https://www.instagram.com/_preert_/) |
-| Contact | preert@icloud.com |
+| Contact | latestinssan@icloud.com |
 
 Do **not** publish: `aavija.app` (legacy domain), `support@aavija.app`,
 `github.com/Latestinssan2/...` (301s to preert), `aavija.vercel.app`

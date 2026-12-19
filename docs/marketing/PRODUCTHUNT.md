@@ -78,7 +78,7 @@ Grab a file mid-air, release it on another device. Aavija brings hand-gesture sh
 | Solo maker | `true` |
 | Video URL | `https://youtu.be/MzRZ1XpqWqM` (official trailer) |
 | Additional links | `https://github.com/preert/Aavija` |
-| Support email | `preert@icloud.com` |
+| Support email | `latestinssan@icloud.com` |
 | Twitter handle | none — do not invent one (Instagram `@_preert_` is the real channel) |
 
 ---
