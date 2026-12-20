@@ -1,0 +1,3 @@
+• Added Firebase Analytics to measure app installs and improve combined download stats.
+• Fixed macOS release packaging and signing reliability.
+• Polished transfer/download status and store links on the website.

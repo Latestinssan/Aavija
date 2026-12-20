@@ -1,0 +1,3 @@
+• Se añadió Firebase Analytics para medir instalaciones y mejorar las estadísticas de descargas.
+• Se corrigió el empaquetado y la firma de la versión para macOS.
+• Se pulieron el estado de descargas y los enlaces de la tienda en la web.
