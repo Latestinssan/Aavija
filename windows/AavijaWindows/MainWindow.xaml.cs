@@ -1372,6 +1372,62 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        CheckUpdateButton.IsEnabled = false;
+        InstallUpdateButton.IsEnabled = false;
+        UpdateStatusText.Text = "Checking Microsoft Store for updates…";
+        try
+        {
+            bool available = await WinGetUpdater.CheckAsync();
+            InstallUpdateButton.IsEnabled = available;
+            UpdateStatusText.Text = available
+                ? "An update is available."
+                : "No update found for the Store package. If WinGet cannot identify this installation, check Microsoft Store.";
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            UpdateStatusText.Text = "WinGet was not found. Install or update App Installer from Microsoft Store.";
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = $"Could not check for updates. {ex.Message}";
+        }
+        finally
+        {
+            CheckUpdateButton.IsEnabled = true;
+        }
+    }
+
+    private void InstallUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        var answer = System.Windows.MessageBox.Show(
+            "Aavija will close and open WinGet to install the update. Continue?",
+            "Update Aavija", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (answer != MessageBoxResult.Yes) return;
+        try
+        {
+            WinGetUpdater.StartUpgrade();
+            ForceQuit();
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = $"Could not start the update. {ex.Message}";
+        }
+    }
+
+    private void OpenStore_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo { FileName = WinGetUpdater.StoreUrl, UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = $"Could not open Microsoft Store. {ex.Message}";
+        }
+    }
+
     private void SetStatus(string message) => StatusText.Text = message;
 
     // ==================== WINDOWS SETUP / STARTUP / SHORTCUTS ====================

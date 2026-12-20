@@ -943,6 +943,19 @@
 
                   <Border Style="{StaticResource GlassCardStyle}">
                     <StackPanel>
+                      <TextBlock Text="App updates" FontSize="13.5" FontWeight="SemiBold" />
+                      <TextBlock Text="Check the Microsoft Store version of Aavija using WinGet. Checking accepts the Microsoft Store source agreement." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,3,0,10" />
+                      <WrapPanel>
+                        <Button x:Name="CheckUpdateButton" Content="Check for updates" Click="CheckUpdate_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" />
+                        <Button x:Name="InstallUpdateButton" Content="Install update" Click="InstallUpdate_Click" IsEnabled="False" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,8" />
+                        <Button Content="Open Microsoft Store" Click="OpenStore_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" />
+                      </WrapPanel>
+                      <TextBlock x:Name="UpdateStatusText" Text="Ready to check." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Border>
+
+                  <Border Style="{StaticResource GlassCardStyle}">
+                    <StackPanel>
                       <TextBlock Text="Aavija for Windows" FontSize="13.5" FontWeight="SemiBold" />
                       <TextBlock Text="Private Wi-Fi sharing • Encrypted • No cloud uploads • Made for easy phone-to-PC sharing" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0" />
                     </StackPanel>

@@ -1,0 +1,45 @@
+name: Windows MSIX package
+
+on:
+  push:
+    branches:
+      - codex/windows-msix-1.2.9
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish Windows app
+        shell: pwsh
+        run: |
+          dotnet publish windows/AavijaWindows/AavijaWindows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o "$env:RUNNER_TEMP/app"
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
+      - name: Pack Store MSIX
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP "msix"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/app/*" $stage -Recurse -Force
+          Copy-Item "windows/AavijaWindows/Package.appxmanifest" "$stage/AppxManifest.xml" -Force
+          New-Item -ItemType Directory -Force -Path "$stage/Assets" | Out-Null
+          Copy-Item "windows/AavijaWindows/Assets/*" "$stage/Assets" -Recurse -Force
+          $tool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter makeappx.exe |
+            Where-Object { $_.FullName -match '\\x64\\makeappx.exe$' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $tool) { throw "MakeAppx not found" }
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          & $tool.FullName pack /d $stage /p "artifacts/Aavija-1.2.9-x64.msix" /o
+          if ($LASTEXITCODE -ne 0) { throw "MakeAppx failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aavija-1.2.9-x64-msix
+          path: artifacts/Aavija-1.2.9-x64.msix
+          if-no-files-found: error
