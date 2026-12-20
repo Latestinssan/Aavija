@@ -155,6 +155,7 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -292,7 +293,7 @@
       border-radius: var(--radius-lg);
       padding: 48px;
       backdrop-filter: blur(16px);
-      box-shadow: 
+      box-shadow:
         0 20px 50px -15px rgba(0, 0, 0, 0.6),
         0 0 40px rgba(220, 39, 67, 0.15);
       transition: var(--transition-smooth);
@@ -300,7 +301,7 @@
 
     .founder-spotlight-card:hover {
       border-color: rgba(220, 39, 67, 0.5);
-      box-shadow: 
+      box-shadow:
         0 25px 60px -15px rgba(0, 0, 0, 0.7),
         0 0 55px rgba(220, 39, 67, 0.25);
     }
@@ -694,6 +695,8 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
   #fxGlow,#fxGrid,.fx-aurora{display:none}
 }
   .ui-icon{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.social-icon{width:1.15rem;height:1.15rem;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.status-icon{width:1.1rem;height:1.1rem;display:inline-block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.store-badge{display:inline-flex;align-items:center;gap:10px;height:56px;min-width:164px;padding:8px 14px;background:#101722;border:1px solid #475569;border-radius:10px;color:#fff;text-decoration:none;box-sizing:border-box}.store-badge:hover{border-color:#22d3ee}.store-badge svg{width:26px;height:26px;flex:none}.store-badge small,.store-badge strong{display:block;line-height:1.15}.store-badge small{font-size:10px;color:#cbd5e1}.store-badge strong{font-size:17px;font-weight:700}.badge-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+html,body{max-width:100%;overflow-x:clip}main,section{min-width:0}img,svg{max-width:100%}
 </style>
 </head>
 <body class="selection:bg-cyan-500/20 selection:text-cyan-300 relative min-h-screen">
@@ -759,32 +762,11 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
       હવામાં પકડો, બીજા ડિવાઇસમાં છોડો — Android, Windows અને Mac. કોઈ ક્લાઉડ નહીં, એકાઉન્ટ ફરજિયાત નહીં, માત્ર હાથનો ઇશારો. લોકલ વાઇ-ફાઇ પર, TLS 1.3 સાથે.
     </p>
 
-    <!-- Hero CTA Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-6">
-      <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:brightness-110 text-slate-950 font-display font-bold text-base flex items-center justify-center gap-3 shadow-xl shadow-cyan-500/30 transition-all transform hover:-translate-y-0.5">
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.85c.67-.82 1.13-1.96 1-3.1-.98.04-2.16.66-2.85 1.47-.6.7-1.13 1.83-.99 2.94 1.1.09 2.18-.54 2.84-1.31z"/></svg>
-        <span data-i18n="btn_mac_download">મેક માટે ડાઉનલોડ (.DMG)</span>
-      </a>
-      <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.apk" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-white font-display font-bold text-base flex items-center justify-center gap-3 shadow-lg transition-all transform hover:-translate-y-0.5">
-        <svg class="w-5 h-5 fill-current text-emerald-400" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5896 8.3546 13.8565 8 12 8s-3.5896.3546-5.1368.9507L4.8409 5.4477a.416.416 0 00-.5676-.1521.416.416 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
-        <span data-i18n="btn_android_download">એન્ડ્રોઇડ APK (.APK)</span>
-      </a>
-    </div>
-
-    <!-- Store links -->
-    <div class="flex flex-wrap justify-center gap-3 mb-6">
-      <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-bold transition-all">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.4.2-.6.6-.6 1.1v18.2c0 .5.2.9.6 1.1l10.3-10.2L3.6 1.8zm11.5 8.8l2.8-2.8-10-5.7 7.2 8.5zm0 2.8L7.9 20l10-5.7-2.8-2.8-.5.5-1.5 1.5 1.5 1.5.5.4zm4.5-3.1l-2.6-1.5-1.6 1.6 1.6 1.6 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg>
-        <span data-i18n="play_soon">Google Play પર ઉપલબ્ધ • Get it on Google Play</span>
-      </a>
-      <a href="https://apps.microsoft.com/detail/9PHCR9F31J06" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/25 text-blue-300 text-xs font-bold transition-all">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
-        <span data-i18n="ms_store_soon">Microsoft Store પર ટૂંક સમયમાં • Coming soon</span>
-      </a>
-      <a href="https://github.com/Latestinssan/Aavija" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold transition-all">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 1.46 2.99 1.11.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06v3.5c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-        <span>GitHub • Latestinssan/Aavija</span>
-      </a>
+    <!-- Store and repository badges -->
+    <div class="badge-row mb-6">
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.aartiq.aavija" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3 2v20l11-10Z"/><path fill="#4285f4" d="m3 2 11 10 3-3Z"/><path fill="#fbbc04" d="m14 12 3-3 5 3-5 3Z"/><path fill="#ea4335" d="m3 22 14-7-3-3Z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+      <a class="store-badge" href="https://apps.microsoft.com/detail/9PHCR9F31J06" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9v9H2z"/><path fill="#7fba00" d="M13 2h9v9h-9z"/><path fill="#00a4ef" d="M2 13h9v9H2z"/><path fill="#ffb900" d="M13 13h9v9h-9z"/></svg><span><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      <a class="store-badge" href="https://github.com/Latestinssan/Aavija" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.76 2.62 1.25 3.26.95.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06v3.5c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span><small>View source on</small><strong>GitHub</strong></span></a>
     </div>
 
     <!-- Live Interactive Transfer Demo Mockup -->
@@ -897,12 +879,12 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
     <!-- Video Card Container with Glowing Aurora Border -->
     <div class="glass-card rounded-3xl p-3 sm:p-5 relative overflow-hidden shadow-2xl border border-cyan-500/30">
       <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-white/10 shadow-inner">
-        <iframe 
+        <iframe
           class="w-full h-full absolute inset-0"
-          src="https://www.youtube-nocookie.com/embed/MzRZ1XpqWqM?rel=0&modestbranding=1" 
-          title="Aavija — Gesture AirDrop Official Trailer" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          src="https://www.youtube-nocookie.com/embed/MzRZ1XpqWqM?rel=0&modestbranding=1"
+          title="Aavija — Gesture AirDrop Official Trailer"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen>
         </iframe>
       </div>
@@ -1140,14 +1122,14 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
               <svg class="w-4 h-4 text-blue-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3V3Zm9.5 0H21v8.5h-8.5V3ZM3 12.5h8.5V21H3v-8.5Zm9.5 0H21V21h-8.5v-8.5Z"/></svg>
               Microsoft Store
             </div>
-            <div class="font-display font-bold text-lg text-blue-300 mt-2">Coming soon</div>
+            <div class="font-display font-bold text-lg text-blue-300 mt-2">Published</div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-4 mt-6 pt-4 border-t border-white/5">
           <div class="text-xs text-slate-400">Latest GitHub release</div>
           <div id="statRelease" class="font-mono font-bold text-white text-sm">v1.2.7</div>
         </div>
-        <p class="mt-3 text-[11px] text-slate-500 text-center">Downloads include GitHub releases and Google Play installs • Google Play is published.</p>
+        <p class="mt-3 text-[11px] text-slate-500 text-center">Downloads include GitHub releases and Google Play installs • Google Play and Microsoft Store are published.</p>
       </div>
     </div>
   </section>
@@ -1288,12 +1270,10 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
           </ul>
         </div>
         <div class="space-y-3">
-          <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg" class="w-full py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-display font-bold text-center block shadow-lg shadow-cyan-500/25 transition-all" data-i18n="btn_dmg">
-            ડાઉનલોડ .DMG (ભલામણ કરેલ)
-          </a>
-          <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.app.zip" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold text-center block border border-white/10 transition-all">
-            ડાઉનલોડ .app.zip
-          </a>
+          <p class="text-sm text-slate-300">Install on macOS</p>
+          <code class="block overflow-x-auto rounded-xl bg-slate-950 p-3 text-cyan-300 text-xs">curl -fsSL https://aavija.ponsrischool.in/install.sh | sh</code>
+
+
         </div>
       </div>
 
@@ -1305,12 +1285,7 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
             <span class="text-xs text-slate-400 font-mono">v1.2.7</span>
           </div>
           <h3 class="font-display font-black text-3xl text-white mb-2" data-i18n="android_card_title">એન્ડ્રોઇડ માટે Aavija</h3>
-          <div class="mb-4">
-            <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/20 transition-colors">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.4.2-.6.6-.6 1.1v18.2c0 .5.2.9.6 1.1l10.3-10.2L3.6 1.8zm11.5 8.8l2.8-2.8-10-5.7 7.2 8.5zm0 2.8L7.9 20l10-5.7-2.8-2.8-.5.5-1.5 1.5 1.5 1.5.5.4zm4.5-3.1l-2.6-1.5-1.6 1.6 1.6 1.6 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg>
-              <span data-i18n="play_soon_card">Google Play પર ઉપલબ્ધ • Get it on Google Play</span>
-            </a>
-          </div>
+
           <p class="text-slate-400 text-sm mb-6 leading-relaxed" data-i18n="android_card_desc">
             આધુનિક Jetpack Compose એપ જેમાં ડાર્ક/લાઇટ થીમ્સ, મેજિક બ્લેકઆઉટ અને પિંચ-ટુ-ઝૂમ વ્યુઅર છે.
           </p>
@@ -1321,12 +1296,9 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
           </ul>
         </div>
         <div class="space-y-3">
-          <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.apk" class="w-full py-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-bold text-center block shadow-lg shadow-emerald-500/25 transition-all" data-i18n="btn_apk">
-            ડાઉનલોડ .APK (સીધું ઇન્સ્ટોલ)
-          </a>
-          <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold text-center block border border-white/10 transition-all">
-            macOS વર્ઝન ડાઉનલોડ (.DMG)
-          </a>
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.aartiq.aavija" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3 2v20l11-10Z"/><path fill="#4285f4" d="m3 2 11 10 3-3Z"/><path fill="#fbbc04" d="m14 12 3-3 5 3-5 3Z"/><path fill="#ea4335" d="m3 22 14-7-3-3Z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+
+
         </div>
       </div>
 
@@ -1348,13 +1320,10 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
           </ul>
         </div>
         <div class="space-y-3">
-          <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-windows.msix" class="w-full py-4 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-display font-bold text-center block shadow-lg shadow-blue-500/25 transition-all">
-            ડાઉનલોડ .MSIX
-          </a>
-          <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.exe" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold text-center block border border-white/10 transition-all">
-            ડાઉનલોડ .EXE (પોર્ટેબલ)
-          </a>
-          <a href="https://apps.microsoft.com/detail/9PHCR9F31J06" target="_blank" rel="noopener" class="block text-center text-[11px] font-bold text-blue-300 hover:text-blue-200 pt-1 transition-colors" data-i18n="ms_store_card">Microsoft Store: ટૂંક સમયમાં • Coming soon</a>
+          <a class="store-badge" href="https://apps.microsoft.com/detail/9PHCR9F31J06" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9v9H2z"/><path fill="#7fba00" d="M13 2h9v9h-9z"/><path fill="#00a4ef" d="M2 13h9v9H2z"/><path fill="#ffb900" d="M13 13h9v9h-9z"/></svg><span><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+
+
+
         </div>
       </div>
 
@@ -1633,8 +1602,8 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
         nav_faq: "FAQ",
         play_soon: "Google Play પર ઉપલબ્ધ • Get it on Google Play",
         play_soon_card: "Google Play પર ઉપલબ્ધ • Get it on Google Play",
-        ms_store_soon: "Microsoft Store પર ટૂંક સમયમાં • Coming soon",
-        ms_store_card: "Microsoft Store: ટૂંક સમયમાં • Coming soon",
+        ms_store_soon: "Microsoft Store પર ઉપલબ્ધ",
+        ms_store_card: "Microsoft Store: ઉપલબ્ધ",
         faq_kicker: "Aavija વિશે • FAQ",
         faq_heading: "સામાન્ય પ્રશ્નો",
         faq_sub: "Aavija, Ponsri School અને નિર્માતા Preet Patel વિશે ઝડપી જવાબો.",
@@ -1774,8 +1743,8 @@ html.fx .fx-mag:hover::after{transform:translateX(130%)}
         nav_faq: "FAQ",
         play_soon: "Get it on Google Play",
         play_soon_card: "Get it on Google Play",
-        ms_store_soon: "Coming soon on Microsoft Store",
-        ms_store_card: "Microsoft Store: Coming soon",
+        ms_store_soon: "Available on Microsoft Store",
+        ms_store_card: "Microsoft Store: Published",
         faq_kicker: "ABOUT AAVIJA • FAQ",
         faq_heading: "Frequently Asked Questions",
         faq_sub: "Quick answers about Aavija, Ponsri School, and creator Preet Patel.",

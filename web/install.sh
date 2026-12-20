@@ -2,12 +2,12 @@
 # =====================================================================
 #  આવી જા (Aavija) — macOS installer
 #  Install:  curl -fsSL https://aavija.ponsrischool.in/install.sh | sh
-#  Repo:     https://github.com/preert/Aavija
+#  Repo:     https://github.com/Latestinssan/Aavija
 #  Palette:  cyan-400 #22D3EE → sky-400 #38BDF8 → blue-500 #3B82F6
 # =====================================================================
 set -eu
 
-REPO="preert/Aavija"
+REPO="Latestinssan/Aavija"
 ASSET="Aavija-macOS.dmg"
 URL="https://github.com/${REPO}/releases/latest/download/${ASSET}"
 SUM_URL="${URL}.sha256"
@@ -21,6 +21,9 @@ TMP=""
 BACKUP=""
 BACKUP_TAKEN=0
 INSTALL_OK=0
+BANNER_PID=""
+BANNER_SCROLL=0
+COLOR_MODE=""
 
 # ---------------------------------------------------------------- colours
 # Site gradient: from-cyan-400 via-sky-400 to-blue-500 (tailwind palette)
@@ -53,6 +56,35 @@ else
 fi
 
 # ---------------------------------------------------------------- helpers
+pause_banner() {
+  if [ -n "$BANNER_PID" ]; then
+    kill -STOP "$BANNER_PID" 2>/dev/null || true
+  fi
+}
+resume_banner() {
+  if [ -n "$BANNER_PID" ]; then
+    kill -CONT "$BANNER_PID" 2>/dev/null || true
+  fi
+}
+stop_banner() {
+  if [ -n "$BANNER_PID" ]; then
+    kill -CONT "$BANNER_PID" 2>/dev/null || true
+    kill "$BANNER_PID" 2>/dev/null || true
+    wait "$BANNER_PID" 2>/dev/null || true
+    BANNER_PID=""
+  fi
+  if [ "$BANNER_SCROLL" = "1" ]; then
+    printf '\0337\033[r\0338\033[?25h' 2>/dev/null || true
+    BANNER_SCROLL=0
+  fi
+}
+run_sudo() {
+  pause_banner
+  sudo "$@"
+  _rc=$?
+  resume_banner
+  return $_rc
+}
 banner() {
   if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-}" != "dumb" ]; then
     case "${COLORTERM:-}" in
@@ -66,8 +98,16 @@ banner() {
         ;;
     esac
 
-    printf '\033[?25l\n'
-    awk -v mode="$COLOR_MODE" '
+    TERM_LINES=$(tput lines 2>/dev/null || echo 24)
+    if [ "$TERM_LINES" -ge 14 ]; then
+      printf '\033[2J\033[H\033[?25l\n'
+      PIN_HEADER=1
+    else
+      printf '\033[?25l\n'
+      PIN_HEADER=0
+    fi
+
+    awk -v mode="$COLOR_MODE" -v pin="$PIN_HEADER" '
     BEGIN {
       rows[1] = "  ####      ####    ##    ##  ######    ######    ####  "
       rows[2] = "##    ##  ##    ##  ##    ##    ##          ##  ##    ##"
@@ -93,20 +133,23 @@ banner() {
         }
       }
 
-      # 256-color cyan -> sky -> blue ramp
-      c256[0] = 51; c256[1] = 45; c256[2] = 39; c256[3] = 33; c256[4] = 69
-      frames = 14
+      # 256-color cyan -> electric blue -> violet ramp
+      c256[0] = 51; c256[1] = 39; c256[2] = 33; c256[3] = 63; c256[4] = 99; c256[5] = 135
+      PI2 = 6.283185307
+      reveal_frames = 12
+      frames = (pin == 1) ? reveal_frames : 34
 
       for (f = 1; f <= frames; f++) {
         if (f > 1) printf "\033[8A"
-        prog = f / frames
+        reveal = (f <= reveal_frames) ? (f / reveal_frames) : 1.0
+        sweep_shift = (f - 1) * 0.014
 
         for (y = 1; y <= H; y++) {
           line = ""
           last_esc = ""
           for (x = 1; x <= W; x++) {
-            t = ((x - 1) / (W - 1)) * 0.8 + ((y - 1) / (H - 1)) * 0.2
-            local = (prog - t * 0.45) / 0.55
+            t = ((x - 1) / (W - 1)) * 0.85 + ((y - 1) / (H - 1)) * 0.15
+            local = (reveal - t * 0.45) / 0.55
 
             ch = " "
             bri = 0
@@ -123,7 +166,8 @@ banner() {
               if (last_esc != "") { line = line "\033[0m"; last_esc = "" }
               line = line " "
             } else {
-              esc = color_esc(mode, t, bri)
+              t_flow = (pin == 0 && f == frames) ? t : (0.5 - 0.5 * cos(PI2 * (t * 0.85 - sweep_shift)))
+              esc = color_esc(mode, t_flow, bri)
               if (esc != last_esc) { line = line esc; last_esc = esc }
               line = line ch
             }
@@ -133,14 +177,15 @@ banner() {
         }
 
         # Smoothly expanding divider
-        div_w = int(54 * (prog > 0.85 ? 1 : prog / 0.85))
+        div_w = int(52 * (reveal > 0.85 ? 1 : reveal / 0.85))
         div = ""
         for (i = 1; i <= div_w; i++) div = div "─"
-        printf "  %s%s\033[0m\033[K\n", color_esc(mode, 0.15, 0.65), div
+        div_t = (pin == 0 && f == frames) ? 0.25 : (0.5 - 0.5 * cos(PI2 * (0.25 - sweep_shift)))
+        printf "  %s%s\033[0m\033[K\n", color_esc(mode, div_t, 0.65), div
 
-        # Taglines fade in near the end
-        if (prog >= 0.65) {
-          tag_esc = (prog >= 0.92) ? "\033[2m" : "\033[2;38;5;240m"
+        # Taglines fade in near the end of reveal
+        if (reveal >= 0.65) {
+          tag_esc = (reveal >= 0.92) ? "\033[2m" : "\033[2;38;5;240m"
           printf "%s        a i r d r o p   f o r   e v e r y o n e\033[0m\033[K\n", tag_esc
           printf "%s       grab it in mid-air · release it anywhere\033[0m\033[K\n", tag_esc
         } else {
@@ -148,7 +193,7 @@ banner() {
         }
 
         fflush()
-        if (f < frames) system("sleep 0.04")
+        if (f < frames) system("sleep 0.055")
       }
       printf "\n"
       fflush()
@@ -156,21 +201,22 @@ banner() {
 
     function color_esc(mode, t, bri,    u, r, g_c, b, idx) {
       if (mode == "truecolor") {
+        # Cyan (#22D3EE) -> Electric Blue (#3B82F6) -> Violet (#8B5CF6)
         if (t <= 0.5) {
           u = t * 2
-          r = 34 + (56 - 34) * u
-          g_c = 211 + (189 - 211) * u
-          b = 238 + (248 - 238) * u
+          r = 34 + (59 - 34) * u
+          g_c = 211 + (130 - 211) * u
+          b = 238 + (246 - 238) * u
         } else {
           u = (t - 0.5) * 2
-          r = 56 + (59 - 56) * u
-          g_c = 189 + (130 - 189) * u
-          b = 248 + (246 - 248) * u
+          r = 59 + (139 - 59) * u
+          g_c = 130 + (92 - 130) * u
+          b = 246 + (246 - 246) * u
         }
         r = int(r * bri); g_c = int(g_c * bri); b = int(b * bri)
         return sprintf("\033[38;2;%d;%d;%dm", r, g_c, b)
       } else if (mode == "256") {
-        idx = int(t * 4.99)
+        idx = int(t * 5.99)
         if (bri < 0.45) return "\033[2;38;5;" c256[idx] "m"
         return "\033[38;5;" c256[idx] "m"
       } else {
@@ -180,6 +226,79 @@ banner() {
     }
     '
     printf '\033[?25h'
+
+    if [ "$PIN_HEADER" = "1" ]; then
+      printf '\033[11;%dr\033[11;1H' "$TERM_LINES"
+      BANNER_SCROLL=1
+      awk -v mode="$COLOR_MODE" '
+      BEGIN {
+        rows[1] = "  ####      ####    ##    ##  ######    ######    ####  "
+        rows[2] = "##    ##  ##    ##  ##    ##    ##          ##  ##    ##"
+        rows[3] = "########  ########  ##    ##    ##          ##  ########"
+        rows[4] = "##    ##  ##    ##   ##  ##     ##    ##    ##  ##    ##"
+        rows[5] = "##    ##  ##    ##    ####    ######   ######   ##    ##"
+        W = 56; H = 5
+        for (y = 1; y <= H; y++)
+          for (x = 1; x <= W; x++)
+            g[y, x] = (substr(rows[y], x, 1) == "#") ? 1 : 0
+        c256[0] = 51; c256[1] = 39; c256[2] = 33; c256[3] = 63; c256[4] = 99; c256[5] = 135
+        PI2 = 6.283185307
+        div = ""
+        for (i = 1; i <= 52; i++) div = div "─"
+        sweep_shift = 12 * 0.014
+
+        while (1) {
+          sweep_shift += 0.014
+          buf = "\0337\033[2;1H"
+          for (y = 1; y <= H; y++) {
+            line = ""
+            last_esc = ""
+            for (x = 1; x <= W; x++) {
+              if (!g[y, x]) {
+                if (last_esc != "") { line = line "\033[0m"; last_esc = "" }
+                line = line " "
+              } else {
+                t = ((x - 1) / (W - 1)) * 0.85 + ((y - 1) / (H - 1)) * 0.15
+                t_flow = 0.5 - 0.5 * cos(PI2 * (t * 0.85 - sweep_shift))
+                esc = color_esc(mode, t_flow)
+                if (esc != last_esc) { line = line esc; last_esc = esc }
+                line = line "█"
+              }
+            }
+            if (last_esc != "") line = line "\033[0m"
+            buf = buf line "\033[K\n"
+          }
+          div_t = 0.5 - 0.5 * cos(PI2 * (0.25 - sweep_shift))
+          buf = buf "  " color_esc(mode, div_t) div "\033[0m\033[K\0338"
+          printf "%s", buf
+          fflush()
+          system("sleep 0.07")
+        }
+      }
+      function color_esc(mode, t,    u, r, g_c, b, idx) {
+        if (mode == "truecolor") {
+          if (t <= 0.5) {
+            u = t * 2
+            r = 34 + (59 - 34) * u
+            g_c = 211 + (130 - 211) * u
+            b = 238 + (246 - 238) * u
+          } else {
+            u = (t - 0.5) * 2
+            r = 59 + (139 - 59) * u
+            g_c = 130 + (92 - 130) * u
+            b = 246 + (246 - 246) * u
+          }
+          return sprintf("\033[38;2;%d;%d;%dm", int(r), int(g_c), int(b))
+        } else if (mode == "256") {
+          idx = int(t * 5.99)
+          return "\033[38;5;" c256[idx] "m"
+        } else {
+          return "\033[36m"
+        }
+      }
+      ' &
+      BANNER_PID=$!
+    fi
   else
     printf '\n'
     printf '%s\n' "  ████      ████    ██    ██  ██████    ██████    ████  "
@@ -204,6 +323,7 @@ warn() { printf '%s\n' "  ${Y}!${N} ${1}"; }
 die()  { printf '%s\n' "  ${R}✗${N} ${1}" >&2; cleanup; exit 1; }
 
 cleanup() {
+  stop_banner
   # Roll back: if the new install never landed, put the old app back
   if [ "$INSTALL_OK" != "1" ] && [ "$BACKUP_TAKEN" = "1" ] \
      && [ -n "$BACKUP" ] && [ -d "$BACKUP" ] && [ ! -d "${INSTALL_DIR}/${APP_NAME}" ]; then
@@ -329,7 +449,7 @@ if [ ! -d "$INSTALL_DIR" ]; then
   if mkdir -p "$INSTALL_DIR" 2>/dev/null; then
     :
   else
-    sudo -p "  Password to create ${INSTALL_DIR}: " mkdir -p "$INSTALL_DIR" \
+    run_sudo -p "  Password to create ${INSTALL_DIR}: " mkdir -p "$INSTALL_DIR" \
       || die "Could not create ${INSTALL_DIR}."
   fi
 fi
@@ -343,8 +463,8 @@ if [ -d "${INSTALL_DIR}/${APP_NAME}" ]; then
     rm -rf "$BACKUP"
     mv "${INSTALL_DIR}/${APP_NAME}" "$BACKUP"
   else
-    sudo -p "  Password for ${INSTALL_DIR}: " rm -rf "$BACKUP"
-    sudo -p "  Password for ${INSTALL_DIR}: " mv "${INSTALL_DIR}/${APP_NAME}" "$BACKUP" \
+    run_sudo -p "  Password for ${INSTALL_DIR}: " rm -rf "$BACKUP"
+    run_sudo -p "  Password for ${INSTALL_DIR}: " mv "${INSTALL_DIR}/${APP_NAME}" "$BACKUP" \
       || die "Could not move the existing install aside."
   fi
   BACKUP_TAKEN=1
@@ -357,7 +477,7 @@ else
     die "Administrator password required to write to ${INSTALL_DIR} — re-run in an interactive terminal."
   fi
   info "Administrator rights are required for ${INSTALL_DIR}."
-  sudo -p "  Password for ${INSTALL_DIR}: " ditto "${MOUNT}/${APP_NAME}" "${INSTALL_DIR}/${APP_NAME}" \
+  run_sudo -p "  Password for ${INSTALL_DIR}: " ditto "${MOUNT}/${APP_NAME}" "${INSTALL_DIR}/${APP_NAME}" \
     || die "Installation failed."
 fi
 
@@ -370,7 +490,7 @@ MOUNT=""
 if [ -w "${INSTALL_DIR}/${APP_NAME}" ]; then
   xattr -dr com.apple.quarantine "${INSTALL_DIR}/${APP_NAME}" 2>/dev/null || true
 else
-  sudo -p "  Password for ${INSTALL_DIR}: " \
+  run_sudo -p "  Password for ${INSTALL_DIR}: " \
     xattr -dr com.apple.quarantine "${INSTALL_DIR}/${APP_NAME}" 2>/dev/null || true
 fi
 
@@ -398,9 +518,10 @@ printf '%s\n' "  ${D}  → Pair two devices on the same Wi-Fi with a 6-digit PIN
 printf '%s\n' "  ${D}    then GRAB with a fist and RELEASE with an open palm.${N}"
 printf '\n'
 printf '%s\n' "  ${G1}Built with ${R}♥${G1} by ${BOLD}Preet Patel${N}${D} (@preert)${N}"
-printf '%s\n' "  ${D}github.com/preert/Aavija · aavija.ponsrischool.in${N}"
+printf '%s\n' "  ${D}github.com/Latestinssan/Aavija · aavija.ponsrischool.in${N}"
 printf '\n'
 
+stop_banner
 if command -v open >/dev/null 2>&1; then
   printf '%s\n' "  ${G3}▸${N} Launching Aavija…"
   printf '\n'

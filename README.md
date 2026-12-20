@@ -11,18 +11,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/preert/Aavija/releases/latest"><img src="https://img.shields.io/github/v/release/preert/Aavija?color=22d3ee&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/preert/Aavija/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/preert/Aavija/release.yml?color=38bdf8&label=build" alt="Build status" /></a>
-  <a href="https://github.com/preert/Aavija/releases/latest"><img src="https://img.shields.io/github/downloads/preert/Aavija/total?color=3b82f6&label=downloads" alt="Total downloads" /></a>
+  <a href="https://github.com/Latestinssan/Aavija/releases/latest"><img src="https://img.shields.io/github/v/release/Latestinssan/Aavija?color=22d3ee&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/Latestinssan/Aavija/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/Latestinssan/Aavija/release.yml?color=38bdf8&label=build" alt="Build status" /></a>
+  <a href="https://github.com/Latestinssan/Aavija/releases/latest"><img src="https://img.shields.io/github/downloads/Latestinssan/Aavija/total?color=3b82f6&label=downloads" alt="Total downloads" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="MIT license" /></a>
   <a href="#supported-platforms"><img src="https://img.shields.io/badge/platform-Android%20%7C%20macOS%20%7C%20Windows-38bdf8" alt="Platforms" /></a>
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="https://img.shields.io/badge/Google%20Play-Get%20it%20on-3DDC84?logo=googleplay&logoColor=white" alt="Get Aavija on Google Play" /></a>
-  <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="https://img.shields.io/badge/Microsoft%20Store-Get%20it%20from-0078D4?logo=microsoftstore&logoColor=white" alt="Get Aavija from Microsoft Store" /></a>
-  <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg"><img src="https://img.shields.io/badge/macOS-Download%20.dmg-22d3ee?logo=apple&logoColor=white" alt="Download Aavija for macOS" /></a>
-  <a href="https://github.com/preert/Aavija/releases/latest/download/Aavija.apk"><img src="https://img.shields.io/badge/Android-Download%20.apk-34d399?logo=android&logoColor=white" alt="Download Aavija APK" /></a>
+  <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="https://img.shields.io/badge/Google_Play-Get_it_on-202124?logo=googleplay&logoColor=white&style=for-the-badge" alt="Get it on Google Play" /></a>
+  <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="https://img.shields.io/badge/Microsoft_Store-Get_it_from-202124?logo=microsoftstore&logoColor=white&style=for-the-badge" alt="Get it from Microsoft Store" /></a>
+  <a href="https://github.com/Latestinssan/Aavija"><img src="https://img.shields.io/badge/GitHub-View_source-202124?logo=github&logoColor=white&style=for-the-badge" alt="View source on GitHub" /></a>
 </p>
 
 <p align="center">
@@ -75,7 +74,7 @@ The script runs in five steps:
 | 4 | Copies `Aavija.app` to `/Applications` (it asks for your password if needed) and clears the Gatekeeper quarantine flag. |
 | 5 | Checks the download's SHA-256 against the published checksum, then launches the app. |
 
-To install manually, download [`Aavija-macOS.dmg`](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.dmg) or [`Aavija-macOS.app.zip`](https://github.com/preert/Aavija/releases/latest/download/Aavija-macOS.app.zip), open the DMG and drag **Aavija.app** into **Applications**.
+To install manually, download [`Aavija-macOS.dmg`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg) or [`Aavija-macOS.app.zip`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.app.zip), open the DMG and drag **Aavija.app** into **Applications**.
 
 Requires macOS 14.0 (Sonoma) or later, on Apple Silicon or Intel.
 
@@ -85,7 +84,7 @@ Requires macOS 14.0 (Sonoma) or later, on Apple Silicon or Intel.
   <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="https://img.shields.io/badge/Google%20Play-Get%20it%20on-3DDC84?logo=googleplay&logoColor=white&style=for-the-badge" alt="Get Aavija on Google Play" /></a>
 </p>
 
-To sideload instead, download [`Aavija.apk`](https://github.com/preert/Aavija/releases/latest/download/Aavija.apk). Requires Android 8.0 (API 26) or later.
+To sideload instead, download [`Aavija.apk`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.apk). Requires Android 8.0 (API 26) or later.
 
 ### Windows
 
@@ -93,7 +92,7 @@ To sideload instead, download [`Aavija.apk`](https://github.com/preert/Aavija/re
   <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="https://img.shields.io/badge/Microsoft%20Store-Get%20it%20from-0078D4?logo=microsoftstore&logoColor=white&style=for-the-badge" alt="Get Aavija from Microsoft Store" /></a>
 </p>
 
-For a manual install, download [`Aavija-windows.msix`](https://github.com/preert/Aavija/releases/latest/download/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/preert/Aavija/releases/latest/download/Aavija.exe). Requires Windows 10 version 2004 (build 19041) or later.
+For a manual install, download [`Aavija-windows.msix`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.exe). Requires Windows 10 version 2004 (build 19041) or later.
 
 If this is your first time on Windows, see [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for notes on shortcuts, the system tray and firewall settings.
 
@@ -271,9 +270,9 @@ See [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for installation, sho
 
 ## Credits and license
 
-Developed and maintained by Preet Patel ([@preert](https://github.com/preert)). Made in India.
+Developed and maintained by Preet Patel ([@Latestinssan](https://github.com/Latestinssan)). Made in India.
 
-- Repository: [preert/Aavija](https://github.com/preert/Aavija)
+- Repository: [Latestinssan/Aavija](https://github.com/Latestinssan/Aavija)
 - Website: [aavija.ponsrischool.in](https://aavija.ponsrischool.in)
 
 Released under the [MIT License](LICENSE).
