@@ -31,7 +31,7 @@
     "inLanguage": "en",
     "isPartOf": { "@type": "WebSite", "name": "Aavija (આવી જા)", "url": "https://aavija.ponsrischool.in/" },
     "publisher": { "@type": "Organization", "name": "Ponsri School", "url": "https://ponsrischool.in" },
-    "author": { "@type": "Person", "name": "Preet Patel", "alternateName": ["Preert Patel", "પ્રીત પટેલ"], "sameAs": ["https://www.instagram.com/_preert_/"] }
+    "author": { "@type": "Person", "name": "Preet Patel", "alternateName": ["Preert Patel", "પ્રીત પટેલ"], "sameAs": ["https://www.instagram.com/latestinssan/"] }
   }
   </script>
   <style>
@@ -173,7 +173,8 @@
       <ul>
         <li><strong>Local Network / mDNS (<code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>):</strong> Used to discover nearby Aavija devices on the same Wi-Fi subnet and serve encrypted peer-to-peer transfers.</li>
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used on Android 13+ to display the ongoing Gesture Mode foreground service notification (with a one-tap "Turn off" button) and received-file alerts.</li>
-        <li><strong>No Ads or Behavioral Tracking:</strong> Aavija contains no third-party advertising SDKs and does not track you across apps or websites.</li>
+        <li><strong>Android Analytics:</strong> Aavija includes Google Analytics for Firebase to measure app usage and installations, including the first_open event. The SDK automatically collects app instance identifiers, app and device information, and events such as app launches and session activity. Google processes this data to provide analytics. File contents and camera frames are not sent for analytics.</li>
+        <li><strong>Advertising:</strong> Aavija removes the Android advertising ID permission. Analytics collection may still use app instance identifiers.</li>
       </ul>
     </section>
 

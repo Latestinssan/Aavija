@@ -25,3 +25,9 @@ You can delete your Firebase account and cached profile data anytime inside the 
 - Email: `latestinssan@icloud.com`
 - Web Privacy Policy: `https://aavija.ponsrischool.in/privacy`
 - Account Deletion: `https://aavija.ponsrischool.in/account-deletion`
+
+## Android Analytics
+
+The Android app includes Google Analytics for Firebase to measure installations and app usage. The SDK automatically collects app instance identifiers, app and device information, and events such as first_open and session activity. Google processes this data to provide analytics. File contents and camera frames are not sent for analytics. The Android advertising ID permission is removed.
+
+See https://firebase.google.com/docs/analytics for details.
