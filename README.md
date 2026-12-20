@@ -37,20 +37,32 @@
 ## Contents
 
 1. [Overview](#overview)
-2. [Install](#install)
-3. [Supported platforms](#supported-platforms)
-4. [Getting started](#getting-started)
-5. [Features](#features)
-6. [Screenshots](#screenshots)
-7. [Project structure](#project-structure)
-8. [Building from source](#building-from-source)
-9. [Credits and license](#credits-and-license)
+2. [Latest release](#latest-release)
+3. [Install](#install)
+4. [Supported platforms](#supported-platforms)
+5. [Getting started](#getting-started)
+6. [Features](#features)
+7. [Screenshots](#screenshots)
+8. [Project structure](#project-structure)
+9. [Building from source](#building-from-source)
+10. [Credits and license](#credits-and-license)
 
 ---
 
 ## Overview
 
 Aavija lets you move files, photos and screenshots between nearby devices without a cloud service or an account. You close your fist in front of one device's camera to pick something up, then open your palm in front of another device to drop it. The transfer goes directly over your local Wi-Fi network and never touches a server.
+
+---
+
+## Latest release
+
+The install links below always resolve to the [latest GitHub release](https://github.com/Latestinssan/Aavija/releases/latest), so no version numbers need to be updated here after a new release.
+
+[![Latest release](https://img.shields.io/github/v/release/Latestinssan/Aavija?color=22d3ee&label=latest)](https://github.com/Latestinssan/Aavija/releases/latest)
+[![Latest release date](https://img.shields.io/github/release-date/Latestinssan/Aavija?color=38bdf8&label=released)](https://github.com/Latestinssan/Aavija/releases/latest)
+
+Release notes are kept in [`CHANGELOG.md`](CHANGELOG.md), with the newest version at the top. The [landing page](https://aavija.ponsrischool.in) also fetches the latest GitHub release tag live.
 
 ---
 
@@ -84,7 +96,7 @@ Requires macOS 14.0 (Sonoma) or later, on Apple Silicon or Intel.
   <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="https://img.shields.io/badge/Google%20Play-Get%20it%20on-3DDC84?logo=googleplay&logoColor=white&style=for-the-badge" alt="Get Aavija on Google Play" /></a>
 </p>
 
-To sideload instead, download [`Aavija.apk`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.apk). Requires Android 8.0 (API 26) or later.
+To sideload instead, download [`Aavija.apk`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.apk). Requires Android 8.0 (API 26) or later. Android 15+ devices require a build that supports 16 KB memory pages; the current release does.
 
 ### Windows
 

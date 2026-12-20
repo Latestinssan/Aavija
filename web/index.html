@@ -1145,8 +1145,11 @@ html,body{max-width:100%;overflow-x:clip}main,section{min-width:0}img,svg{max-wi
           </div>
         </div>
         <div class="flex items-center justify-between gap-4 mt-6 pt-4 border-t border-white/5">
-          <div class="text-xs text-slate-400">Latest GitHub release</div>
-          <div id="statRelease" class="font-mono font-bold text-white text-sm">v1.2.8</div>
+          <div class="text-xs text-slate-400">Latest GitHub release <span id="statReleaseDate" class="ml-1 text-slate-500"></span></div>
+          <div class="flex items-center gap-3">
+            <div id="statRelease" class="font-mono font-bold text-white text-sm">v1.2.8</div>
+            <a id="statReleaseLink" href="https://github.com/Latestinssan/Aavija/releases/latest" target="_blank" rel="noopener" class="text-[11px] font-bold text-cyan-300 hover:text-cyan-200">Notes</a>
+          </div>
         </div>
         <p class="mt-3 text-[11px] text-slate-500 text-center">Downloads include GitHub releases and Google Play installs • Google Play and Microsoft Store are published.</p>
       </div>
@@ -1507,14 +1510,34 @@ html,body{max-width:100%;overflow-x:clip}main,section{min-width:0}img,svg{max-wi
         const data = await res.json();
         const tag = data.tag_name || 'latest';
         setText('statRelease', tag);
+
+        const published = data.published_at ? new Date(data.published_at) : null;
+        setText('statReleaseDate', published && !Number.isNaN(published.valueOf())
+          ? `· ${published.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}`
+          : '');
+        const notesLink = document.getElementById('statReleaseLink');
+        if (notesLink && data.html_url) notesLink.href = data.html_url;
+
+        // Update structured-data version to match the live release.
+        const version = tag.replace(/^v/, '');
+        document.querySelectorAll('script[type="application/ld+json"]').forEach(el => {
+          try {
+            const json = JSON.parse(el.textContent);
+            if (json && typeof json === 'object') {
+              json.softwareVersion = version;
+              el.textContent = JSON.stringify(json, null, 2);
+            }
+          } catch (e) { /* leave malformed JSON-LD untouched */ }
+        });
+
         // Replace any visible version strings with the live release tag.
-        document.title = document.title.replace(/v1\.\d+(\.\d+)?/g, tag);
+        document.title = document.title.replace(/v\d+\.\d+(\.\d+)?/g, tag);
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         nodes.forEach(n => {
           if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) return;
-          if (/v1\.\d+(\.\d+)?/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/v1\.\d+(\.\d+)?/g, tag);
+          if (/v\d+\.\d+(\.\d+)?/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/v\d+\.\d+(\.\d+)?/g, tag);
         });
       } catch(e){ console.warn('version fetch failed', e); }
     })();

@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.2.8] - 2026-12-20
+
+### Fixed
+- Android compatibility with 16 KB memory page sizes on Android 15+ devices, required for new Google Play production updates.
+- Updated CameraX to 1.4.2 and MediaPipe Tasks Vision to 0.10.29 so bundled native libraries use 16 KB ELF alignment.
+- Windows Store/MSIX taskbar icon now uses transparent unplated assets for Windows 10 and Windows 11 (light theme), instead of an opaque white square.
+- Windows package identity version now matches the app version (`1.2.8.0`).
+
+## [1.2.7] - 2026-12-20
+
+### Fixed
+- Android sharing from other apps now requires an existing paired device; it no longer sends directly without pairing and shows clear “Pair a device first” guidance.
+- macOS share menu no longer registers a duplicate Services “Send with Aavija” entry.
+- macOS share popup now clamps to the visible screen/active space and shows clearer pairing guidance.
+
+### Changed
+- Bumped Android to `1.2.7 (14)`, macOS to `1.2.7 (7)`, and Windows to `1.2.7`.
+- Google Play production release notes added in all supported locales.
+
 ## [1.2.6] - 2026-12-19
 
 ### Added
