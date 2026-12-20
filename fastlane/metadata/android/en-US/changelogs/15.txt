@@ -1,0 +1,2 @@
+• Improved Android 15+ device compatibility (16 KB memory page size support).
+• Updated camera/gesture dependencies for better stability.

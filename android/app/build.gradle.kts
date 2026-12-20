@@ -14,8 +14,8 @@ android {
         applicationId = "com.aartiq.aavija"
         minSdk = 26          // Android 8.0 — matches the plan
         targetSdk = 36
-        versionCode = 14
-        versionName = "1.2.7"
+        versionCode = 15
+        versionName = "1.2.8"
     }
 
     signingConfigs {
@@ -102,10 +102,10 @@ dependencies {
     // Phase 5: gesture detection. CameraX supplies frames; MediaPipe's
     // HandLandmarker turns each frame into 21 hand points, and HandGestureMachine
     // (pure Kotlin, JVM-tested) decides GRAB/RELEASE.
-    implementation("androidx.camera:camera-camera2:1.3.4")
-    implementation("androidx.camera:camera-lifecycle:1.3.4")
-    implementation("androidx.camera:camera-view:1.3.4")
-    implementation("com.google.mediapipe:tasks-vision:0.10.14")
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
+    implementation("com.google.mediapipe:tasks-vision:0.10.29")
 
     // JUnit for the protocol tests (TLS handshake, header parsing, checksum,
     // PIN lockout...). These run on the JVM, not the phone.
