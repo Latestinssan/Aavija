@@ -161,6 +161,7 @@ class ShareActivity : ComponentActivity() {
         onDeviceSelected: (List<PendingOutbox.PreparedFile>, ShareTargetDevice) -> Unit,
     ) {
         val colors = LocalAavijaColors.current
+        val context = this@ShareActivity
         val macs by runtime.macDiscovery.macs.collectAsState()
         val peers by runtime.peerDiscovery.peers.collectAsState()
         val adState by runtime.advertiser.state.collectAsState()
@@ -182,22 +183,23 @@ class ShareActivity : ComponentActivity() {
             val list = mutableListOf<ShareTargetDevice>()
             val seenNames = mutableSetOf<String>()
 
-            // 1. Online Desktops (Mac / Windows)
+            // 1. Online paired desktop (Mac / Windows)
             macs.forEach { mac ->
                 val paired = adState.pairedMacName?.equals(mac.name, ignoreCase = true) == true
+                if (!paired) return@forEach
                 list.add(
                     ShareTargetDevice(
                         id = mac.name,
                         name = mac.name,
                         kind = PendingOutbox.TargetKind.DESKTOP,
                         online = true,
-                        paired = paired,
+                        paired = true,
                     ),
                 )
                 seenNames.add(mac.name.lowercase())
             }
 
-            // 2. Paired Desktop if currently offline
+            // 2. Paired desktop if currently offline
             val pairedMac = adState.pairedMacName
             if (!pairedMac.isNullOrBlank() && pairedMac.lowercase() !in seenNames) {
                 val polling = runtime.advertiser.isMacRecentlyPolling()
@@ -213,24 +215,25 @@ class ShareActivity : ComponentActivity() {
                 seenNames.add(pairedMac.lowercase())
             }
 
-            // 3. Online Android Peers
+            // 3. Online paired Android peers
             val seenPeerIds = mutableSetOf<String>()
             val pairedPeers = runtime.peerConnector.getPairedPeers()
             peers.forEach { peer ->
-                val isPaired = pairedPeers.any { it.id == peer.id }
+                val paired = pairedPeers.any { it.id == peer.id }
+                if (!paired) return@forEach
                 list.add(
                     ShareTargetDevice(
                         id = peer.id,
                         name = peer.name,
                         kind = PendingOutbox.TargetKind.ANDROID_PEER,
                         online = true,
-                        paired = isPaired,
+                        paired = true,
                     ),
                 )
                 seenPeerIds.add(peer.id)
             }
 
-            // 4. Paired Android Peers currently offline
+            // 4. Paired Android peers currently offline
             pairedPeers.forEach { paired ->
                 if (paired.id !in seenPeerIds) {
                     list.add(
@@ -325,18 +328,45 @@ class ShareActivity : ComponentActivity() {
                         )
                         Spacer(Modifier.height(8.dp))
 
-                        if (devices.isEmpty()) {
-                            Box(
+                        val hasPairedDevice = devices.any { it.paired }
+                        if (!hasPairedDevice) {
+                            Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(vertical = 18.dp),
-                                contentAlignment = Alignment.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Text(
-                                    text = "Searching for devices on Wi-Fi…\nMake sure Aavija is open on your Mac, PC, or phone.",
+                                    text = "Pair a device first",
+                                    color = colors.textPrimary,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = "Aavija needs a paired Mac/PC or Android device before sharing from other apps. Open Aavija, pair once, then share again.",
                                     color = colors.textSecondary,
                                     fontSize = 13.sp,
                                 )
+                                if (devices.isNotEmpty()) {
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(
+                                        text = "Devices were found nearby, but this phone isn't paired with them yet.",
+                                        color = colors.textTertiary,
+                                        fontSize = 12.sp,
+                                    )
+                                }
+                                Spacer(Modifier.height(12.dp))
+                                TextButton(onClick = {
+                                    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+                                    if (launch != null) {
+                                        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                        context.startActivity(launch)
+                                    }
+                                    onDismiss()
+                                }) {
+                                    Text("Open Aavija to pair", color = colors.statusWarning)
+                                }
                             }
                         } else {
                             LazyColumn(

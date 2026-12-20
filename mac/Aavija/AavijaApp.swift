@@ -15,8 +15,9 @@ final class AavijaAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.servicesProvider = self
-        NSUpdateDynamicServices()
+        // Share is handled by the Share Extension / Open With / URL handler.
+        // Keep Services disabled to avoid duplicate "Send with Aavija" menu items.
+        NSApp.servicesProvider = nil
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {

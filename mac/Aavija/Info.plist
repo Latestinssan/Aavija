@@ -60,28 +60,5 @@
 	<string>Aavija finds and shares files with your devices on this Wi-Fi.</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>Aavija captures your screen when you grab with no file selected to share it.</string>
-	<key>NSServices</key>
-	<array>
-		<dict>
-			<key>NSMenuItem</key>
-			<dict>
-				<key>default</key>
-				<string>Send with Aavija</string>
-			</dict>
-			<key>NSMessage</key>
-			<string>sendFilesFromService</string>
-			<key>NSPortName</key>
-			<string>Aavija</string>
-			<key>NSSendFileTypes</key>
-			<array>
-				<string>public.item</string>
-			</array>
-			<key>NSSendTypes</key>
-			<array>
-				<string>NSFilenamesPboardType</string>
-				<string>public.file-url</string>
-			</array>
-		</dict>
-	</array>
 </dict>
 </plist>

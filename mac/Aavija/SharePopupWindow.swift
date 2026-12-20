@@ -51,10 +51,24 @@ final class SharePopupCoordinator {
         panel.titlebarAppearsTransparent = true
         panel.isFloatingPanel = true
         panel.level = .floating
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .moveToActiveSpace]
         panel.isMovableByWindowBackground = true
         panel.contentViewController = hosting
-        panel.center()
+
+        if let screen = NSScreen.main?.visibleFrame {
+            let size = panel.frame.size
+            let x = screen.midX - size.width / 2
+            let y = screen.midY - size.height / 2
+            let clamped = NSRect(
+                x: min(max(x, screen.minX), screen.maxX - size.width),
+                y: min(max(y, screen.minY), screen.maxY - size.height),
+                width: size.width,
+                height: size.height
+            )
+            panel.setFrame(clamped, display: false)
+        } else {
+            panel.center()
+        }
 
         NSApp.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)
@@ -88,7 +102,8 @@ private struct ShareDevicePickerView: View {
 
         for dev in browser.devices {
             let isPaired = pairedName?.caseInsensitiveCompare(dev.name) == .orderedSame
-            rows.append(TargetRow(id: dev.id, name: dev.name, online: true, paired: isPaired))
+            guard isPaired else { continue } // macOS outbox send currently requires an already-paired phone
+            rows.append(TargetRow(id: dev.id, name: dev.name, online: true, paired: true))
             seenNames.insert(dev.name.lowercased())
         }
 
@@ -134,13 +149,20 @@ private struct ShareDevicePickerView: View {
                 .foregroundStyle(.secondary)
 
             if targets.isEmpty {
-                VStack(spacing: 8) {
-                    ProgressView()
-                        .controlSize(.small)
-                    Text("Searching for devices on Wi-Fi…\nMake sure Aavija is open on your phone.")
+                VStack(spacing: 10) {
+                    Text("Pair a device first")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    Text("Aavija can send shared files only to a paired phone. Open Aavija on both devices and complete pairing once, then share again.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
+                    if !browser.devices.isEmpty {
+                        Text("A device was found nearby, but it isn't paired with this Mac yet.")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
                 }
                 .frame(maxWidth: .infinity, minHeight: 150)
             } else {
