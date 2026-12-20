@@ -1,0 +1,3 @@
+• Fixed sharing from other apps requiring a paired device first (no accidental unpaired sends).
+• Fixed macOS share menu showing duplicate Aavija entries.
+• Fixed macOS share popup positioning and clearer pairing guidance.
