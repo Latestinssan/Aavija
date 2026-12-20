@@ -29,6 +29,18 @@ third-party dependency. A future revision will replace this with the Windows
 Graphics Capture (WGC) API for hardware-accelerated and per-window capture,
 matching the macOS ScreenCaptureKit path.
 
+## Updating with WinGet
+
+Open Settings and choose **Check for updates** under **App updates**. The check accepts the Microsoft Store source agreement. When an update is found, **Install update** closes Aavija and opens a terminal for WinGet to complete the upgrade. The terminal displays any required agreements or errors.
+
+For a manual update, run
+
+```powershell
+winget upgrade --id 9PHCR9F31J06 --exact --source msstore
+```
+
+The check requires App Installer and a Store package that WinGet can identify. Use **Open Microsoft Store** if the installation is not recognized.
+
 ## Build
 ```powershell
 cd windows\AavijaWindows

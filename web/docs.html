@@ -133,13 +133,19 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj</pre>
         </details>
       </section>
 
+      <section id="windows-updates">
+        <h2>Windows updates</h2>
+        <p>In Aavija Settings, select Check for updates. WinGet checks the Microsoft Store package and offers an install action when an update is found. App Installer is required. The check accepts the Microsoft Store source agreement.</p>
+        <pre>winget upgrade --id 9PHCR9F31J06 --exact --source msstore</pre>
+        <p>Use Open Microsoft Store if WinGet cannot identify your installation.</p>
+      </section>
       <section id="security">
         <h2>Security</h2>
         <ul class="list-disc ml-6 space-y-1">
           <li>TLS 1.3 with self-signed certs and fingerprint pinning.</li>
           <li>Token auth before any file byte.</li>
           <li>Path traversal rejected; writes only under Downloads/GestureShare.</li>
-          <li>200 MB file cap.</li>
+          <li>Configurable file limit of 50 MB, 200 MB, 500 MB, 1 GB or Unlimited.</li>
           <li>No silent plaintext fallback.</li>
           <li>5 PIN attempts then 5-minute lockout.</li>
         </ul>
@@ -153,7 +159,7 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj</pre>
         <h2>Known Limitations</h2>
         <details>
           <summary>Mac ↔ Windows direct sharing</summary>
-          <p>Not available yet. Android works with Android, macOS and Windows; pair a phone with either desktop. Mac ↔ Windows support is planned.</p>
+          <p>Direct macOS and Windows pairing and encrypted transfers are supported.</p>
         </details>
         <details>
           <summary>Mac↔Mac direct sharing</summary>

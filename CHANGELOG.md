@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.9] - 2026-12-20
+
+### Added
+- Windows Settings now includes a WinGet update check and install action for the Microsoft Store edition of Aavija.
+- Open Microsoft Store directly from Settings as a fallback.
+- Added a Windows workflow to produce the x64 MSIX package for Store submission.
+
+### Changed
+- Bumped the Windows package and application version to 1.2.9.
+- Preserved the existing Microsoft Store package identity.
+
+
 ## [1.2.8] - 2026-12-20
 
 ### Fixed

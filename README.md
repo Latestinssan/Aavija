@@ -106,6 +106,16 @@ To sideload instead, download [`Aavija.apk`](https://github.com/Latestinssan/Aav
 
 For a manual install, download [`Aavija-windows.msix`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.exe). Requires Windows 10 version 2004 (build 19041) or later.
 
+In **Settings → App updates**, choose **Check for updates**. If WinGet finds an update for the Microsoft Store installation, choose **Install update**. Aavija closes and opens WinGet to complete the upgrade. The check requires Windows App Installer and accepts the Microsoft Store source agreement.
+
+You can also update from a terminal:
+
+```powershell
+winget upgrade --id 9PHCR9F31J06 --exact --source msstore
+```
+
+If WinGet cannot identify the installation, open the Microsoft Store listing from Settings and check for updates there.
+
 If this is your first time on Windows, see [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for notes on shortcuts, the system tray and firewall settings.
 
 ---
