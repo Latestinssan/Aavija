@@ -111,13 +111,11 @@ jobs:
             echo "Desktop analytics secret not configured; skipping."
             exit 0
           fi
-          cat > mac/Aavija/AnalyticsConfig.local.json <<JSON
-          {"firebaseAppId":"$FIREBASE_APP_ID","apiSecret":"$GA4_API_SECRET","debugMode":false}
-          JSON
+          printf '{"firebaseAppId":"%s","apiSecret":"%s","debugMode":false}\n' \
+            "$FIREBASE_APP_ID" "$GA4_API_SECRET" > mac/Aavija/AnalyticsConfig.local.json
           if [ -n "$GOOGLE_CLIENT_SECRET" ]; then
-            cat > mac/Aavija/AuthConfig.local.json <<JSON
-            {"firebaseApiKey":"$FIREBASE_API_KEY","googleClientId":"$GOOGLE_CLIENT_ID","googleClientSecret":"$GOOGLE_CLIENT_SECRET","redirectUri":"http://127.0.0.1:53683/callback/"}
-            JSON
+            printf '{"firebaseApiKey":"%s","googleClientId":"%s","googleClientSecret":"%s","redirectUri":"http://127.0.0.1:53683/callback/"}\n' \
+              "$FIREBASE_API_KEY" "$GOOGLE_CLIENT_ID" "$GOOGLE_CLIENT_SECRET" > mac/Aavija/AuthConfig.local.json
           fi
 
       - name: Install XcodeGen
@@ -259,9 +257,8 @@ jobs:
           fi
           printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > ios/Aavija/GoogleService-Info.plist
           if [ -n "$GA4_API_SECRET" ]; then
-            cat > ios/Aavija/AnalyticsConfig.local.json <<JSON
-            {"firebaseAppId":"$FIREBASE_APP_ID","apiSecret":"$GA4_API_SECRET","debugMode":false}
-            JSON
+            printf '{"firebaseAppId":"%s","apiSecret":"%s","debugMode":false}\n' \
+              "$FIREBASE_APP_ID" "$GA4_API_SECRET" > ios/Aavija/AnalyticsConfig.local.json
           fi
 
       - name: Install XcodeGen
