@@ -36,6 +36,22 @@ Project: **aavija** (same as Android). The Apple app is registered as
 Secrets used by `.github/workflows/release.yml`:
 `GOOGLE_SERVICE_INFO_PLIST`, `AAVIJA_FIREBASE_APP_ID`, `AAVIJA_GA4_API_SECRET`.
 
+## Share Extension
+
+`ios/AavijaShareExtension` appears in the iOS share sheet for files, images and
+movies. It copies up to five items into the App Group container
+(`group.com.aartiq.aavija/ShareInbox`) and records their names in the shared
+`UserDefaults`. When the app becomes active, `SharedInbox.drain()` stages them;
+GRAB then RELEASE sends the staged file.
+
+Both targets declare the App Group entitlement
+(`ios/Aavija/Aavija.entitlements`,
+`ios/AavijaShareExtension/AavijaShareExtension.entitlements`). **App Groups
+require a provisioning profile that includes the capability.** AltStore can
+only add entitlements its signing profile supports; with a free Apple ID the
+App Group may not be granted, in which case the extension shows a clear
+"shared container unavailable" message and the rest of the app still works.
+
 ## Cross-platform sharing
 
 The app discovers `_gestureshare._tcp` (Android), `_aavija-mac._tcp` (macOS) and

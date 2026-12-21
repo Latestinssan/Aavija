@@ -27,12 +27,40 @@
 		A5FBBC2970EB2D2DF6AEE7DE /* PlatformGlue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47FA70DD0F9DB961A7BFB9F7 /* PlatformGlue.swift */; };
 		AB0C2AD5C89A51206FAABB26 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BF1D56EC44FF8056D074DDC8 /* GoogleService-Info.plist */; };
 		B06DC0BB31021A424BC320E3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4028B3C9A074FFF43D8821 /* OnboardingView.swift */; };
+		B5C4EFDDA7F60D1FA0948053 /* AavijaShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 422BA168C36400A1190AE9D3 /* AavijaShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BDD05C5E1D6EEBE607A59881 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D0FFB8AB362DFE6378A0AE41 /* FirebaseFirestore */; };
 		BF16F66CDD3F0FF9AC362C68 /* IOSBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFE09D6FACEBF2059C9B50D /* IOSBrowser.swift */; };
+		C855E71BFF1B4BE49C1903AD /* AnalyticsConfig.local.json in Resources */ = {isa = PBXBuildFile; fileRef = D011554BC4F232600C6DCC85 /* AnalyticsConfig.local.json */; };
+		CDC505E17E331911BD4AD0A8 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89701827152CA8C1DA0C619 /* SharedInbox.swift */; };
 		D5085CA6C12FFA1DA1383A86 /* FileReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2889198AC2FCBD436947F3 /* FileReceiver.swift */; };
 		D52A2B9BFE21CBBB2F75CF46 /* IOSFirebaseAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEF0092C810B4F1FD823D3F /* IOSFirebaseAccount.swift */; };
+		E0922DBBB41FECF963B2B9B2 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581279A44CE878F506B94BEA /* ShareViewController.swift */; };
 		E5177C5A8A8BD8A025CC6324 /* IOSConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E9A434EC4846DB4653B2ED /* IOSConnector.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		67969507984D01A52C76E68D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 723E26DB92C313E7148D93C4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2807E27BC8CEDCB4BD4B8621;
+			remoteInfo = AavijaShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3B0E5E541514208A8A1454DA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B5C4EFDDA7F60D1FA0948053 /* AavijaShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		01B2FE6256B11C3CE6C98016 /* MacListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacListener.swift; sourceTree = "<group>"; };
@@ -43,8 +71,12 @@
 		1A2889198AC2FCBD436947F3 /* FileReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReceiver.swift; sourceTree = "<group>"; };
 		235EB9FA478C17E752115E00 /* Browser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
 		29061FDC34251A65A31C1FC3 /* Aavija.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Aavija.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		37CAB3D617F73849BFA2D8FA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3A4B577E7B49D2AFDC42284A /* Aavija.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aavija.entitlements; sourceTree = "<group>"; };
 		3B868953B4FE162F13A8A338 /* IOSSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSSettingsStore.swift; sourceTree = "<group>"; };
+		422BA168C36400A1190AE9D3 /* AavijaShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = AavijaShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		47FA70DD0F9DB961A7BFB9F7 /* PlatformGlue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformGlue.swift; sourceTree = "<group>"; };
+		581279A44CE878F506B94BEA /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		5B4028B3C9A074FFF43D8821 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		64D6F6DC2D13B9B19C678FC1 /* AccountCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountCard.swift; sourceTree = "<group>"; };
 		6DEF0092C810B4F1FD823D3F /* IOSFirebaseAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSFirebaseAccount.swift; sourceTree = "<group>"; };
@@ -55,10 +87,13 @@
 		AE32AF4917AD283CD16E256A /* DesktopAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopAnalytics.swift; sourceTree = "<group>"; };
 		B9C3616CB73C21881B0834AE /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
 		BF1D56EC44FF8056D074DDC8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		D011554BC4F232600C6DCC85 /* AnalyticsConfig.local.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = AnalyticsConfig.local.json; sourceTree = "<group>"; };
 		D29F60C912803591C373F517 /* MacAdvertiser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAdvertiser.swift; sourceTree = "<group>"; };
+		E37695ED3DCDEC7BB6C67D45 /* AavijaShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AavijaShareExtension.entitlements; sourceTree = "<group>"; };
 		E76C123376191F23E467A071 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E8BA601B590E685579C6E70F /* AavijaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaApp.swift; sourceTree = "<group>"; };
 		F19B613060D06A0BF70AE542 /* IOSHandCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSHandCamera.swift; sourceTree = "<group>"; };
+		F89701827152CA8C1DA0C619 /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,10 +110,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		38551AABF905DFF30A0CFF9B /* AavijaShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				E37695ED3DCDEC7BB6C67D45 /* AavijaShareExtension.entitlements */,
+				37CAB3D617F73849BFA2D8FA /* Info.plist */,
+				581279A44CE878F506B94BEA /* ShareViewController.swift */,
+			);
+			path = AavijaShareExtension;
+			sourceTree = "<group>";
+		};
 		69D21111570C93F4DF006076 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				29061FDC34251A65A31C1FC3 /* Aavija.app */,
+				422BA168C36400A1190AE9D3 /* AavijaShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -88,6 +134,7 @@
 			children = (
 				EE8577682FEFB7956FC310B0 /* Aavija */,
 				CF9CFC4FEE50031ADD8C6BDB /* Aavija */,
+				38551AABF905DFF30A0CFF9B /* AavijaShareExtension */,
 				69D21111570C93F4DF006076 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -113,8 +160,10 @@
 		EE8577682FEFB7956FC310B0 /* Aavija */ = {
 			isa = PBXGroup;
 			children = (
+				3A4B577E7B49D2AFDC42284A /* Aavija.entitlements */,
 				E8BA601B590E685579C6E70F /* AavijaApp.swift */,
 				64D6F6DC2D13B9B19C678FC1 /* AccountCard.swift */,
+				D011554BC4F232600C6DCC85 /* AnalyticsConfig.local.json */,
 				BF1D56EC44FF8056D074DDC8 /* GoogleService-Info.plist */,
 				E76C123376191F23E467A071 /* Info.plist */,
 				AAFE09D6FACEBF2059C9B50D /* IOSBrowser.swift */,
@@ -126,6 +175,7 @@
 				5B4028B3C9A074FFF43D8821 /* OnboardingView.swift */,
 				47FA70DD0F9DB961A7BFB9F7 /* PlatformGlue.swift */,
 				0912A03820DE9B43A3F7E5B8 /* RootView.swift */,
+				F89701827152CA8C1DA0C619 /* SharedInbox.swift */,
 			);
 			path = Aavija;
 			sourceTree = "<group>";
@@ -133,6 +183,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2807E27BC8CEDCB4BD4B8621 /* AavijaShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3A293A6481387627290E8243 /* Build configuration list for PBXNativeTarget "AavijaShareExtension" */;
+			buildPhases = (
+				8A29083D463CE7B39C5E849E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AavijaShareExtension;
+			packageProductDependencies = (
+			);
+			productName = AavijaShareExtension;
+			productReference = 422BA168C36400A1190AE9D3 /* AavijaShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		D3CB28861C51BD3A2FBAE684 /* Aavija */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1BE73CE0CFB802F0E6A15494 /* Build configuration list for PBXNativeTarget "Aavija" */;
@@ -140,10 +207,12 @@
 				6C1F1A1BE1D76691B8DF5611 /* Sources */,
 				790F22B8C9200CA094DB4A36 /* Resources */,
 				ED2C63B2D2034DE252755F42 /* Frameworks */,
+				3B0E5E541514208A8A1454DA /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C384498D15C9623DC3518A7C /* PBXTargetDependency */,
 			);
 			name = Aavija;
 			packageProductDependencies = (
@@ -184,6 +253,7 @@
 			projectRoot = "";
 			targets = (
 				D3CB28861C51BD3A2FBAE684 /* Aavija */,
+				2807E27BC8CEDCB4BD4B8621 /* AavijaShareExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -193,6 +263,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C855E71BFF1B4BE49C1903AD /* AnalyticsConfig.local.json in Resources */,
 				AB0C2AD5C89A51206FAABB26 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -223,12 +294,29 @@
 				9029096781E0A0D82F11348A /* Pairing.swift in Sources */,
 				A5FBBC2970EB2D2DF6AEE7DE /* PlatformGlue.swift in Sources */,
 				4311F346369DBD2853F14AA4 /* RootView.swift in Sources */,
+				CDC505E17E331911BD4AD0A8 /* SharedInbox.swift in Sources */,
 				61872E5925FD71A8B2137117 /* TlsIdentity.swift in Sources */,
 				77878FC60947FDA5F541BDF5 /* TransferHistoryStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8A29083D463CE7B39C5E849E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0922DBBB41FECF963B2B9B2 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C384498D15C9623DC3518A7C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2807E27BC8CEDCB4BD4B8621 /* AavijaShareExtension */;
+			targetProxy = 67969507984D01A52C76E68D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0215A834C0DAC18F8596C417 /* Release */ = {
@@ -360,6 +448,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = Aavija/Aavija.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Aavija/Info.plist;
@@ -374,12 +463,57 @@
 			};
 			name = Debug;
 		};
+		29251D3561B1587D4A007C05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = AavijaShareExtension/AavijaShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AavijaShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.ios.share;
+				PRODUCT_NAME = AavijaShareExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		956A4ED5A98530F995F843E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = AavijaShareExtension/AavijaShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AavijaShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.ios.share;
+				PRODUCT_NAME = AavijaShareExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		E3D6C993341E59C603EA06F4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = Aavija/Aavija.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Aavija/Info.plist;
@@ -402,6 +536,15 @@
 			buildConfigurations = (
 				207B1576073C32AC5D1A5F92 /* Debug */,
 				E3D6C993341E59C603EA06F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3A293A6481387627290E8243 /* Build configuration list for PBXNativeTarget "AavijaShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29251D3561B1587D4A007C05 /* Debug */,
+				956A4ED5A98530F995F843E0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

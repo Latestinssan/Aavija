@@ -28,6 +28,8 @@ targets:
         product: FirebaseAuth
       - package: Firebase
         product: FirebaseFirestore
+      - target: AavijaShareExtension
+        embed: true
     sources:
       - path: Aavija
       # Portable core shared with the macOS app. These files use only
@@ -49,6 +51,24 @@ targets:
         GENERATE_INFOPLIST_FILE: "NO"
         INFOPLIST_FILE: Aavija/Info.plist
         TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS: Aavija/Aavija.entitlements
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+
+  AavijaShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: AavijaShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aartiq.aavija.ios.share
+        PRODUCT_NAME: AavijaShareExtension
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: AavijaShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: AavijaShareExtension/AavijaShareExtension.entitlements
+        SKIP_INSTALL: "YES"
         CODE_SIGN_IDENTITY: ""
         CODE_SIGNING_REQUIRED: "NO"
         CODE_SIGNING_ALLOWED: "NO"

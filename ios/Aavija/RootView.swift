@@ -15,6 +15,8 @@ struct RootView: View {
     @State private var showPinPrompt = false
     @State private var showFilePicker = false
     @State private var stagedFile: URL?
+    @State private var shareQueue: [URL] = []
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -79,9 +81,29 @@ struct RootView: View {
                   let device = browser.devices.first(where: { $0.id == connector.pairedDeviceId })
             else { return }
             connector.send(fileURL: file, to: device)
-            stagedFile = nil
+            stagedFile = shareQueue.first
+            if !shareQueue.isEmpty { shareQueue.removeFirst() }
+        }
+        .onAppear { importSharedFiles() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { importSharedFiles() }
         }
         .onDisappear { camera.stop() }
+    }
+
+    /// Files handed over by the Share Extension become staged send items.
+    private func importSharedFiles() {
+        let urls = SharedInbox.drain()
+        guard !urls.isEmpty else { return }
+        if stagedFile == nil {
+            stagedFile = urls.first
+            shareQueue.append(contentsOf: urls.dropFirst())
+        } else {
+            shareQueue.append(contentsOf: urls)
+        }
+        connector.setStatus(
+            "\(urls.count) shared file\(urls.count == 1 ? "" : "s") ready. GRAB ✊ then RELEASE 🖐 to send."
+        )
     }
 
     private var header: some View {
