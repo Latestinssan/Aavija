@@ -211,6 +211,14 @@ final class MacListener: ObservableObject {
     }
 
     private func receiveFileBody(filename: String, size: Int, sha256: String, on conn: NWConnection) {
+        // Category comes from the extension only; the filename never leaves the app.
+        let analyticsToken = DesktopAnalytics.shared.transferStarted(
+            direction: "received",
+            sourcePlatform: "android",
+            destinationPlatform: "macos",
+            fileCategory: DesktopAnalytics.fileCategory(extensionName: (filename as NSString).pathExtension),
+            sizeBytes: Int64(size)
+        )
         let box = BufferBox()
         func recvMore() {
             conn.receive(minimumIncompleteLength: 1, maximumLength: 65536) { [weak self] data, _, isComplete, error in
@@ -228,6 +236,8 @@ final class MacListener: ObservableObject {
                         )
                         switch res {
                         case .ok(let path):
+                            // Authoritative success: hash verified and write committed.
+                            DesktopAnalytics.shared.transferSucceeded(analyticsToken, confirmation: "receiver_commit")
                             AavijaSound.shared.transferComplete()
                             AavijaNotifications.shared.notifyFileReceived(filename: filename, path: path)
                             TransferHistoryStore.shared.add(
@@ -241,6 +251,7 @@ final class MacListener: ObservableObject {
                             self.lastStatus = "Received \(filename) ✓"
                             self.sendJSON(["type": "received"], on: conn) { _ in conn.cancel() }
                         case .failed(let reason):
+                            DesktopAnalytics.shared.transferFailed(analyticsToken)
                             self.sendJSON(["type": "failed", "reason": reason], on: conn) { _ in conn.cancel() }
                         }
                         return

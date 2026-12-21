@@ -121,13 +121,14 @@ import kotlin.math.sin
 /**
  * Aavija's cinematic first launch.
  *
- * Six full-screen scenes, in the order the product guide requires:
+ * Seven full-screen scenes, in the order the product guide requires:
  *   1. Come here.                 (logo, Begin)
  *   2. Your camera sees the gesture. (Allow camera)
  *   3. Close your hand to grab.   (real camera practice)
  *   4. Open it to catch.          (fist → open within ten seconds)
- *   5. Find your device.          (real PIN pairing, or Pair later)
- *   6. You're ready.              (logo, Open the app)
+ *   5. Sign in with Google.       (optional, skipped freely)
+ *   6. Find your device.          (real PIN pairing, or Pair later)
+ *   7. You're ready.              (logo, Open the app)
  *
  * The practice scenes share the app's existing MediaPipe pipeline through
  * [GestureCameraController.setPracticeMode], which exposes only settled hand
@@ -140,6 +141,8 @@ fun FirstLaunchOnboarding(
     macDiscovery: MacDiscovery,
     onComplete: () -> Unit,
     modifier: Modifier = Modifier,
+    authManager: AavijaAuthManager? = null,
+    onSignInGoogle: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val pad = 24.dp
@@ -382,7 +385,7 @@ fun FirstLaunchOnboarding(
             palm = displayPalm,
             held = lightHeld,
             burst = burst,
-            quiet = scene == 1 || scene == 4,
+            quiet = scene == 1 || scene == 4 || scene == 5,
             holdProgress = practiceState.holdProgress,
             reduceMotion = reduceMotion,
             modifier = Modifier.fillMaxSize(),
@@ -396,7 +399,7 @@ fun FirstLaunchOnboarding(
         ) {
             OnboardingTopBar(
                 scene = scene,
-                totalScenes = 6,
+                totalScenes = 7,
                 soundOn = soundOn,
                 onToggleSound = {
                     soundOn = !soundOn
@@ -459,7 +462,13 @@ fun FirstLaunchOnboarding(
                             ice = ice,
                             mist = mist,
                         )
-                        4 -> PairingScene(
+                        4 -> GoogleSignInScene(
+                            authManager = authManager,
+                            onSignIn = onSignInGoogle,
+                            ice = ice,
+                            mist = mist,
+                        )
+                        5 -> PairingScene(
                             advertiser = advertiser,
                             macs = macs,
                             state = adState,
@@ -468,14 +477,14 @@ fun FirstLaunchOnboarding(
                             ice = ice,
                             mist = mist,
                         )
-                        5 -> LogoScene(reduceMotion = reduceMotion)
+                        6 -> LogoScene(reduceMotion = reduceMotion)
                     }
                 }
             }
 
             OnboardingCaption(
                 scene = scene,
-                succeeded = if (scene == 4) adState.isPaired || adState.pairedMacName != null else sceneSucceeded,
+                succeeded = if (scene == 5) adState.isPaired || adState.pairedMacName != null else sceneSucceeded,
                 timedOut = practiceState.timedOut,
                 reduceMotion = reduceMotion,
                 cyan = cyan,
@@ -493,8 +502,10 @@ fun FirstLaunchOnboarding(
                             sceneSucceeded -> scene = 4
                             !cameraGranted && hasCamera -> requestCamera()
                         }
+                        // Sign-in is optional: Continue always advances.
                         4 -> scene = 5
-                        5 -> complete()
+                        5 -> scene = 6
+                        6 -> complete()
                     }
                 },
                 primaryLabel = primaryLabel(scene, sceneSucceeded, adState, cameraGranted),
@@ -524,7 +535,8 @@ private fun primaryLabel(
         !cameraGranted -> "Allow camera"
         else -> "Open your palm"
     }
-    4 -> if (state.isPaired || state.pairedMacName != null) "Continue" else "Pair later"
+    4 -> "Continue"
+    5 -> if (state.isPaired || state.pairedMacName != null) "Continue" else "Pair later"
     else -> "Open the app"
 }
 
@@ -905,7 +917,8 @@ private fun OnboardingCaption(
         1 -> "Your camera sees the gesture."
         2 -> if (succeeded) "જતું છે" else "Close your hand to grab."
         3 -> if (succeeded) "આવતું છે" else "Open it to catch."
-        4 -> "Find your device."
+        4 -> "Sign in with Google."
+        5 -> "Find your device."
         else -> "You're ready."
     }
     val subtitle = when (scene) {
@@ -913,7 +926,8 @@ private fun OnboardingCaption(
         1 -> "It runs only while you practise. No frames are recorded or sent."
         2 -> if (succeeded) "Got it. You're holding the file." else "Try it now. Close your fist in front of the camera."
         3 -> if (succeeded) "It's arriving. That's the whole trick." else "Close your fist, then open your palm. You have ten seconds."
-        4 -> if (succeeded) "Paired. You can find this device again in Settings." else "Open Aavija on your Mac or PC on the same Wi-Fi, then type the PIN it shows."
+        4 -> "Optional. It only links your account for optional cloud features. Pairing and local Wi-Fi transfers never need it."
+        5 -> if (succeeded) "Paired. You can find this device again in Settings." else "Open Aavija on your Mac or PC on the same Wi-Fi, then type the PIN it shows."
         else -> "No cloud. No cables. Just your hand."
     }
     val showTouchOnButton = false
@@ -963,6 +977,77 @@ private fun OnboardingCaption(
                 fontWeight = FontWeight.Bold,
             )
         }
+    }
+}
+
+/**
+ * Optional account step. It never blocks: the primary button always advances,
+ * and local pairing/transfers work whether or not the user signs in.
+ */
+@Composable
+private fun GoogleSignInScene(
+    authManager: AavijaAuthManager?,
+    onSignIn: (() -> Unit)?,
+    ice: Color,
+    mist: Color,
+) {
+    val user = authManager?.user?.collectAsState()?.value
+    val status = authManager?.statusMessage?.collectAsState()?.value
+    val loading = authManager?.isLoading?.collectAsState()?.value ?: false
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = Color.White,
+            modifier = Modifier.size(76.dp),
+        ) {
+            Box(modifier = Modifier.padding(18.dp), contentAlignment = Alignment.Center) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_google_logo),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit,
+                )
+            }
+        }
+
+        if (user != null) {
+            Text(
+                text = user.email?.let { "Signed in as $it" } ?: user.displayName ?: "Signed in",
+                color = ice,
+                fontSize = 15.sp,
+                textAlign = TextAlign.Center,
+            )
+        } else {
+            Button(
+                onClick = { onSignIn?.invoke() },
+                enabled = onSignIn != null && !loading,
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ice.copy(alpha = 0.9f),
+                    contentColor = Color(0xFF04101C),
+                ),
+            ) {
+                Text(
+                    text = if (loading) "Signing in…" else "Sign in with Google",
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        }
+
+        if (!status.isNullOrBlank()) {
+            Text(text = status, color = mist, fontSize = 12.sp, textAlign = TextAlign.Center)
+        }
+
+        Text(
+            text = "Optional. Sign-in identity is never sent to analytics.",
+            color = mist,
+            fontSize = 12.sp,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

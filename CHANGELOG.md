@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.3.0] - 2026-12-21
+
+### Added
+- Native iOS app (SwiftUI) with an interactive setup guide, real camera GRAB/RELEASE practice, peer discovery for Android/macOS/Windows, PIN pairing, secure TLS file sending and an AltStore source.
+- iOS file receiving from Android and Windows, using a per-install PKCS#12 TLS identity (certificate + shrouded key + MAC) imported with `SecPKCS12Import`.
+- iOS Firebase backend: Email/Password authentication and a Firestore profile document, with owner-only security rules.
+- Optional usage analytics on Android, macOS, Windows and iOS: app opens (once per process), foreground-only session length, and transfer started/success/failed/cancelled events with coarse size, duration, file-category and platform buckets. No file names, contents, paths, contacts, account data or location are collected.
+- An in-app "Usage Analytics" toggle in Settings on every platform, and consent-first collection (off until the saved setting is applied).
+- Offline analytics queues: Firebase's local queue on Android, a bounded retry queue on macOS/Windows that removes events only after a successful upload.
+- Optional "Sign in with Google" step before pairing in the setup guides. Desktop sign-in uses the system browser and Firebase Auth REST; skipping it never blocks pairing or local transfers.
+- Expanded public stats: per-platform downloads, app opens, screen time and files shared by platform, shown when the downloads card is clicked.
+
+### Changed
+- Privacy policy, README and analytics documentation now state exactly what is collected and why, with instructions to opt out.
+- Download totals now use an explicitly approximate baseline for installs that predate analytics.
+- Version bumped to 1.3.0 across Android, macOS and Windows.
+
+## [1.2.9] - 2026-12-20
+
+### Added
+- Windows Settings now includes a WinGet update check and install action for the Microsoft Store edition of Aavija.
+- Open Microsoft Store directly from Settings as a fallback.
+- Added a Windows workflow to produce the x64 MSIX package for Store submission.
+
+### Changed
+- Bumped the Windows package and application version to 1.2.9.
+- Preserved the existing Microsoft Store package identity.
+
+
 ## [1.2.8] - 2026-12-20
 
 ### Fixed

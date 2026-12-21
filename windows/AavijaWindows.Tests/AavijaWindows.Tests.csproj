@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\AavijaWindows\Core\Protocol.cs" Link="Core\Protocol.cs" />
+    <Compile Include="..\AavijaWindows\Core\PairingCrypto.cs" Link="Core\PairingCrypto.cs" />
+    <Compile Include="..\AavijaWindows\Core\PairingStore.cs" Link="Core\PairingStore.cs" />
+    <Compile Include="..\AavijaWindows\Core\GestureMatcher.cs" Link="Core\GestureMatcher.cs" />
+    <Compile Include="..\AavijaWindows\Core\GestureReporter.cs" Link="Core\GestureReporter.cs" />
+    <Compile Include="..\AavijaWindows\Core\HandGesture.cs" Link="Core\HandGesture.cs" />
+    <Compile Include="..\AavijaWindows\Core\AppSettingsStore.cs" Link="Core\AppSettingsStore.cs" />
+    <Compile Include="..\AavijaWindows\Core\TransferHistoryStore.cs" Link="Core\TransferHistoryStore.cs" />
+    <Compile Include="..\AavijaWindows\Core\DesktopAdvertiser.cs" Link="Core\DesktopAdvertiser.cs" />
+  </ItemGroup>
+</Project>

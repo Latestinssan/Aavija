@@ -95,6 +95,31 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # Desktop analytics/sign-in configs are generated from repository
+      # secrets at build time and are never committed. They contain
+      # client-side identifiers only (GA4 Measurement Protocol secret and an
+      # installed-app OAuth client), which Google treats as non-confidential.
+      - name: Write desktop analytics config
+        env:
+          FIREBASE_APP_ID: ${{ secrets.AAVIJA_FIREBASE_APP_ID }}
+          GA4_API_SECRET: ${{ secrets.AAVIJA_GA4_API_SECRET }}
+          FIREBASE_API_KEY: ${{ secrets.AAVIJA_FIREBASE_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.AAVIJA_GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.AAVIJA_GOOGLE_CLIENT_SECRET }}
+        run: |
+          if [ -z "$GA4_API_SECRET" ]; then
+            echo "Desktop analytics secret not configured; skipping."
+            exit 0
+          fi
+          cat > mac/Aavija/AnalyticsConfig.local.json <<JSON
+          {"firebaseAppId":"$FIREBASE_APP_ID","apiSecret":"$GA4_API_SECRET","debugMode":false}
+          JSON
+          if [ -n "$GOOGLE_CLIENT_SECRET" ]; then
+            cat > mac/Aavija/AuthConfig.local.json <<JSON
+            {"firebaseApiKey":"$FIREBASE_API_KEY","googleClientId":"$GOOGLE_CLIENT_ID","googleClientSecret":"$GOOGLE_CLIENT_SECRET","redirectUri":"http://127.0.0.1:53683/callback/"}
+            JSON
+          fi
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
@@ -166,6 +191,26 @@ jobs:
             -p:PublishSingleFile=true `
             -o artifacts/windows-exe
 
+      - name: Write desktop analytics config
+        shell: pwsh
+        env:
+          FIREBASE_APP_ID: ${{ secrets.AAVIJA_FIREBASE_APP_ID }}
+          GA4_API_SECRET: ${{ secrets.AAVIJA_GA4_API_SECRET }}
+          FIREBASE_API_KEY: ${{ secrets.AAVIJA_FIREBASE_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.AAVIJA_GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.AAVIJA_GOOGLE_CLIENT_SECRET }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:GA4_API_SECRET)) {
+            Write-Host "Desktop analytics secret not configured; skipping."
+            exit 0
+          }
+          $analytics = @{ firebaseAppId = $env:FIREBASE_APP_ID; apiSecret = $env:GA4_API_SECRET; debugMode = $false } | ConvertTo-Json
+          Set-Content -Path "artifacts/windows-exe/AnalyticsConfig.local.json" -Value $analytics -Encoding utf8
+          if (-not [string]::IsNullOrEmpty($env:GOOGLE_CLIENT_SECRET)) {
+            $auth = @{ firebaseApiKey = $env:FIREBASE_API_KEY; googleClientId = $env:GOOGLE_CLIENT_ID; googleClientSecret = $env:GOOGLE_CLIENT_SECRET; redirectUri = "http://127.0.0.1:53682/callback/" } | ConvertTo-Json
+            Set-Content -Path "artifacts/windows-exe/AuthConfig.local.json" -Value $auth -Encoding utf8
+          }
+
       - name: Prepare MSIX
         shell: pwsh
         run: |
@@ -195,9 +240,67 @@ jobs:
             artifacts/windows-exe/Aavija.exe
             artifacts/Aavija-windows.msix
 
+  build-ios:
+    name: Build iOS IPA (AltStore)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Write Firebase configuration
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+          FIREBASE_APP_ID: ${{ secrets.AAVIJA_FIREBASE_APP_ID }}
+          GA4_API_SECRET: ${{ secrets.AAVIJA_GA4_API_SECRET }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "GOOGLE_SERVICE_INFO_PLIST secret is not configured." >&2
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > ios/Aavija/GoogleService-Info.plist
+          if [ -n "$GA4_API_SECRET" ]; then
+            cat > ios/Aavija/AnalyticsConfig.local.json <<JSON
+            {"firebaseAppId":"$FIREBASE_APP_ID","apiSecret":"$GA4_API_SECRET","debugMode":false}
+            JSON
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build iOS App
+        run: |
+          cd ios
+          xcodegen generate
+          xcodebuild -project AavijaIOS.xcodeproj \
+                     -scheme Aavija \
+                     -configuration Release \
+                     -sdk iphoneos \
+                     -destination 'generic/platform=iOS' \
+                     build \
+                     CODE_SIGN_IDENTITY="" \
+                     CODE_SIGNING_REQUIRED=NO \
+                     CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p artifacts/Payload
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path '*Release-iphoneos/Aavija.app' -maxdepth 9 | head -n 1)
+          echo "Found app at: $APP"
+          cp -R "$APP" artifacts/Payload/
+          cd artifacts
+          zip -qry Aavija-iOS.ipa Payload
+          rm -rf Payload
+          ls -lh Aavija-iOS.ipa
+
+      - name: Upload iOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aavija-ios
+          path: artifacts/Aavija-iOS.ipa
+
   publish-release:
     name: Publish GitHub Release
-    needs: [build-android, build-macos, build-windows]
+    needs: [build-android, build-macos, build-windows, build-ios]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -217,7 +320,7 @@ jobs:
       - name: Generate SHA-256 Checksums
         run: |
           cd dist
-          ASSETS="Aavija.apk Aavija-macOS.dmg Aavija-macOS.app.zip Aavija.exe Aavija-windows.msix"
+          ASSETS="Aavija.apk Aavija-macOS.dmg Aavija-macOS.app.zip Aavija.exe Aavija-windows.msix Aavija-iOS.ipa"
           PRESENT=""
           for f in $ASSETS; do
             if [ -f "$f" ]; then
@@ -262,7 +365,7 @@ jobs:
           body: |
             ### Aavija ${{ steps.tag.outputs.RELEASE_TAG }} — Local Wi-Fi File & Gesture Sharing
 
-            Private, encrypted peer-to-peer file sharing across Android, macOS, and Windows over local Wi-Fi — no cloud uploads and no account required.
+            Private, encrypted peer-to-peer file sharing across iPhone, Android, macOS, and Windows over local Wi-Fi — no cloud uploads and no account required for transfers.
 
             #### What's Changed
 
@@ -277,6 +380,7 @@ jobs:
             | macOS (DMG / ZIP) | [`Aavija-macOS.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.dmg) · [`Aavija-macOS.app.zip`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-macOS.app.zip) |
             | Microsoft Store | https://apps.microsoft.com/detail/9PHCR9F31J06 |
             | Windows (MSIX / EXE) | [`Aavija-windows.msix`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija-windows.msix) · [`Aavija.exe`](https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.RELEASE_TAG }}/Aavija.exe) |
+            | iOS (AltStore source) | https://aavija.ponsrischool.in/ios/altstore-source.json |
 
             **macOS CLI Installer**
 
@@ -292,6 +396,7 @@ jobs:
 
             - Android <-> Android, Android <-> macOS, Android <-> Windows
             - macOS <-> Windows (direct TLS pairing and encrypted transfer)
+            - iOS -> Android, iOS -> macOS, iOS -> Windows (iOS sending; receiving on iOS is not available yet)
 
             #### Release Notes
 
@@ -304,6 +409,7 @@ jobs:
             dist/Aavija-macOS.app.zip
             dist/Aavija.exe
             dist/Aavija-windows.msix
+            dist/Aavija-iOS.ipa
             dist/*.sha256
             dist/SHA256SUMS.txt
           draft: false

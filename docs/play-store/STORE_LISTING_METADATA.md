@@ -67,7 +67,7 @@ REQUIREMENTS
 | **App Icon** | `512 × 512 px` PNG, max 1024 KB | **Generated:** `fastlane/metadata/android/en-US/images/icon.png` |
 | **Feature Graphic** | `1024 × 500 px` PNG/JPEG, max 15 MB | **Generated:** `fastlane/metadata/android/en-US/images/featureGraphic.png` |
 | **Phone Screenshots** | Min 2, max 8 screenshots (`16:9` or `9:16`, `320–3840 px`) | **Action Required:** Capture 4–6 device screenshots (Home/Radar, PIN Pairing, Gesture Mode, Photo Viewer, Searchable Settings). |
-| **Promo Video** | Optional YouTube URL | `https://youtu.be/MzRZ1XpqWqM` |
+| **Promo Video** | Optional YouTube URL | `https://youtu.be/nfew-YIIiWk` |
 
 ---
 

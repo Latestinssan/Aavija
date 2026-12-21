@@ -162,6 +162,14 @@ class BonjourAdvertiser(private val context: Context) {
     val typedPin: StateFlow<String> = _typedPin.asStateFlow()
 
     /**
+     * Local, never-on-the-wire id for the staged outgoing file. It lets a user
+     * cancellation be deduplicated against the later transfer lifecycle without
+     * putting a filename or path into analytics.
+     */
+    @Volatile
+    private var stagedTransferId: String? = null
+
+    /**
      * Is the user's Submit press still "live"? Verification only happens while
      * this is true, which is what makes "one Submit = one PIN attempt".
      *
@@ -477,6 +485,7 @@ class BonjourAdvertiser(private val context: Context) {
         // one queue, and the newest choice wins.
         outgoingQueue.discardScreenshots()
         outgoingQueue.enqueue(OutgoingFile(uri, name, size, sha256Hex))
+        stagedTransferId = AavijaAnalytics.newLocalTransferId()
         _state.value = _state.value.copy(
             transferFailed = false,
             isStagedFileGrabbed = false,
@@ -497,6 +506,18 @@ class BonjourAdvertiser(private val context: Context) {
     /** Clear any staged outgoing file. */
     fun discardOutgoingFile() {
         if (_state.value.isSending) return
+        val staged = outgoingQueue.peek()
+        if (staged != null) {
+            AavijaAnalytics.transferCancelled(
+                transferId = stagedTransferId ?: AavijaAnalytics.newLocalTransferId(),
+                direction = "sent",
+                sourcePlatform = AnalyticsModel.PLATFORM_ANDROID,
+                destinationPlatform = "desktop",
+                fileCategory = AnalyticsModel.fileCategoryFromExtension(staged.name),
+                sizeBytes = staged.size,
+            )
+        }
+        stagedTransferId = null
         outgoingQueue.clear()
         _state.value = _state.value.copy(
             transferStatus = null,
@@ -985,6 +1006,13 @@ class BonjourAdvertiser(private val context: Context) {
         when (val parsed = FileTransfer.parseHeader(headerLine)) {
             is FileTransfer.HeaderResult.Bad -> {
                 Log.w(TAG, "Refused file: ${parsed.reason}")
+                AavijaAnalytics.transferFailedStandalone(
+                    direction = "received",
+                    sourcePlatform = "desktop",
+                    destinationPlatform = AnalyticsModel.PLATFORM_ANDROID,
+                    fileCategory = "other",
+                    sizeBytes = 0L,
+                )
                 runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "failed").put("reason", parsed.reason).toString()) }
                 _state.value = _state.value.copy(
                     isReceiving = false,
@@ -1009,6 +1037,15 @@ class BonjourAdvertiser(private val context: Context) {
         )
         AavijaSounds.transferStart()
 
+        // No filename/path is sent: only a coarse category and size bucket.
+        val analyticsScope = AavijaAnalytics.beginTransfer(
+            direction = "received",
+            sourcePlatform = "desktop",
+            destinationPlatform = AnalyticsModel.PLATFORM_ANDROID,
+            fileCategory = AnalyticsModel.fileCategoryFromExtension(header.filename),
+            sizeBytes = header.size,
+        )
+
         val runtime = AavijaRuntime.get(context)
         if (!runtime.uiVisible) {
             wakeAndLaunchIncomingActivity(context, header.filename)
@@ -1018,6 +1055,7 @@ class BonjourAdvertiser(private val context: Context) {
             ReceivedFiles.open(context, header.filename)
         } catch (e: Exception) {
             Log.e(TAG, "Could not create the destination file", e)
+            AavijaAnalytics.transferFailed(analyticsScope)
             runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "failed").put("reason", "cannot write to Downloads").toString()) }
             _state.value = _state.value.copy(
                 isReceiving = false,
@@ -1031,6 +1069,8 @@ class BonjourAdvertiser(private val context: Context) {
             val got = FileTransfer.receive(input, sink.output, header.size)
             if (got == header.sha256Hex) {
                 val savedUri = sink.commit()
+                // Authoritative success: hash matched and the write was committed.
+                AavijaAnalytics.transferSucceeded(analyticsScope, AnalyticsModel.CONFIRMATION_RECEIVER_COMMIT)
                 Log.i(TAG, "File received OK: ${header.filename} (${header.size} bytes)")
                 runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "received").toString()) }
                 val saved = _state.value.copy(
@@ -1070,6 +1110,7 @@ class BonjourAdvertiser(private val context: Context) {
             } else {
                 // Never leave a tampered / truncated file where it can be opened.
                 sink.abort()
+                AavijaAnalytics.transferFailed(analyticsScope)
                 Log.w(TAG, "Hash mismatch for ${header.filename} — deleted")
                 runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "failed").put("reason", "hash mismatch").toString()) }
                 _state.value = _state.value.copy(
@@ -1080,6 +1121,7 @@ class BonjourAdvertiser(private val context: Context) {
             }
         } catch (e: Exception) {
             sink.abort()
+            AavijaAnalytics.transferFailed(analyticsScope)
             Log.e(TAG, "File receive failed", e)
             runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "failed").put("reason", e.message ?: "transfer failed").toString()) }
             _state.value = _state.value.copy(
@@ -1105,6 +1147,17 @@ class BonjourAdvertiser(private val context: Context) {
             transferStatus = "Sending ${file.name}…",
         )
         AavijaSounds.transferStart()
+        // Phone -> desktop has no receiver verdict delivered back to this
+        // process, so we log start/failure but never claim a confirmed success.
+        val analyticsScope = AavijaAnalytics.beginTransfer(
+            direction = "sent",
+            sourcePlatform = AnalyticsModel.PLATFORM_ANDROID,
+            destinationPlatform = "desktop",
+            fileCategory = AnalyticsModel.fileCategoryFromExtension(file.name),
+            sizeBytes = file.size,
+            transferId = stagedTransferId ?: AavijaAnalytics.newLocalTransferId(),
+        )
+        stagedTransferId = null
         // Send header
         val header = JSONObject()
             .put("type", "file")
@@ -1149,6 +1202,7 @@ class BonjourAdvertiser(private val context: Context) {
                 transferStatus = "Sent ${file.name} to $deliveredTo ✓",
             )
         } catch (e: Exception) {
+            AavijaAnalytics.transferFailed(analyticsScope)
             runCatching { FileTransfer.writeLine(output, JSONObject().put("type", "failed").put("reason", e.message ?: "send failed").toString()) }
             _state.value = _state.value.copy(isSending = false, transferFailed = true, transferStatus = "Failed to send ${file.name}: ${e.message}")
         }

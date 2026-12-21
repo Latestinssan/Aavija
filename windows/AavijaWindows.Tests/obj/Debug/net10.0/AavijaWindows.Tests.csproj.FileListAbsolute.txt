@@ -1,0 +1,15 @@
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/bin/Debug/net10.0/AavijaWindows.Tests
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/bin/Debug/net10.0/AavijaWindows.Tests.deps.json
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/bin/Debug/net10.0/AavijaWindows.Tests.runtimeconfig.json
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/bin/Debug/net10.0/AavijaWindows.Tests.dll
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/bin/Debug/net10.0/AavijaWindows.Tests.pdb
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.AssemblyInfoInputs.cache
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.AssemblyInfo.cs
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.csproj.CoreCompileInputs.cache
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.sourcelink.json
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.dll
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/refint/AavijaWindows.Tests.dll
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.pdb
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/AavijaWindows.Tests.genruntimeconfig.cache
+/Users/sandipkumarpatel/Developer/Aavija/windows/AavijaWindows.Tests/obj/Debug/net10.0/ref/AavijaWindows.Tests.dll

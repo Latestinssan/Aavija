@@ -71,6 +71,8 @@ private struct TranslucentSetupGuideView: View {
 
     @State private var step = 0
     @State private var drift = false
+    @State private var authStatus: String?
+    @ObservedObject private var auth = DesktopAuthService.shared
 
     private struct Page {
         let icon: String
@@ -78,6 +80,7 @@ private struct TranslucentSetupGuideView: View {
         let title: String
         let subtitle: String
         let action: String
+        var isSignIn = false
     }
 
     private let pages: [Page] = [
@@ -94,6 +97,14 @@ private struct TranslucentSetupGuideView: View {
             title: "Find your devices.",
             subtitle: "Put your Mac, Windows PC, and Android phone on the same Wi-Fi. Open Aavija on your phone and tap this Mac.",
             action: "Next"
+        ),
+        Page(
+            icon: "person.badge.key",
+            accent: Color(red: 0.45, green: 0.65, blue: 0.98),
+            title: "Sign in with Google.",
+            subtitle: "Optional. It only links your account for optional cloud features. Pairing and local Wi-Fi transfers never need it.",
+            action: "Continue",
+            isSignIn: true
         ),
         Page(
             icon: "lock.shield",
@@ -175,6 +186,38 @@ private struct TranslucentSetupGuideView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 12)
+            }
+
+            if page.isSignIn {
+                VStack(spacing: 8) {
+                    if let user = auth.currentUser {
+                        Text("Signed in as \(user.email)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Button("Sign out") { auth.signOut() }
+                            .buttonStyle(.borderless)
+                    } else {
+                        Button("Sign in with Google") {
+                            authStatus = "Waiting for your browser…"
+                            auth.signIn { user in
+                                authStatus = user == nil
+                                    ? (auth.isConfigured ? "Sign-in was cancelled." : "Google sign-in is not configured in this build.")
+                                    : nil
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                        .disabled(!auth.isConfigured)
+                        if let authStatus {
+                            Text(authStatus)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                    Text("Optional. Sign-in identity is never sent to analytics.")
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                }
             }
 
             Spacer()

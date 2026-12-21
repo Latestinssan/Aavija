@@ -208,6 +208,7 @@ class MainActivity : ComponentActivity() {
         // is backgrounded. Creating fresh copies here would silently kill
         // gesture mode on every onStop/onStart cycle.
         runtime = AavijaRuntime.get(this)
+        AavijaAnalytics.logAppOpen()
         advertiser = runtime.advertiser
         macDiscovery = runtime.macDiscovery
         peerDiscovery = runtime.peerDiscovery
@@ -281,9 +282,11 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         runtime.onUiStarted()
+        AavijaAnalytics.onActivityStarted()
     }
 
     override fun onStop() {
+        AavijaAnalytics.onActivityStopped()
         runtime.onUiStopped(isChangingConfigurations)
         super.onStop()
     }
@@ -877,6 +880,14 @@ fun AdvertiserScreen(
                 runtime = runtime,
                 advertiser = advertiser,
                 macDiscovery = macDiscovery,
+                authManager = authManager,
+                onSignInGoogle = {
+                    val intent = authManager.getGoogleSignInIntent()
+                    if (intent != null) {
+                        runtime.beginExternalPrompt()
+                        googleSignInLauncher.launch(intent)
+                    }
+                },
                 onComplete = {
                     prefs.edit()
                         .putBoolean("has_completed_onboarding_v130", true)

@@ -126,7 +126,7 @@
 
     <section class="card">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective Date: December 3, 2026 • App ID: <code>com.aartiq.aavija</code></p>
+      <p class="meta">Effective Date: December 21, 2026 • App ID: <code>com.aartiq.aavija</code></p>
       <p>
         Aavija (આવી જા) is a peer-to-peer hand-gesture file and screenshot sharing application for Android, macOS, and Windows.
         This Privacy Policy explains what information Aavija accesses on your device, when optional cloud authentication is used,
@@ -156,13 +156,14 @@
     </section>
 
     <section class="card">
-      <h2>3. Optional Google Sign-In &amp; Firebase Authentication</h2>
+      <h2>3. Optional Accounts &amp; Firebase Authentication</h2>
       <p>
-        Signing in with Google is completely <strong>optional</strong>; core local Wi-Fi file and gesture sharing works without an account.
-        If you choose to sign in via Settings:
+        Signing in is completely <strong>optional</strong>; core local Wi-Fi file and gesture sharing works without an account.
+        Aavija supports Google Sign-In and, on iOS, email/password sign-in:
       </p>
       <ul>
-        <li><strong>Data Collected:</strong> Google Sign-In and Firebase Authentication process your Firebase User ID (UID), display name, email address, and profile photo URL solely to display your verified account status inside the app.</li>
+        <li><strong>Data Collected:</strong> Firebase Authentication processes your Firebase User ID (UID) and email address (plus display name and profile photo URL for Google Sign-In) solely to display your verified account status inside the app. Passwords are handled by Firebase and are never stored by Aavija.</li>
+        <li><strong>Firestore Profile (iOS):</strong> A small document at <code>users/{uid}</code> stores your email, platform and last-seen timestamp. Security rules allow only you to read or write it. No file names, contents or transfer history are stored there.</li>
         <li><strong>Local Caching:</strong> Your profile details and avatar image are cached locally on your device so your session renders offline, and are never sold or shared with advertisers or third-party data brokers.</li>
         <li><strong>On-Device Assistant:</strong> The built-in Aavija Assistant runs 100% locally on your device and does not send prompts or device names to external AI servers.</li>
       </ul>
@@ -173,8 +174,10 @@
       <ul>
         <li><strong>Local Network / mDNS (<code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>):</strong> Used to discover nearby Aavija devices on the same Wi-Fi subnet and serve encrypted peer-to-peer transfers.</li>
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used on Android 13+ to display the ongoing Gesture Mode foreground service notification (with a one-tap "Turn off" button) and received-file alerts.</li>
-        <li><strong>Android Analytics:</strong> Aavija includes Google Analytics for Firebase to measure app usage and installations, including the first_open event. The SDK automatically collects app instance identifiers, app and device information, and events such as app launches and session activity. Google processes this data to provide analytics. File contents and camera frames are not sent for analytics.</li>
-        <li><strong>Advertising:</strong> Aavija removes the Android advertising ID permission. Analytics collection may still use app instance identifiers.</li>
+        <li><strong>Usage Analytics (optional, Android, macOS, Windows and iOS):</strong> Aavija records app opens (once per process), foreground-only session duration, and file-transfer outcomes (started, confirmed success, failed, cancelled). Events include coarse file-size/duration buckets, file category (photo/video/document/other), direction, sending/receiving platform (Android, macOS, Windows or desktop), internet availability, and local Wi-Fi availability. They never include file names, contents, paths, contacts, account details, precise location, SSIDs, camera frames, or continuous interaction histories. Analytics is independent of optional Google Sign-In and is not needed for local transfers. It is collected to understand which platforms and features are used and how long people use the app.</li>
+        <li><strong>Your control:</strong> Turn analytics off or on in <em>Settings</em> on any platform (Android: <em>Account, Privacy &amp; Data → Usage Analytics</em>; macOS: <em>Privacy &amp; Analytics → Usage analytics</em>; Windows: <em>Usage Analytics</em>; iOS: in-app <em>Settings → Usage Analytics</em>). When disabled, the app stops collecting and clears queued analytics events on that installation. Events recorded while offline stay on the device and are sent when connectivity returns.</li>
+        <li><strong>Identifiers:</strong> Android uses Firebase's pseudonymous app instance identifier; macOS, Windows and iOS use a random installation identifier stored locally. App-generated random event/transfer IDs are used for deduplication. This data is pseudonymous, <strong>not anonymous</strong>: it can distinguish installations but is not derived from your email, Google account or hardware ID. The Android advertising ID permission is removed.</li>
+        <li><strong>Install script:</strong> The macOS one-line installer downloads the release DMG from GitHub, so it counts as a GitHub release download like any other download; it sends no additional data.</li>
       </ul>
     </section>
 

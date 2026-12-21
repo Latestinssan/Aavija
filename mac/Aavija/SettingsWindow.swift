@@ -173,6 +173,18 @@ private struct MacSettingsAndHistoryView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
+                GroupBox("Privacy & Analytics") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Toggle("Usage analytics", isOn: $settings.usageAnalyticsEnabled)
+                        Text("Sends pseudonymous event data to Firebase (Google Analytics): app opens, foreground session length, transfer success/failure/cancel and coarse file-size/duration buckets, file category (photo, video, document, other), whether internet and local Wi-Fi are available, and your macOS/app version. It is collected to understand which features and platforms people use. It never includes file names, contents, paths, contacts, account details, SSIDs or precise location, and local Wi-Fi transfers work with it off.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
                 GroupBox("Shortcuts & Guide") {
                     VStack(spacing: 10) {
                         HStack {

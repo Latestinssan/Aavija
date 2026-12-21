@@ -7,25 +7,33 @@
 <p align="center">
   <b>Send files between your devices with a hand gesture.</b><br />
   Grab a file in mid-air on one device and release it on another.<br />
-  Android, macOS and Windows. No cloud, no account. Local Wi-Fi only, TLS 1.3 encrypted.
+  iPhone, Android, macOS and Windows. No cloud, no account. Local Wi-Fi only, TLS 1.3 encrypted.
 </p>
 
 <p align="center">
   <a href="https://github.com/Latestinssan/Aavija/releases/latest"><img src="https://img.shields.io/github/v/release/Latestinssan/Aavija?color=22d3ee&label=release" alt="Latest release" /></a>
   <a href="https://github.com/Latestinssan/Aavija/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/Latestinssan/Aavija/release.yml?color=38bdf8&label=build" alt="Build status" /></a>
-  <a href="https://github.com/Latestinssan/Aavija/releases/latest"><img src="https://img.shields.io/github/downloads/Latestinssan/Aavija/total?color=3b82f6&label=downloads" alt="Total downloads" /></a>
+  <a href="https://aavija.ponsrischool.in/#project-status"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLatestinssan%2FAavija%2Fmain%2Fweb%2Fstats.json&amp;query=%24.downloads&amp;label=downloads%20%2B%20first%20opens&amp;color=3b82f6" alt="Downloads and first opens" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="MIT license" /></a>
-  <a href="#supported-platforms"><img src="https://img.shields.io/badge/platform-Android%20%7C%20macOS%20%7C%20Windows-38bdf8" alt="Platforms" /></a>
+  <a href="#supported-platforms"><img src="https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows-38bdf8" alt="Platforms" /></a>
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="https://img.shields.io/badge/Google_Play-Get_it_on-202124?logo=googleplay&logoColor=white&style=for-the-badge" alt="Get it on Google Play" /></a>
-  <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="https://img.shields.io/badge/Microsoft_Store-Get_it_from-202124?logo=microsoftstore&logoColor=white&style=for-the-badge" alt="Get it from Microsoft Store" /></a>
+  <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="docs/download/android.svg" width="250" alt="Get it for Android"></a>
+  <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="docs/download/windows.svg" width="250" alt="Download for Windows"></a>
+  <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg"><img src="docs/download/macos.svg" width="250" alt="Download for macOS"></a>
+  <br>
+  <a href="https://aavija.ponsrischool.in/ios/altstore-source.json" style="display: inline-block;">
+    <img src="docs/download/altstore.svg" alt="Download on AltStore" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+  </a>
+  <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="docs/download/microsoft-store.svg" width="250" alt="Get it from Microsoft Store"></a>
+  <br>
+  <a href="https://github.com/Latestinssan/homebrew-aartiq"><img src="docs/download/homebrew.svg" width="250" alt="Install with Homebrew"></a>
   <a href="https://github.com/Latestinssan/Aavija"><img src="https://img.shields.io/badge/GitHub-View_source-202124?logo=github&logoColor=white&style=for-the-badge" alt="View source on GitHub" /></a>
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/MzRZ1XpqWqM">Trailer</a>
+  <a href="https://youtu.be/nfew-YIIiWk">Trailer</a>
   &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in">Website</a>
   &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in/docs">Documentation</a>
   &nbsp;|&nbsp; <a href="CHANGELOG.md">Changelog</a>
@@ -52,6 +60,16 @@
 ## Overview
 
 Aavija lets you move files, photos and screenshots between nearby devices without a cloud service or an account. You close your fist in front of one device's camera to pick something up, then open your palm in front of another device to drop it. The transfer goes directly over your local Wi-Fi network and never touches a server.
+
+### What analytics is collected, and why
+
+Usage analytics is optional and can be turned off in Settings on every platform. When on, Aavija sends pseudonymous events to Google Analytics for Firebase (Android) or the GA4 Measurement Protocol (macOS, Windows):
+
+- **App opens** (once per process) and **foreground session length**.
+- **Transfer outcomes**: started, confirmed success, failed, cancelled.
+- **Coarse context**: file category (photo/video/document/other), size and duration buckets, direction, sending/receiving platform, and whether internet and local Wi-Fi are available.
+
+It is collected to understand which platforms and features are used, how long people use the app, and whether transfers succeed. It **never** includes file names, contents or paths, contacts, emails, account IDs, precise location, SSIDs or camera frames. Analytics is independent of the optional Google Sign-In. See [`PRIVACY.md`](PRIVACY.md) and [`docs/ANALYTICS.md`](docs/ANALYTICS.md).
 
 ---
 
@@ -88,6 +106,23 @@ The script runs in five steps:
 
 To install manually, download [`Aavija-macOS.dmg`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg) or [`Aavija-macOS.app.zip`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.app.zip), open the DMG and drag **Aavija.app** into **Applications**.
 
+#### Homebrew
+
+```bash
+brew tap Latestinssan/aartiq https://github.com/Latestinssan/homebrew-aartiq
+brew install --cask aavija
+```
+
+Upgrade later with `brew upgrade --cask aavija`.
+
+If macOS says **"Aavija is damaged and can't be opened"** after installing, the download was quarantined. Remove the quarantine attribute:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Aavija.app"
+```
+
+Then open Aavija normally. The DMG is ad-hoc signed (not notarized), which is why Gatekeeper shows that message on first launch.
+
 Requires macOS 14.0 (Sonoma) or later, on Apple Silicon or Intel.
 
 ### Android
@@ -98,6 +133,16 @@ Requires macOS 14.0 (Sonoma) or later, on Apple Silicon or Intel.
 
 To sideload instead, download [`Aavija.apk`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.apk). Requires Android 8.0 (API 26) or later. Android 15+ devices require a build that supports 16 KB memory pages; the current release does.
 
+### iOS (AltStore)
+
+Add this source in **AltStore → Sources → +**:
+
+```
+https://aavija.ponsrischool.in/ios/altstore-source.json
+```
+
+Then install **Aavija** from the source. AltStore re-signs the app with your Apple ID on your device, so no App Store account or developer profile is shared with us. Requires iOS 17 or later. The IPA and source are served from the website (`web/ios/`).
+
 ### Windows
 
 <p>
@@ -105,6 +150,16 @@ To sideload instead, download [`Aavija.apk`](https://github.com/Latestinssan/Aav
 </p>
 
 For a manual install, download [`Aavija-windows.msix`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-windows.msix) or [`Aavija.exe`](https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija.exe). Requires Windows 10 version 2004 (build 19041) or later.
+
+In **Settings → App updates**, choose **Check for updates**. If WinGet finds an update for the Microsoft Store installation, choose **Install update**. Aavija closes and opens WinGet to complete the upgrade. The check requires Windows App Installer and accepts the Microsoft Store source agreement.
+
+You can also update from a terminal:
+
+```powershell
+winget upgrade --id 9PHCR9F31J06 --exact --source msstore
+```
+
+If WinGet cannot identify the installation, open the Microsoft Store listing from Settings and check for updates there.
 
 If this is your first time on Windows, see [`windows/SETUP_WINDOWS.md`](windows/SETUP_WINDOWS.md) for notes on shortcuts, the system tray and firewall settings.
 
@@ -114,13 +169,16 @@ If this is your first time on Windows, see [`windows/SETUP_WINDOWS.md`](windows/
 
 Transfers work between the following pairs of devices:
 
-| From / To | Android | macOS | Windows |
-| :--- | :---: | :---: | :---: |
-| **Android** | Yes | Yes | Yes |
-| **macOS** | Yes | n/a | Yes |
-| **Windows** | Yes | Yes | n/a |
+| From / To | Android | macOS | Windows | iOS |
+| :--- | :---: | :---: | :---: | :---: |
+| **Android** | Yes | Yes | Yes | Yes |
+| **macOS** | Yes | n/a | Yes | No |
+| **Windows** | Yes | Yes | n/a | Yes |
+| **iOS** | Yes | Yes | Yes | n/a |
 
 All transfers happen directly over your local Wi-Fi network.
+
+iOS sends to all platforms and receives from Android and Windows. macOS cannot currently send to iOS because it does not browse the `_aavija-mac` service type that iOS advertises. Receiving on iOS uses a per-install PKCS#12 TLS identity.
 
 ---
 

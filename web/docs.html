@@ -37,7 +37,7 @@
       "name": "Preet Patel",
       "alternateName": ["Preert Patel", "પ્રીત પટેલ"],
       "url": "https://aavija.ponsrischool.in/#creator",
-      "sameAs": ["https://www.instagram.com/_preert_/"]
+      "sameAs": ["https://www.instagram.com/latestinssan/"]
     },
     "publisher": {
       "@type": "Organization",
@@ -87,7 +87,7 @@
 
       <section id="intro">
         <h2>Introduction</h2>
-        <p>Aavija is a native hand-gesture file and screenshot sharing app between Android, macOS, and Windows over local Wi-Fi. No cloud, no tracking, no data leaves your network.</p>
+        <p>Aavija is a native hand-gesture file and screenshot sharing app between Android, macOS, and Windows over local Wi-Fi. Files never leave your local network: there is no cloud relay. The Android app sends optional, pseudonymous usage analytics to Firebase; local transfers and desktop apps do not send usage telemetry.</p>
         <details>
           <summary>What makes Aavija different?</summary>
           <p>Most sharing apps require an account or cloud relay. Aavija pairs devices with a 6-digit PIN over TLS 1.3 on your local network. Files never leave your Wi-Fi. Gesture detection runs entirely on-device.</p>
@@ -133,13 +133,19 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj</pre>
         </details>
       </section>
 
+      <section id="windows-updates">
+        <h2>Windows updates</h2>
+        <p>In Aavija Settings, select Check for updates. WinGet checks the Microsoft Store package and offers an install action when an update is found. App Installer is required. The check accepts the Microsoft Store source agreement.</p>
+        <pre>winget upgrade --id 9PHCR9F31J06 --exact --source msstore</pre>
+        <p>Use Open Microsoft Store if WinGet cannot identify your installation.</p>
+      </section>
       <section id="security">
         <h2>Security</h2>
         <ul class="list-disc ml-6 space-y-1">
           <li>TLS 1.3 with self-signed certs and fingerprint pinning.</li>
           <li>Token auth before any file byte.</li>
           <li>Path traversal rejected; writes only under Downloads/GestureShare.</li>
-          <li>200 MB file cap.</li>
+          <li>Configurable file limit of 50 MB, 200 MB, 500 MB, 1 GB or Unlimited.</li>
           <li>No silent plaintext fallback.</li>
           <li>5 PIN attempts then 5-minute lockout.</li>
         </ul>
@@ -153,7 +159,7 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj</pre>
         <h2>Known Limitations</h2>
         <details>
           <summary>Mac ↔ Windows direct sharing</summary>
-          <p>Not available yet. Android works with Android, macOS and Windows; pair a phone with either desktop. Mac ↔ Windows support is planned.</p>
+          <p>Direct macOS and Windows pairing and encrypted transfers are supported.</p>
         </details>
         <details>
           <summary>Mac↔Mac direct sharing</summary>
@@ -171,7 +177,7 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj</pre>
 
       <section id="releases">
         <h2>Releases</h2>
-        <p>Latest builds: <a href="https://github.com/preert/Aavija/releases/latest" class="text-cyan-400">GitHub Releases</a>.</p>
+        <p>Latest builds: <a href="https://github.com/Latestinssan/Aavija/releases/latest" class="text-cyan-400">GitHub Releases</a>.</p>
         <ul class="list-disc ml-6 space-y-1">
           <li>Android: Aavija.apk</li>
           <li>macOS: Aavija-macOS.dmg / .app.zip</li>
@@ -181,7 +187,7 @@ Windows:  dotnet build windows/AavijaWindows/AavijaWindows.csproj</pre>
 
       <section id="contributing">
         <h2>Contributing</h2>
-        <p>See <a href="https://github.com/preert/Aavija/blob/main/CONTRIBUTING.md" class="text-cyan-400">CONTRIBUTING.md</a>. Open a PR against <code>main</code>. All PRs are reviewed before merge.</p>
+        <p>See <a href="https://github.com/Latestinssan/Aavija/blob/main/CONTRIBUTING.md" class="text-cyan-400">CONTRIBUTING.md</a>. Open a PR against <code>main</code>. All PRs are reviewed before merge.</p>
         <details>
           <summary>How to submit a PR</summary>
           <p>Fork the repo, create a feature branch, make changes, run builds/tests, update CHANGELOG.md, and open a PR. Use the PR template.</p>

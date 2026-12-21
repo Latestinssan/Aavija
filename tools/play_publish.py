@@ -55,23 +55,33 @@ def upload_listings(
         return []
 
     updated = []
-    if not assets_only:
-        for loc_dir in sorted(METADATA_DIR.iterdir()):
-            if not loc_dir.is_dir():
-                continue
-            title_file = loc_dir / "title.txt"
-            short_file = loc_dir / "short_description.txt"
-            full_file = loc_dir / "full_description.txt"
-            if not (title_file.exists() and short_file.exists() and full_file.exists()):
-                continue
+    for loc_dir in sorted(METADATA_DIR.iterdir()):
+        if not loc_dir.is_dir():
+            continue
+        title_file = loc_dir / "title.txt"
+        short_file = loc_dir / "short_description.txt"
+        full_file = loc_dir / "full_description.txt"
+        video_file = loc_dir / "video.txt"
+        if not (title_file.exists() and short_file.exists() and full_file.exists()):
+            continue
 
-            locale = loc_dir.name
+        locale = loc_dir.name
+        if assets_only:
+            if video_file.exists():
+                service.edits().listings().patch(
+                    packageName=package_name, editId=edit_id, language=locale,
+                    body={"video": read_text(video_file)},
+                ).execute()
+                print(f"  Updated promo video: {locale}")
+        else:
             body = {
                 "language": locale,
                 "title": read_text(title_file),
                 "shortDescription": read_text(short_file),
                 "fullDescription": read_text(full_file),
             }
+            if video_file.exists():
+                body["video"] = read_text(video_file)
             service.edits().listings().update(
                 packageName=package_name,
                 editId=edit_id,

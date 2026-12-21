@@ -1,5 +1,8 @@
 import Foundation
 import dnssd
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// Announces THIS Mac on the Wi-Fi so a phone can list it as an available
 /// device (Phase 5a).
@@ -36,7 +39,7 @@ final class MacAdvertiser {
     static let serviceType = "_aavija-mac._tcp"
 
     /// The real Mac name we're broadcasting, e.g. "Sandipkumar's MacBook Pro".
-    private(set) var machineName: String = Host.current().localizedName ?? "Mac"
+    private(set) var machineName: String = MacAdvertiser.displayName()
 
     /**
      * THIS machine's display name, with the fallbacks spelled out once.
@@ -49,9 +52,13 @@ final class MacAdvertiser {
      * would silently never work.
      */
     static func displayName() -> String {
+        #if os(macOS)
         Host.current().localizedName
             ?? ProcessInfo.processInfo.hostName
             .replacingOccurrences(of: ".local", with: "")
+        #else
+        UIDevice.current.name
+        #endif
     }
 
     /// Handle for the running registration. Must be kept alive for as long as

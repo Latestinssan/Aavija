@@ -51,6 +51,9 @@ final class Connector: ObservableObject {
     /// SHA-256 computed off the main thread before the send began.
     private var sendingSHA: String?
 
+    /// Analytics scope for the current outgoing send (never contains a filename).
+    private var sendingAnalyticsToken: DesktopAnalytics.TransferToken?
+
     /// Phase 4b: true while a pull from the phone is in flight, so the
     /// heartbeat can't start a second one on top of it.
     private var isFetching = false
@@ -854,6 +857,13 @@ final class Connector: ObservableObject {
 
     private func readFetchBody(on connection: NWConnection, header: FileHeaderRecv) {
         self.transferStatus = "Receiving \(header.filename)…"
+        let analyticsToken = DesktopAnalytics.shared.transferStarted(
+            direction: "received",
+            sourcePlatform: "android",
+            destinationPlatform: "macos",
+            fileCategory: DesktopAnalytics.fileCategory(extensionName: (header.filename as NSString).pathExtension),
+            sizeBytes: Int64(header.size)
+        )
         let box = DataBox()
         func recvMore() {
             connection.receive(minimumIncompleteLength: 1, maximumLength: 65536) { data, _, isComplete, error in
@@ -872,6 +882,7 @@ final class Connector: ObservableObject {
                         )
                         switch res {
                         case .ok(let path):
+                            DesktopAnalytics.shared.transferSucceeded(analyticsToken, confirmation: "receiver_commit")
                             self.transferStatus = "Saved \(header.filename) to \(path)"
                             AavijaSound.shared.transferComplete()
                             AavijaNotifications.shared.notifyFileReceived(filename: header.filename, path: path)
@@ -888,6 +899,7 @@ final class Connector: ObservableObject {
                                 NSWorkspace.shared.open(URL(fileURLWithPath: path))
                             }
                         case .failed(let reason):
+                            DesktopAnalytics.shared.transferFailed(analyticsToken)
                             self.transferStatus = "Received \(header.filename) but failed: \(reason)"
                             GestureEyeModel.shared.failure("File failed its checksum")
                         }
@@ -897,6 +909,7 @@ final class Connector: ObservableObject {
                     if isComplete || error != nil {
                         // The phone closed early. Say so instead of leaving the
                         // panel stuck on "Receiving…" forever.
+                        DesktopAnalytics.shared.transferFailed(analyticsToken)
                         self.transferStatus = "Transfer of \(header.filename) was cut short."
                         GestureEyeModel.shared.failure("Transfer was cut short")
                         self.finishFetch(on: connection)
@@ -1501,11 +1514,20 @@ final class Connector: ObservableObject {
             connection.cancel()
             return
         }
+        sendingAnalyticsToken = DesktopAnalytics.shared.transferStarted(
+            direction: "sent",
+            sourcePlatform: "macos",
+            destinationPlatform: "android",
+            fileCategory: DesktopAnalytics.fileCategory(extensionName: (header.filename as NSString).pathExtension),
+            sizeBytes: Int64(data.count)
+        )
         connection.send(content: Data((line + "\n").utf8),
                         completion: .contentProcessed { [weak self] error in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 if let error {
+                    DesktopAnalytics.shared.transferFailed(self.sendingAnalyticsToken)
+                    self.sendingAnalyticsToken = nil
                     self.transferStatus = "Send failed: \(error.localizedDescription)"
                     connection.cancel()
                     return
@@ -1529,6 +1551,8 @@ final class Connector: ObservableObject {
             MainActor.assumeIsolated {
                 guard let self else { return }
                 if let error {
+                    DesktopAnalytics.shared.transferFailed(self.sendingAnalyticsToken)
+                    self.sendingAnalyticsToken = nil
                     self.transferStatus = "Send failed: \(error.localizedDescription)"
                     connection.cancel()
                     return
@@ -1552,6 +1576,13 @@ final class Connector: ObservableObject {
                 switch obj["type"] as? String ?? "" {
                 case "received":
                     let sentName = self.sendingName ?? "file"
+                    // The phone explicitly confirmed a hash-verified write.
+                    DesktopAnalytics.shared.transferSucceeded(
+                        self.sendingAnalyticsToken ?? DesktopAnalytics.shared.transferStarted(
+                            direction: "sent", sourcePlatform: "macos", destinationPlatform: "android",
+                            fileCategory: "other", sizeBytes: 0),
+                        confirmation: "receiver_verdict")
+                    self.sendingAnalyticsToken = nil
                     self.transferStatus = "Sent \(sentName) ✓"
                     AavijaSound.shared.transferComplete()
                     AavijaNotifications.shared.notifyFileSent(
@@ -1575,10 +1606,14 @@ final class Connector: ObservableObject {
                         self.clearStagedFile()
                     }
                 case "failed":
+                    DesktopAnalytics.shared.transferFailed(self.sendingAnalyticsToken)
+                    self.sendingAnalyticsToken = nil
                     let reason = obj["reason"] as? String ?? "unknown"
                     self.transferStatus = "Phone deleted the file: \(reason)"
                     GestureEyeModel.shared.failure("Phone rejected the file")
                 default:
+                    DesktopAnalytics.shared.transferFailed(self.sendingAnalyticsToken)
+                    self.sendingAnalyticsToken = nil
                     self.transferStatus = "Unexpected reply from the phone."
                     GestureEyeModel.shared.failure("Unexpected reply from the phone")
                 }

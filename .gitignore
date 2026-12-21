@@ -38,6 +38,20 @@ dist/
 fastlane/*.json
 fastlane/play-service-account.json
 
+# Local desktop analytics/auth credentials (templates are committed)
+AnalyticsConfig.local.json
+AuthConfig.local.json
+**/AnalyticsConfig.local.json
+**/AuthConfig.local.json
+# Firebase iOS config (generated in CI from the GOOGLE_SERVICE_INFO_PLIST secret)
+GoogleService-Info.plist
+**/GoogleService-Info.plist
+
 # Unredacted source screenshots — never commit
 store-shots/raw/
 tools/__pycache__/
+
+# Local build outputs and media
+artifacts/
+windows/publish/
+Trailer/

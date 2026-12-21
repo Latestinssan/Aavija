@@ -1,0 +1,6 @@
+{
+  "firebaseApiKey": "REPLACE_WITH_FIREBASE_WEB_API_KEY",
+  "googleClientId": "REPLACE_WITH_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+  "googleClientSecret": "REPLACE_WITH_GOOGLE_OAUTH_CLIENT_SECRET",
+  "redirectUri": "http://127.0.0.1:53682/callback/"
+}

@@ -29,6 +29,11 @@ public partial class App : System.Windows.Application
 
         var window = new MainWindow();
         MainWindow = window;
+
+        // Analytics is opt-in: initialise once from persisted settings.
+        var startupSettings = new Core.AppSettingsStore();
+        Core.DesktopAnalytics.Initialize(startupSettings.Settings.UsageAnalyticsEnabled);
+
         if (StartMinimizedToTray || sharedFiles.Count > 0)
         {
             window.WindowState = WindowState.Minimized;
@@ -39,6 +44,8 @@ public partial class App : System.Windows.Application
         {
             window.Show();
         }
+        Core.DesktopAnalytics.RecordAppOpen("fresh_process");
+        Core.DesktopAnalytics.SessionStarted("fresh_process");
     }
 
     private static List<string> ParseSharedFileArgs(string[] args)
@@ -53,4 +60,13 @@ public partial class App : System.Windows.Application
         }
         return files;
     }
+
+    private void Application_Exit(object sender, ExitEventArgs e)
+    {
+        // Close the open session locally. Queued events are already persisted
+        // to disk and are retried on the next launch; never block exit on HTTP.
+        Core.DesktopAnalytics.SessionEnded("process_terminated");
+        _ = Core.DesktopAnalytics.FlushAsync();
+    }
+
 }

@@ -7,17 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		011E749F819EB724D48F4DF4 /* DesktopAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A2C26B1D2EDC01535509D1 /* DesktopAnalytics.swift */; };
 		069F55B1544E7B8EABBC0D12 /* MacScreenshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A4B3607BCF8042F96FE7DE /* MacScreenshot.swift */; };
 		08288A577CA1637E64D25502 /* MacAdvertiser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D9D102A9FECCF8A3ACA768 /* MacAdvertiser.swift */; };
 		145FE2EF7AA2FFA634DC2D6B /* TlsIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */; };
 		1AF6F1FA6B70650A86CF0FA8 /* GestureDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */; };
 		1EF5B835F3B7C5827F3B7896 /* ScreenRecordingPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E28DCA61FD1D8DB6B27BE5 /* ScreenRecordingPermission.swift */; };
 		218732851168638D76D0F1A5 /* capture.wav in Resources */ = {isa = PBXBuildFile; fileRef = 68A0B1E5EE874A7FE6020F75 /* capture.wav */; };
+		30333DE0B2EB7DC2FBD005CC /* AuthConfig.example.json in Resources */ = {isa = PBXBuildFile; fileRef = 9E3F7820377740B0B974D673 /* AuthConfig.example.json */; };
+		3270EA104FC7B8A133499445 /* AnalyticsConfig.example.json in Resources */ = {isa = PBXBuildFile; fileRef = CC842718DB7C28AE51C7C6B4 /* AnalyticsConfig.example.json */; };
 		34A9A18DCCCFAF990D438188 /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8902848BB723052BE7B2CEB4 /* GlobalHotkeyManager.swift */; };
 		38749B88108B0D5CA3EE82FB /* transfer_start.wav in Resources */ = {isa = PBXBuildFile; fileRef = DF84D07AFE1DAAFB9E1D2A55 /* transfer_start.wav */; };
 		3CEFFCF919ADFFABD2AE6FAF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB9F73B030AF09D953D88541 /* ContentView.swift */; };
 		3E60D9198555CCC29DEEB305 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C356DD276DA70E39BC3CFBC2 /* Pairing.swift */; };
 		42503E06F950C1E4328F7DF1 /* eyes_close.wav in Resources */ = {isa = PBXBuildFile; fileRef = C51DCF4DB6EF74ADE74787E8 /* eyes_close.wav */; };
+		45039C28E1B18E08647FA0A6 /* DesktopAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B36D6844017A78AC08D9965 /* DesktopAuthService.swift */; };
 		557B92892B14E7C42AC9DD2A /* SetupGuideWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFF18623BD68307F4EA87BE /* SetupGuideWindow.swift */; };
 		6E0E04C6B3008851EA7D0762 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ADC7E72B7FF59294659E5846 /* InfoPlist.strings */; };
 		753E8FE6857119FBFF5C63B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 571CC738AB5B2F7F318FD6DF /* Assets.xcassets */; };
@@ -79,6 +83,7 @@
 		36609ED5DD6777C2A4A7BC16 /* SettingsWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindow.swift; sourceTree = "<group>"; };
 		3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureDetector.swift; sourceTree = "<group>"; };
 		43A87B37A70BB2A22A716222 /* AavijaShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AavijaShareExtension.entitlements; sourceTree = "<group>"; };
+		44A2C26B1D2EDC01535509D1 /* DesktopAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopAnalytics.swift; sourceTree = "<group>"; };
 		470D66351A767330D8ECE62F /* PendingOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingOutbox.swift; sourceTree = "<group>"; };
 		4E5B31A66AE1AA51448AFEE9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		571CC738AB5B2F7F318FD6DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -88,10 +93,12 @@
 		75D67A8BD4EF0956BA8B041C /* GestureEyeHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureEyeHUD.swift; sourceTree = "<group>"; };
 		7654A2412D6F8CDD738A540E /* Aavija.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aavija.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8902848BB723052BE7B2CEB4 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
+		8B36D6844017A78AC08D9965 /* DesktopAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopAuthService.swift; sourceTree = "<group>"; };
 		8F3E8E423662A2EC968C0FC7 /* eyes_open.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = eyes_open.wav; sourceTree = "<group>"; };
 		8F6EBB2D3A5B8F7FDE40562A /* MacSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsStore.swift; sourceTree = "<group>"; };
 		960B43B4D14B74045C6805EA /* transfer_complete.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = transfer_complete.wav; sourceTree = "<group>"; };
 		981D4541A5E98B7026F8C4CE /* TransferOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferOrbView.swift; sourceTree = "<group>"; };
+		9E3F7820377740B0B974D673 /* AuthConfig.example.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = AuthConfig.example.json; sourceTree = "<group>"; };
 		AF942722696580D28476DAC7 /* AavijaShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AavijaShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB42C2C1C078A97E1A861907 /* TranslucentWidgetWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslucentWidgetWindow.swift; sourceTree = "<group>"; };
 		BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaSound.swift; sourceTree = "<group>"; };
@@ -100,6 +107,7 @@
 		C51DCF4DB6EF74ADE74787E8 /* eyes_close.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = eyes_close.wav; sourceTree = "<group>"; };
 		C85596E3ED35749CEF279C4B /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		CB8EED84DE86F23DAE093D6B /* GestureMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureMatcher.swift; sourceTree = "<group>"; };
+		CC842718DB7C28AE51C7C6B4 /* AnalyticsConfig.example.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = AnalyticsConfig.example.json; sourceTree = "<group>"; };
 		D4A4B3607BCF8042F96FE7DE /* MacScreenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacScreenshot.swift; sourceTree = "<group>"; };
 		D6870571F3DF8F32A95EE888 /* TlsIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TlsIdentity.swift; sourceTree = "<group>"; };
 		D9DAC989855EAF1A0D3E5898 /* Browser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
@@ -149,10 +157,14 @@
 				65F950ECC52E74D712B85ECC /* AavijaApp.swift */,
 				FFE76714D2B7CA12EB9A85B3 /* AavijaNotifications.swift */,
 				BC32A32EA69CAD7831B87BC9 /* AavijaSound.swift */,
+				CC842718DB7C28AE51C7C6B4 /* AnalyticsConfig.example.json */,
 				571CC738AB5B2F7F318FD6DF /* Assets.xcassets */,
+				9E3F7820377740B0B974D673 /* AuthConfig.example.json */,
 				D9DAC989855EAF1A0D3E5898 /* Browser.swift */,
 				74D45A020BC700586810DA43 /* Connector.swift */,
 				EB9F73B030AF09D953D88541 /* ContentView.swift */,
+				44A2C26B1D2EDC01535509D1 /* DesktopAnalytics.swift */,
+				8B36D6844017A78AC08D9965 /* DesktopAuthService.swift */,
 				BECFD9B47C4660B2821573C3 /* FileReceiver.swift */,
 				3A881117F45F0A2FCF5A8A97 /* GestureDetector.swift */,
 				75D67A8BD4EF0956BA8B041C /* GestureEyeHUD.swift */,
@@ -269,7 +281,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3270EA104FC7B8A133499445 /* AnalyticsConfig.example.json in Resources */,
 				753E8FE6857119FBFF5C63B4 /* Assets.xcassets in Resources */,
+				30333DE0B2EB7DC2FBD005CC /* AuthConfig.example.json in Resources */,
 				6E0E04C6B3008851EA7D0762 /* InfoPlist.strings in Resources */,
 				218732851168638D76D0F1A5 /* capture.wav in Resources */,
 				42503E06F950C1E4328F7DF1 /* eyes_close.wav in Resources */,
@@ -300,6 +314,8 @@
 				EDC806FC7C701B2870BB7B88 /* Browser.swift in Sources */,
 				EE6F998F2182CBE972BEE6A0 /* Connector.swift in Sources */,
 				3CEFFCF919ADFFABD2AE6FAF /* ContentView.swift in Sources */,
+				011E749F819EB724D48F4DF4 /* DesktopAnalytics.swift in Sources */,
+				45039C28E1B18E08647FA0A6 /* DesktopAuthService.swift in Sources */,
 				E5337D063FE5188E09BCE73D /* FileReceiver.swift in Sources */,
 				1AF6F1FA6B70650A86CF0FA8 /* GestureDetector.swift in Sources */,
 				7CC075D077FDACE1DEB538A6 /* GestureEyeHUD.swift in Sources */,
@@ -380,7 +396,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -399,7 +415,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.5;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -527,7 +543,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -540,7 +556,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.5;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

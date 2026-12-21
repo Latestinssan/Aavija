@@ -62,6 +62,13 @@ final class MacSettingsStore: ObservableObject {
     @Published var widgetShortcutModifiers: UInt32 {
         didSet { defaults.set(Int(widgetShortcutModifiers), forKey: Keys.widgetShortcutModifiers); onWidgetShortcutChanged?() }
     }
+    /// Opt-out for pseudonymous usage analytics. No file data is ever collected.
+    @Published var usageAnalyticsEnabled: Bool {
+        didSet {
+            defaults.set(usageAnalyticsEnabled, forKey: Keys.usageAnalytics)
+            DesktopAnalytics.shared.setEnabled(usageAnalyticsEnabled)
+        }
+    }
 
     var onWidgetShortcutChanged: (() -> Void)?
     var onFloatingWidgetChanged: ((Bool) -> Void)?
@@ -91,6 +98,7 @@ final class MacSettingsStore: ObservableObject {
         static let maxFileSizeMb = "aavija.settings.maxFileSizeMb"
         static let widgetShortcutKeyCode = "aavija.settings.widgetShortcutKeyCode"
         static let widgetShortcutModifiers = "aavija.settings.widgetShortcutModifiers"
+        static let usageAnalytics = "aavija.settings.usageAnalytics"
     }
 
     private init() {
@@ -110,6 +118,7 @@ final class MacSettingsStore: ObservableObject {
         self.widgetShortcutKeyCode = d.object(forKey: Keys.widgetShortcutKeyCode) as? Int ?? 13
         let savedMods = d.object(forKey: Keys.widgetShortcutModifiers) as? Int
         self.widgetShortcutModifiers = savedMods != nil ? UInt32(savedMods!) : UInt32(256 | 2048)
+        self.usageAnalyticsEnabled = d.object(forKey: Keys.usageAnalytics) as? Bool ?? true
         applyAppearance()
     }
 

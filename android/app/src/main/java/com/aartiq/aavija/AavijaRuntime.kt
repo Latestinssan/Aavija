@@ -91,6 +91,7 @@ class AavijaRuntime private constructor(context: Context) {
     private var latestLocalGesture: HandGestureMachine.EventType? = null
 
     init {
+        AavijaAnalytics.init(appContext, settingsStore.state.value.analyticsEnabled)
         AavijaSounds.init(appContext)
         AavijaSounds.enabled = settingsStore.state.value.soundEffectsEnabled
         gestureCamera.onEvent = { event ->
@@ -229,6 +230,7 @@ class AavijaRuntime private constructor(context: Context) {
     // MARK: - settings hooks
 
     fun applySettingsChange(updated: AavijaSettings) {
+        AavijaAnalytics.setEnabled(updated.analyticsEnabled)
         AavijaSounds.enabled = updated.soundEffectsEnabled
         gestureCamera.applySettings(updated.cameraLens, updated.gestureSensitivity)
         if (!updated.screenCaptureEnabled && screenCapture.isActive()) {

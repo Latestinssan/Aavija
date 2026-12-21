@@ -20,6 +20,18 @@ final class AavijaAppDelegate: NSObject, NSApplicationDelegate {
         NSApp.servicesProvider = nil
     }
 
+    func applicationDidBecomeActive(_ notification: Notification) {
+        DesktopAnalytics.shared.setActive(true)
+    }
+
+    func applicationDidResignActive(_ notification: Notification) {
+        DesktopAnalytics.shared.setActive(false)
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        DesktopAnalytics.shared.sessionEnded(reason: "process_terminated")
+    }
+
     func application(_ application: NSApplication, open urls: [URL]) {
         if let onOpenURLs {
             onOpenURLs(urls)
@@ -70,6 +82,12 @@ struct AavijaApp: App {
         let advertiser = macAdvertiser
 
         AavijaNotifications.shared.requestAuthorization()
+
+        // Opt-out is honored from the persisted setting; with no local
+        // AnalyticsConfig the calls are no-ops.
+        DesktopAnalytics.shared.setEnabled(MacSettingsStore.shared.usageAnalyticsEnabled)
+        DesktopAnalytics.shared.recordAppOpen()
+        DesktopAnalytics.shared.sessionStarted()
 
         listener.onPortReady = { port in
             advertiser.start(port: port)

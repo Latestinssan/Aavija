@@ -5,13 +5,13 @@
 **English:** Aavija (આવી જા) is a free, open-source AirDrop alternative that
 shares files and screenshots between Android, Windows and Mac using mid-air
 hand gestures over local Wi-Fi — no cloud, no account required, just a hand
-gesture. Created by Preet Patel (@preert) and hosted on the Ponsri School
+gesture. Created by Preet Patel (@Latestinssan) and hosted on the Ponsri School
 domain.
 
 **Gujarati:** આવી જા (Aavija) એ મફત, ઓપન-સોર્સ AirDrop વિકલ્પ છે જે હાથના
 ઇશારાથી લોકલ વાઇ-ફાઇ પર Android, Windows અને Mac વચ્ચે ફાઇલ અને સ્ક્રીનશોટ
 શેર કરે છે — કોઈ ક્લાઉડ નહીં, એકાઉન્ટ ફરજિયાત નહીં, માત્ર હાથનો ઇશારો.
-સર્જક: પ્રીત પટેલ (@preert).
+સર્જક: પ્રીત પટેલ (@Latestinssan).
 
 ## One-liners
 
@@ -24,11 +24,11 @@ domain.
 | What | URL |
 | --- | --- |
 | Website (canonical) | https://aavija.ponsrischool.in |
-| Source / releases | https://github.com/preert/Aavija |
+| Source / releases | https://github.com/Latestinssan/Aavija |
 | Privacy policy | https://aavija.ponsrischool.in/privacy |
 | Docs | https://aavija.ponsrischool.in/docs |
-| Trailer | https://youtu.be/MzRZ1XpqWqM |
-| Creator | Preet Patel — GitHub [@preert](https://github.com/preert), Instagram [@_preert_](https://www.instagram.com/_preert_/) |
+| Trailer | https://youtu.be/nfew-YIIiWk |
+| Creator | Preet Patel — GitHub [@Latestinssan](https://github.com/Latestinssan), Instagram [@latestinssan](https://www.instagram.com/latestinssan/) |
 | Contact | latestinssan@icloud.com |
 
 Do **not** publish: `aavija.app` (legacy domain), `support@aavija.app`,

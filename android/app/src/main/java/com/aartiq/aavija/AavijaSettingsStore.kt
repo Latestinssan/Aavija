@@ -34,6 +34,7 @@ data class AavijaSettings(
     val autoOpenReceivedPhotos: Boolean = true,
     val keepScreenAwake: Boolean = false,
     val maxFileSizeMb: Int = 200,
+    val analyticsEnabled: Boolean = true,
 ) {
     val maxFileBytes: Long
         get() = if (maxFileSizeMb <= 0) Long.MAX_VALUE else maxFileSizeMb.toLong() * 1024L * 1024L
@@ -59,6 +60,7 @@ class AavijaSettingsStore private constructor(context: Context) {
         private const val KEY_AUTO_OPEN_PHOTOS = "auto_open_received_photos"
         private const val KEY_KEEP_SCREEN_AWAKE = "keep_screen_awake"
         private const val KEY_MAX_FILE_SIZE_MB = "max_file_size_mb"
+        private const val KEY_ANALYTICS_ENABLED = "analytics_enabled"
 
         @Volatile
         private var instance: AavijaSettingsStore? = null
@@ -100,6 +102,7 @@ class AavijaSettingsStore private constructor(context: Context) {
             autoOpenReceivedPhotos = prefs.getBoolean(KEY_AUTO_OPEN_PHOTOS, true),
             keepScreenAwake = prefs.getBoolean(KEY_KEEP_SCREEN_AWAKE, false),
             maxFileSizeMb = prefs.getInt(KEY_MAX_FILE_SIZE_MB, 200),
+            analyticsEnabled = prefs.getBoolean(KEY_ANALYTICS_ENABLED, true),
         )
     }
 
@@ -118,6 +121,7 @@ class AavijaSettingsStore private constructor(context: Context) {
             .putBoolean(KEY_AUTO_OPEN_PHOTOS, updated.autoOpenReceivedPhotos)
             .putBoolean(KEY_KEEP_SCREEN_AWAKE, updated.keepScreenAwake)
             .putInt(KEY_MAX_FILE_SIZE_MB, updated.maxFileSizeMb)
+            .putBoolean(KEY_ANALYTICS_ENABLED, updated.analyticsEnabled)
             .apply()
     }
 
@@ -132,4 +136,5 @@ class AavijaSettingsStore private constructor(context: Context) {
     fun setHapticsEnabled(enabled: Boolean) = update { it.copy(hapticsEnabled = enabled) }
     fun setAutoOpenReceivedPhotos(enabled: Boolean) = update { it.copy(autoOpenReceivedPhotos = enabled) }
     fun setKeepScreenAwake(enabled: Boolean) = update { it.copy(keepScreenAwake = enabled) }
+    fun setAnalyticsEnabled(enabled: Boolean) = update { it.copy(analyticsEnabled = enabled) }
 }

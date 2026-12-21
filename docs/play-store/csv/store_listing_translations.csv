@@ -1,0 +1,167 @@
+﻿locale,language_name,app_title,title_chars_max_30,short_description,short_chars_max_80,full_description,full_chars_max_4000,whats_new_v4,whats_new_chars_max_500
+en-US,English (United States),Aavija — Gesture File Share,27,Hand-gesture file & screenshot sharing over Wi-Fi,49,"Aavija (આવી જા) lets you share files, photos, and screenshots between your Android phone, Mac, and Windows PC over your local Wi-Fi network using natural mid-air hand gestures.
+
+No cloud file relays, no cables, and no internet dependency for local transfers.
+
+HOW HAND GESTURES WORK
+• GRAB (Fist): Make a fist in front of your camera to hold a file, photo, or one-shot screenshot.
+• RELEASE (Open Palm): Open your palm toward the receiving device within 10 seconds to send it over local Wi-Fi.
+• On-Device Vision: Uses Google MediaPipe hand tracking locally — camera frames are processed in memory and never recorded or uploaded.
+
+KEY FEATURES
+• Cross-Platform Local Sharing: Pair Android phones with macOS, Windows PCs, or other Android devices on the same Wi-Fi network via mDNS discovery.
+• One-Shot Screenshot & File Beam: Capture a single screenshot on GRAB (with explicit system consent) or stage any file to beam across devices.
+• Auto-Stop Privacy Protection: Automatically turns off camera and screen capture when you minimize or close the app (customizable in Settings).
+• Edge-to-Edge Photo Viewer: Received images unfold cleanly with pinch-to-zoom (1x–5x), double-tap zoom, swipe-to-dismiss, and one-tap Save to Photos.
+• Magic Blackout Screen Mode: Dims the display while gesture detection stays active, with a home-screen widget shortcut.
+• Built-In Security:
+  - 6-digit PIN pairing with brute-force lockout protection
+  - End-to-end TLS 1.3 encryption with SHA-256 certificate fingerprint pinning
+  - Safe local saving to Downloads/Aavija
+• Searchable Settings & Bilingual UI: Supports English and Gujarati (ગુજરાતી), customizable camera lens & gesture sensitivity, on-device assistant, and optional Google Sign-In.",1731,"• Unified mid-air GRAB/RELEASE file & screenshot beaming
+• Camera & screen capture now auto-stop when minimized or closed (configurable)
+• New searchable Settings with camera lens, gesture sensitivity, sound, haptics & cache controls
+• Optional Google Sign-In with Firebase Auth & in-app account deletion
+• 100% offline on-device assistant (no external AI cloud calls)
+• TLS 1.3 security & Magic Blackout improvements",417
+en-IN,English (India),Aavija — Gesture File Share,27,Hand-gesture file & screenshot sharing over Wi-Fi,49,"Aavija (આવી જા) lets you share files, photos, and screenshots between your Android phone, Mac, and Windows PC over your local Wi-Fi network using natural mid-air hand gestures.
+
+No cloud uploads, no USB cables, and no mobile data usage for transfers.
+
+HOW HAND GESTURES WORK
+• GRAB (Fist): Make a fist in front of your camera to hold a file, photo, or one-shot screenshot.
+• RELEASE (Open Palm): Open your palm toward the receiving device within 10 seconds to beam it over Wi-Fi.
+• On-Device Vision: Powered by local Google MediaPipe hand tracking — camera frames stay in memory and are never recorded or uploaded.
+
+KEY FEATURES
+• Cross-Platform Wi-Fi Sharing: Connect Android phones with macOS, Windows PCs, or other Android phones on the same Wi-Fi via mDNS discovery.
+• Screenshot & File Beam: Capture a one-shot screenshot on GRAB or pick any file to send with a RELEASE gesture.
+• Auto-Stop Privacy Protection: Camera and screen capture turn off automatically when you minimize or close the app (toggleable in Settings).
+• Edge-to-Edge Photo Viewer: Pinch-to-zoom (1x–5x), double-tap zoom, swipe down to close, and save to Photos.
+• Magic Blackout Mode: Keeps gesture detection active on a pitch-black screen with a home-screen widget shortcut.
+• Zero-Trust Local Security: 6-digit PIN pairing, TLS 1.3 encryption, and SHA-256 certificate pinning.
+• Bilingual & Searchable Settings: English and Gujarati (ગુજરાતી) UI, camera lens & sensitivity controls, and optional Google Sign-In.",1487,"• Mid-air GRAB/RELEASE file & screenshot sharing over local Wi-Fi
+• Camera & screen capture auto-stop when minimized or closed (toggleable in Settings)
+• Searchable Settings with lens, gesture sensitivity, sound, haptics & cache cleanup
+• Optional Google Sign-In with in-app account deletion
+• 100% offline on-device assistant & TLS 1.3 pairing improvements",357
+gu,Gujarati (ગુજરાતી),આવી જા (Aavija) — ગેસ્ચર શેર,28,વાઇ-ફાઇ પર હાથના ઇશારે ફાઇલ અને સ્ક્રીનશોટ શેરિંગ,49,"આવી જા (Aavija) એ સ્થાનિક વાઇ-ફાઇ નેટવર્ક પર હાથના ઇશારાથી Android, Mac અને Windows વચ્ચે ફાઇલ, ફોટા અને સ્ક્રીનશોટ શેર કરવાની નેટિવ એપ છે.
+
+ટ્રાન્સફર માટે કોઈ ક્લાઉડ અપલોડ, કેબલ કે ઈન્ટરનેટ સર્વરની જરૂર નથી.
+
+હાથના ઇશારા કેવી રીતે કામ કરે છે:
+• GRAB (મુઠ્ઠી): ફાઇલ, ફોટો અથવા સ્ક્રીનશોટ પકડવા કેમેરા સામે મુઠ્ઠી બંધ કરો.
+• RELEASE (ખુલ્લી હથેળી): 10 સેકન્ડમાં બીજા ઉપકરણ તરફ હથેળી ખોલીને તરત મોકલો.
+• ઓન-ડિવાઇસ વિઝન: Google MediaPipe દ્વારા લોકલ હેન્ડ ટ્રેકિંગ — કેમેરા ફ્રેમ્સ રેકોર્ડ કે અપલોડ થતી નથી.
+
+મુખ્ય લક્ષણો:
+• ક્રોસ-પ્લેટફોર્મ શેરિંગ: એક જ વાઇ-ફાઇ પર Android, macOS અને Windows વચ્ચે ઝડપી ટ્રાન્સફર.
+• ઓટો-સ્ટોપ સુરક્ષા: એપ મિનિમાઇઝ કે બંધ કરતા કેમેરા અને સ્ક્રીન કેપ્ચર આપમેળે બંધ થાય છે (Settings માંથી બદલી શકાય).
+• એજ-ટુ-એજ ફોટો વ્યૂઅર: પિન્ચ-ટુ-ઝૂમ (1x–5x), ડબલ-ટેપ ઝૂમ અને સીધું Photos માં સેવ.
+• મેજિક બ્લેકઆઉટ મોડ: કાળી સ્ક્રીન પર પણ ગેસ્ચર ડિટેક્શન ચાલુ રહે છે.
+• સુરક્ષિત લોકલ નેટવર્ક: 6-અંક PIN પેરિંગ, TLS 1.3 એન્ક્રિપ્શન અને SHA-256 સર્ટિફિકેટ પિનિંગ.
+• સર્ચ સાથે એડવાન્સ Settings: કેમેરા લેન્સ, ગેસ્ચર સેન્સિટિવિટી, સાઉન્ડ, હેપ્ટિક્સ, ઓફલાઇન આસિસ્ટન્ટ અને વૈકલ્પિક Google Sign-In.",1106,"• હાથના GRAB/RELEASE ઇશારે ફાઇલ અને સ્ક્રીનશોટ શેરિંગ
+• એપ બંધ કે મિનિમાઇઝ થતા કેમેરા અને સ્ક્રીન કેપ્ચર આપમેળે બંધ થાય છે
+• સર્ચ સાથે નવા Settings: કેમેરા લેન્સ, સેન્સિટિવિટી, સાઉન્ડ અને કેશ ક્લીનઅપ
+• વૈકલ્પિક Google Sign-In અને એપમાંથી એકાઉન્ટ ડિલીટ સુવિધા
+• 100% ઓફલાઇન આસિસ્ટન્ટ અને TLS 1.3 સુરક્ષા સુધારા",309
+hi-IN,Hindi (हिन्दी),Aavija — जेस्चर फ़ाइल शेयर,26,वाई-फ़ाई पर हाथ के इशारों से फ़ाइल और स्क्रीनशॉट शेयर करें,58,"Aavija (આવી જા) एक नेटिव ऐप है जो आपके Android फोन, Mac और Windows PC के बीच लोकल Wi-Fi पर हाथ के इशारों से फ़ाइलें, फ़ोटो और स्क्रीनशॉट शेयर करने की सुविधा देता है।
+
+ट्रांसफ़र के लिए किसी क्लाउड सर्वर या केबल की आवश्यकता नहीं है।
+
+हाथ के इशारे कैसे काम करते हैं:
+• GRAB (मुट्ठी): फ़ाइल, फ़ोटो या वन-शॉट स्क्रीनशॉट पकड़ने के लिए कैमरे के सामने मुट्ठी बंद करें।
+• RELEASE (खुली हथेली): 10 सेकंड के भीतर दूसरे डिवाइस के सामने हथेली खोलें और तुरंत भेजें।
+• ऑन-डिवाइस विज़न: लोकल Google MediaPipe हैंड ट्रैकिंग — कैमरा फ़्रेम कभी रिकॉर्ड या अपलोड नहीं होते।
+
+मुख्य विशेषताएँ:
+• क्रॉस-प्लेटफ़ॉर्म Wi-Fi शेयरिंग: एक ही Wi-Fi पर Android, macOS और Windows डिवाइस को ऑटो-डिस्कवर करें।
+• ऑटो-स्टॉप प्राइवेसी: ऐप को मिनिमाइज़ या बंद करने पर कैमरा और स्क्रीन कैप्चर अपने आप बंद हो जाते हैं (Settings से बदला जा सकता है)।
+• एज-टू-एज फ़ोटो व्यूअर: पिंच-टू-ज़ूम (1x–5x), डबल-टैप ज़ूम और Photos में सेव करें।
+• मैजिक ब्लैकआउट मोड: काली स्क्रीन पर भी जेस्चर ट्रैकिंग और होम-स्क्रीन विजेट।
+• लोकल TLS 1.3 सुरक्षा: 6-अंकीय PIN पेयरिंग और SHA-256 सर्टिफ़िकेट पिनिंग।
+• सर्च के साथ Settings: कैमरा लेंस, जेस्चर सेंसिटिविटी, साउंड, हैप्टिक्स, ऑफ़लाइन असिस्टेंट और वैकल्पिक Google साइन-इन।",1166,"• हाथ के GRAB/RELEASE इशारों से फ़ाइल और स्क्रीनशॉट शेयरिंग
+• ऐप मिनिमाइज़ या बंद करने पर कैमरा और स्क्रीन कैप्चर अपने आप बंद
+• सर्च के साथ नए Settings: कैमरा लेंस, सेंसिटिविटी, साउंड और कैश क्लीनअप
+• वैकल्पिक Google Sign-In और इन-ऐप अकाउंट डिलीशन
+• 100% ऑफ़लाइन असिस्टेंट और TLS 1.3 सुधार",289
+es-ES,Spanish (Español),Aavija — Compartir por Gestos,29,Comparte archivos y capturas por Wi-Fi con gestos de la mano,60,"Aavija te permite compartir archivos, fotos y capturas de pantalla entre tu teléfono Android, Mac y PC con Windows a través de tu red Wi-Fi local mediante gestos naturales de la mano.
+
+Sin servidores en la nube, sin cables y sin consumo de datos móviles para las transferencias.
+
+CÓMO FUNCIONAN LOS GESTOS
+• GRAB (Puño cerrado): Cierra el puño frente a la cámara para sujetar un archivo, foto o captura instantánea.
+• RELEASE (Palma abierta): Abre la palma hacia el dispositivo receptor en menos de 10 segundos para enviarlo por Wi-Fi.
+• Visión en el dispositivo: Seguimiento manual local con Google MediaPipe; los fotogramas nunca se graban ni se suben.
+
+CARACTERÍSTICAS PRINCIPALES
+• Compartición local multiplataforma: Empareja Android con macOS, Windows u otros Android en la misma red Wi-Fi.
+• Protección Auto-Stop: La cámara y la captura de pantalla se apagan automáticamente al minimizar o cerrar la app (configurable en Ajustes).
+• Visor de fotos sin bordes: Pellizca para hacer zoom (1x–5x), doble toque y guardado directo en Fotos.
+• Modo Blackout Mágico: Pantalla en negro con detección de gestos activa y widget de acceso directo.
+• Seguridad TLS 1.3: Emparejamiento con PIN de 6 dígitos y fijación de certificados SHA-256.
+• Ajustes con búsqueda: Selector de lente, sensibilidad de gestos, sonidos, háptica, asistente 100% offline y acceso opcional con Google.",1373,"• Envío de archivos y capturas con gestos GRAB y RELEASE por Wi-Fi
+• Apagado automático de cámara y captura al minimizar o cerrar la app
+• Ajustes con búsqueda: lente, sensibilidad, sonido, vibración y caché
+• Inicio de sesión opcional con Google y eliminación de cuenta en la app
+• Asistente 100% local sin conexión y mejoras TLS 1.3",334
+fr-FR,French (Français),Aavija — Partage par Gestes,27,Partagez fichiers et captures en Wi-Fi par gestes de la main,60,"Aavija permet de partager des fichiers, photos et captures d'écran entre votre smartphone Android, votre Mac et votre PC Windows sur votre Wi-Fi local grâce à des gestes de la main.
+
+Sans relais cloud, sans câble et sans transfert de données vers des serveurs externes.
+
+COMMENT FONCTIONNENT LES GESTES
+• GRAB (Poing fermé) : Fermez le poing devant la caméra pour saisir un fichier, une photo ou une capture ponctuelle.
+• RELEASE (Main ouverte) : Ouvrez la paume vers l'appareil cible dans les 10 secondes pour l'envoyer en Wi-Fi.
+• Vision locale : Suivi de main Google MediaPipe sur l'appareil ; aucune image caméra n'est enregistrée ni envoyée.
+
+FONCTIONNALITÉS CLÉS
+• Partage local multiplateforme : Associez Android, macOS et Windows sur le même Wi-Fi via mDNS.
+• Arrêt automatique : La caméra et la capture d'écran s'éteignent automatiquement lorsque vous minimisez ou fermez l'app (réglable dans Paramètres).
+• Visionneuse plein écran : Zoom par pincement (1x–5x), double tap et enregistrement rapide.
+• Mode Blackout Magique : Écran noir avec détection gestuelle active et widget dédié.
+• Sécurité TLS 1.3 : Code PIN à 6 chiffres et épinglage de certificat SHA-256.
+• Paramètres avec recherche : Choix de l'objectif, sensibilité, sons, vibrations, assistant hors ligne et connexion Google optionnelle.",1308,"• Partage de fichiers et captures par gestes GRAB/RELEASE en Wi-Fi
+• Arrêt automatique de la caméra et capture à la fermeture ou réduction
+• Paramètres avec recherche : objectif, sensibilité, audio et cache
+• Connexion Google optionnelle et suppression du compte intégrée
+• Assistant 100% hors ligne et améliorations TLS 1.3",324
+de-DE,German (Deutsch),Aavija — Gesten-Dateifreigabe,29,Dateien & Screenshots per Handgeste über lokales WLAN teilen,60,"Mit Aavija teilst du Dateien, Fotos und Screenshots per Handgeste direkt zwischen Android-Smartphone, Mac und Windows-PC über dein lokales WLAN.
+
+Ohne Cloud-Relay, ohne Kabel und ohne Upload auf fremde Server.
+
+SO FUNKTIONIEREN DIE GESTEN
+• GRAB (Faust): Balle vor der Kamera eine Faust, um eine Datei, ein Foto oder einen Einzel-Screenshot aufzunehmen.
+• RELEASE (Offene Hand): Öffne innerhalb von 10 Sekunden die Handfläche Richtung Zielgerät zum Senden über WLAN.
+• Lokale Bilderkennung: Nutzt Google MediaPipe direkt auf dem Gerät — Kamerabilder werden weder gespeichert noch hochgeladen.
+
+HAUPTFUNKTIONEN
+• Plattformübergreifend: Verbinde Android mit macOS, Windows oder anderen Android-Geräten im selben WLAN per mDNS.
+• Auto-Stopp-Schutz: Kamera und Bildschirmaufnahme schalten sich beim Minimieren oder Schließen automatisch ab (in Einstellungen anpassbar).
+• Randloser Foto-Viewer: Pinch-to-Zoom (1x–5x), Doppeltipp und direktes Speichern.
+• Magic-Blackout-Modus: Schwarzer Bildschirm bei aktiver Gestenerkennung inklusive Startbildschirm-Widget.
+• TLS-1.3-Sicherheit: 6-stellige PIN-Kopplung und SHA-256-Zertifikats-Pinning.
+• Durchsuchbare Einstellungen: Kameraobjektiv, Empfindlichkeit, Ton, Haptik, Offline-Assistent und optionaler Google-Login.",1258,"• Dateifreigabe & Screenshots per GRAB/RELEASE-Handgeste im WLAN
+• Kamera & Bildschirmaufnahme stoppen automatisch beim Minimieren/Schließen
+• Durchsuchbare Einstellungen: Objektiv, Empfindlichkeit, Ton & Cache
+• Optionaler Google-Login mit Kontolöschung direkt in der App
+• 100% lokaler Offline-Assistent und TLS-1.3-Verbesserungen",332
+ja-JP,Japanese (日本語),Aavija — ジェスチャー共有,17,ローカルWi-Fi上で手のジェスチャーでファイルや画面を共有,30,"Aavija（આવી જા）は、ローカルWi-Fiネットワーク上で手のジェスチャーを使ってAndroidスマホ、Mac、Windows PC間でファイル・写真・スクリーンショットを共有できるネイティブアプリです。
+
+クラウド経由やケーブル接続は不要で、ローカル通信だけで完結します。
+
+ジェスチャーの使い方
+• GRAB（握る）：カメラの前で拳を握り、ファイル・写真・単発スクリーンショットを保持します。
+• RELEASE（開く）：10秒以内に受信側デバイスに向けて手のひらを開くとWi-Fiで送信されます。
+• オンデバイス認識：Google MediaPipeによる端末内処理。カメラ映像は録画・送信されません。
+
+主な機能
+• クロスプラットフォーム共有：同一Wi-Fi内のAndroid、macOS、Windows端末をmDNSで自動検出。
+• 自動停止プライバシー保護：アプリを最小化または終了するとカメラと画面キャプチャを自動停止（設定で変更可能）。
+• エッジツーエッジ画像ビューア：ピンチズーム（1x〜5x）、ダブルタップズーム、ワンタップ保存。
+• マジックブラックアウトモード：黒画面のままジェスチャー認識を維持し、ウィジェットから起動可能。
+• TLS 1.3セキュリティ：6桁PINペアリングとSHA-256証明書ピンニング。
+• 検索対応の設定画面：カメラレンズ切替、感度調整、効果音、触覚フィードバック、完全オフラインアシスタント、任意Googleログイン。",644,"• ローカルWi-FiでのGRAB/RELEASEジェスチャーによるファイル・画面共有
+• 最小化・終了時にカメラと画面キャプチャを自動停止（設定で切替可）
+• 検索機能付きの設定画面（レンズ・感度・効果音・キャッシュ削除）
+• 任意のGoogleサインインとアプリ内アカウント削除機能
+• 100%オフラインのアシスタントとTLS 1.3セキュリティ強化",178

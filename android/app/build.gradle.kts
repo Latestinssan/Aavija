@@ -14,8 +14,8 @@ android {
         applicationId = "com.aartiq.aavija"
         minSdk = 26          // Android 8.0 — matches the plan
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.2.8"
+        versionCode = 16
+        versionName = "1.3.0"
     }
 
     signingConfigs {

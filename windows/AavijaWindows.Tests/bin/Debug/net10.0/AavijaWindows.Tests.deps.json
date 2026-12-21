@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "AavijaWindows.Tests/1.0.0": {
+        "runtime": {
+          "AavijaWindows.Tests.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "AavijaWindows.Tests/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

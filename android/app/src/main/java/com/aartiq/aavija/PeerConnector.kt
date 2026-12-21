@@ -148,6 +148,13 @@ class PeerConnector(
     private var pushing = false
     private var pulling = false
 
+    /** Analytics scope for the byte-transfer phase only, so a retry cannot double count. */
+    @Volatile
+    private var activePushAnalytics: AavijaAnalytics.TransferScope? = null
+
+    @Volatile
+    private var activeReceiveAnalytics: AavijaAnalytics.TransferScope? = null
+
     /** A RELEASE matched while a screenshot was still being captured. */
     @Volatile
     private var pendingSendAfterCapture = false
@@ -638,6 +645,51 @@ class PeerConnector(
 
     // MARK: - file transfer
 
+    private fun beginPushAnalytics(file: OutgoingFile) {
+        activePushAnalytics = AavijaAnalytics.beginTransfer(
+            direction = "sent",
+            sourcePlatform = AnalyticsModel.PLATFORM_ANDROID,
+            destinationPlatform = AnalyticsModel.PLATFORM_ANDROID,
+            fileCategory = AnalyticsModel.fileCategoryFromExtension(file.name),
+            sizeBytes = file.size,
+        )
+    }
+
+    private fun finishPushSuccess() {
+        val scope = activePushAnalytics ?: return
+        activePushAnalytics = null
+        // The other phone explicitly confirmed a hash-verified write.
+        AavijaAnalytics.transferSucceeded(scope, AnalyticsModel.CONFIRMATION_RECEIVER_VERDICT)
+    }
+
+    private fun finishPushFailure() {
+        val scope = activePushAnalytics ?: return
+        activePushAnalytics = null
+        AavijaAnalytics.transferFailed(scope)
+    }
+
+    private fun beginReceiveAnalytics(header: FileTransfer.Header) {
+        activeReceiveAnalytics = AavijaAnalytics.beginTransfer(
+            direction = "received",
+            sourcePlatform = AnalyticsModel.PLATFORM_ANDROID,
+            destinationPlatform = AnalyticsModel.PLATFORM_ANDROID,
+            fileCategory = AnalyticsModel.fileCategoryFromExtension(header.filename),
+            sizeBytes = header.size,
+        )
+    }
+
+    private fun finishReceiveSuccess() {
+        val scope = activeReceiveAnalytics ?: return
+        activeReceiveAnalytics = null
+        AavijaAnalytics.transferSucceeded(scope, AnalyticsModel.CONFIRMATION_RECEIVER_COMMIT)
+    }
+
+    private fun finishReceiveFailure() {
+        val scope = activeReceiveAnalytics ?: return
+        activeReceiveAnalytics = null
+        AavijaAnalytics.transferFailed(scope)
+    }
+
     private fun maybePush() {
         if (!targetActive) return
         synchronized(transferLock) {
@@ -649,6 +701,7 @@ class PeerConnector(
                 pushQueuedFile()
             } catch (e: Exception) {
                 Log.e(TAG, "Push failed", e)
+                finishPushFailure()
                 advertiser.reportPeerTransfer(
                     "Failed to send: ${e.message ?: "unknown error"}",
                     failed = true,
@@ -670,6 +723,7 @@ class PeerConnector(
                 pullFromPeer()
             } catch (e: Exception) {
                 Log.e(TAG, "Pull failed", e)
+                finishReceiveFailure()
                 advertiser.reportPeerTransfer(
                     "Failed to receive: ${e.message ?: "unknown error"}",
                     failed = true,
@@ -702,9 +756,11 @@ class PeerConnector(
             isSending = true,
         )
         AavijaSounds.transferStart()
+        beginPushAnalytics(file)
 
         connect(target).use { connection ->
             if (PeerProtocol.parseChallengeSalt(FileTransfer.readLine(connection.input)) == null) {
+                finishPushFailure()
                 advertiser.reportPeerTransfer("The other phone sent a bad challenge.", failed = true)
                 return
             }
@@ -715,6 +771,7 @@ class PeerConnector(
             )
             val auth = PeerProtocol.parseVerdict(FileTransfer.readLine(connection.input))
             if (auth?.type != "authenticated") {
+                finishPushFailure()
                 refuseTransfer(peer, "send", auth?.reason)
                 return
             }
@@ -733,6 +790,7 @@ class PeerConnector(
 
             val reply = PeerProtocol.parseVerdict(FileTransfer.readLine(connection.input))
             if (reply?.type == "received") {
+                finishPushSuccess()
                 advertiser.removeOutgoing(file)
                 advertiser.markFileGrabbed(false)
                 AavijaSounds.transferComplete()
@@ -752,6 +810,7 @@ class PeerConnector(
                     failed = false,
                 )
             } else {
+                finishPushFailure()
                 advertiser.reportPeerTransfer(
                     "Failed to send ${file.name}: ${reply?.reason ?: "no reply"}",
                     failed = true,
@@ -819,6 +878,7 @@ class PeerConnector(
             isReceiving = true,
         )
         AavijaSounds.transferStart()
+        beginReceiveAnalytics(header)
 
         val runtime = AavijaRuntime.get(context)
         if (!runtime.uiVisible) {
@@ -828,6 +888,7 @@ class PeerConnector(
         val sink = try {
             ReceivedFiles.open(context, header.filename)
         } catch (e: Exception) {
+            finishReceiveFailure()
             advertiser.reportPeerTransfer(
                 "Could not save ${header.filename}",
                 failed = true,
@@ -839,6 +900,8 @@ class PeerConnector(
             val got = FileTransfer.receive(connection.input, sink.output, header.size)
             if (got == header.sha256Hex) {
                 val uri = sink.commit()
+                // Authoritative success: receiver hash-verified and committed the write.
+                finishReceiveSuccess()
                 AavijaSounds.transferComplete()
                 AavijaNotifications.notifyFileReceived(context, uri, header.filename, peer.name)
                 AavijaRuntime.get(context).historyStore.add(
@@ -856,6 +919,7 @@ class PeerConnector(
                 )
             } else {
                 sink.abort()
+                finishReceiveFailure()
                 advertiser.reportPeerTransfer(
                     "Deleted ${header.filename}: hash mismatch",
                     failed = true,
@@ -863,6 +927,7 @@ class PeerConnector(
             }
         } catch (e: Exception) {
             sink.abort()
+            finishReceiveFailure()
             advertiser.reportPeerTransfer(
                 "Transfer failed: ${e.message ?: "unknown error"}",
                 failed = true,

@@ -72,6 +72,7 @@ class ShareActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val runtime = AavijaRuntime.get(this)
+        AavijaAnalytics.logAppOpen()
         runtime.ensureNetworkStarted()
         runtime.startDiscovery()
 
@@ -116,6 +117,16 @@ class ShareActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        AavijaAnalytics.onActivityStarted()
+    }
+
+    override fun onStop() {
+        AavijaAnalytics.onActivityStopped()
+        super.onStop()
     }
 
     private fun preparedSummary(files: List<PendingOutbox.PreparedFile>): String =

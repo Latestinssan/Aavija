@@ -22,6 +22,7 @@ namespace Aavija;
 public partial class MainWindow : Window
 {
     private readonly AppSettingsStore _settingsStore = new();
+    private DesktopAnalytics.TransferToken? _activeAnalytics;
     private readonly PairingStore _store = new();
     private readonly ListenerStore _listenerStore = new();
     private readonly TransferHistoryStore _historyStore = new();
@@ -51,6 +52,7 @@ public partial class MainWindow : Window
     {
         ("Come here.", "Aavija brings files to you over your local Wi-Fi.", "Begin"),
         ("Find your phone.", "Put both devices on the same Wi-Fi, then open Aavija on your phone.", "Next"),
+        ("Sign in with Google (optional).", "Skip if you prefer. Signing in only links your account for optional cloud features; local Wi-Fi transfers and pairing never need it.", "Continue"),
         ("Confirm the PIN.", "Choose this PC on your phone. Enter the one-time PIN shown here to pair securely.", "Next"),
         ("Share with a gesture.", "Enable Gesture Eye when you want it. A fist grabs; an open palm releases within ten seconds.", "Finish setup"),
     };
@@ -115,6 +117,12 @@ public partial class MainWindow : Window
         _client.TransferStarted += (dir, name, total) => Dispatcher.Invoke(() =>
         {
             _sound.PlayTransferStart();
+            _activeAnalytics = DesktopAnalytics.TransferStarted(
+                dir == TransferDirection.Sent ? "sent" : "received",
+                dir == TransferDirection.Sent ? "windows" : "android",
+                dir == TransferDirection.Sent ? "android" : "windows",
+                name,
+                total);
             TransferOrb.ShowTransfer(dir, name, total);
             ShowHud(GestureHudPhase.Sharing, dir == TransferDirection.Sent ? "જતું છે • Sending" : "આવતું છે • Receiving", name, autoHide: false);
         });
@@ -124,6 +132,9 @@ public partial class MainWindow : Window
         });
         _client.TransferCompleted += record => Dispatcher.Invoke(() =>
         {
+            // Confirmed success: peer verified the hash / acknowledged the write.
+            DesktopAnalytics.TransferSucceeded(_activeAnalytics, record.Direction == TransferDirection.Received ? "receiver_commit" : "receiver_verdict");
+            _activeAnalytics = null;
             TransferOrb.HideOverlay();
             _sound.PlayTransferComplete();
             _historyStore.Add(record);
@@ -141,6 +152,8 @@ public partial class MainWindow : Window
         });
         _client.TransferFailed += (name, reason) => Dispatcher.Invoke(() =>
         {
+            DesktopAnalytics.TransferFailed(_activeAnalytics);
+            _activeAnalytics = null;
             TransferOrb.HideOverlay();
             ShowHud(GestureHudPhase.Failure, "Transfer failed", $"{name}: {reason}");
             _trayIcon?.ShowBalloonTip(3500, "Aavija • Transfer Failed", $"{name}: {reason}", WinForms.ToolTipIcon.Error);
@@ -259,6 +272,7 @@ public partial class MainWindow : Window
 
     private void CleanupBeforeExit()
     {
+        DesktopAnalytics.SessionEnded("process_terminated");
         _pipeCts.Cancel();
         _outboxTimer.Stop();
         _discoveryTimer.Stop();
@@ -388,6 +402,40 @@ public partial class MainWindow : Window
         GuideBody.Text = page.Body;
         GuideNextButton.Content = page.Action;
         GuideBackButton.Visibility = _guideStep == 0 ? Visibility.Collapsed : Visibility.Visible;
+
+        var onSignInPage = page.Title.StartsWith("Sign in", StringComparison.Ordinal);
+        GuideSignInButton.Visibility = onSignInPage ? Visibility.Visible : Visibility.Collapsed;
+        GuideSignInStatus.Visibility = onSignInPage ? Visibility.Visible : Visibility.Collapsed;
+        if (onSignInPage)
+        {
+            GuideSignInButton.Content = DesktopAuthService.CurrentUser is null ? "Sign in with Google" : "Sign out";
+            GuideSignInStatus.Text = DesktopAuthService.CurrentUser is { } user
+                ? $"Signed in as {user.Email}. This is optional and never sent to analytics."
+                : DesktopAuthService.IsConfigured
+                    ? "Optional. Continue without signing in if you prefer."
+                    : "Google sign-in is not configured in this build. You can continue without it.";
+        }
+    }
+
+    private async void GuideSignIn_Click(object sender, RoutedEventArgs e)
+    {
+        if (DesktopAuthService.CurrentUser is not null)
+        {
+            DesktopAuthService.SignOut();
+            UpdateGuidePage();
+            return;
+        }
+        GuideSignInButton.IsEnabled = false;
+        GuideSignInStatus.Text = "Waiting for your browser…";
+        try
+        {
+            await DesktopAuthService.SignInAsync();
+        }
+        finally
+        {
+            GuideSignInButton.IsEnabled = true;
+            UpdateGuidePage();
+        }
     }
 
     private void GuideNext_Click(object sender, RoutedEventArgs e)
@@ -1061,6 +1109,10 @@ public partial class MainWindow : Window
             });
             _listener.FileReceived += rec => Dispatcher.Invoke(() =>
             {
+                // The listener emits this only after the hash was verified and
+                // the file was moved to its final path.
+                var token = DesktopAnalytics.TransferStarted("received", "android", "windows", rec.FileName, rec.SizeBytes);
+                DesktopAnalytics.TransferSucceeded(token, "receiver_commit");
                 _sound.PlayTransferComplete();
                 _historyStore.Add(rec);
                 if (rec.IsImage && Settings.AutoOpenReceivedImages)
@@ -1250,6 +1302,7 @@ public partial class MainWindow : Window
         TrayCloseToggle.IsChecked = Settings.MinimizeToTrayOnClose;
         AutoGestureToggle.IsChecked = Settings.AutoStartGestureMode;
         StartWithWindowsToggle.IsChecked = IsStartupEnabled();
+        AnalyticsToggle.IsChecked = Settings.UsageAnalyticsEnabled;
         TargetEntireScreenRadio.IsChecked = Settings.ScreenshotMode == ScreenshotMode.EntireScreen;
         TargetActiveWindowRadio.IsChecked = Settings.ScreenshotMode == ScreenshotMode.ActiveApp;
         _suppressUiEvents = false;
@@ -1267,6 +1320,8 @@ public partial class MainWindow : Window
         Settings.AutoOpenReceivedImages = AutoOpenImagesToggle.IsChecked == true;
         Settings.MinimizeToTrayOnClose = TrayCloseToggle.IsChecked == true;
         Settings.AutoStartGestureMode = AutoGestureToggle.IsChecked == true;
+        Settings.UsageAnalyticsEnabled = AnalyticsToggle.IsChecked == true;
+        DesktopAnalytics.SetEnabled(Settings.UsageAnalyticsEnabled);
         _settingsStore.Save();
         if (prevDiscovery != Settings.AutoDiscoveryEnabled)
         {
@@ -1369,6 +1424,62 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             SetStatus($"Could not open: {ex.Message}");
+        }
+    }
+
+    private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        CheckUpdateButton.IsEnabled = false;
+        InstallUpdateButton.IsEnabled = false;
+        UpdateStatusText.Text = "Checking Microsoft Store for updates…";
+        try
+        {
+            bool available = await WinGetUpdater.CheckAsync();
+            InstallUpdateButton.IsEnabled = available;
+            UpdateStatusText.Text = available
+                ? "An update is available."
+                : "No update found for the Store package. If WinGet cannot identify this installation, check Microsoft Store.";
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            UpdateStatusText.Text = "WinGet was not found. Install or update App Installer from Microsoft Store.";
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = $"Could not check for updates. {ex.Message}";
+        }
+        finally
+        {
+            CheckUpdateButton.IsEnabled = true;
+        }
+    }
+
+    private void InstallUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        var answer = System.Windows.MessageBox.Show(
+            "Aavija will close and open WinGet to install the update. Continue?",
+            "Update Aavija", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (answer != MessageBoxResult.Yes) return;
+        try
+        {
+            WinGetUpdater.StartUpgrade();
+            ForceQuit();
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = $"Could not start the update. {ex.Message}";
+        }
+    }
+
+    private void OpenStore_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo { FileName = WinGetUpdater.StoreUrl, UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = $"Could not open Microsoft Store. {ex.Message}";
         }
     }
 

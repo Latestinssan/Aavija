@@ -133,6 +133,10 @@ fun SettingsSheet(
         searchQuery,
         "account deletion", "delete data", "remove account", "erase", "privacy",
     )
+    val matchUsageAnalytics = matchesQuery(
+        searchQuery,
+        "usage analytics", "analytics", "firebase analytics", "telemetry", "tracking", "opt out", "privacy", "data",
+    )
 
     val matchAutoStop = matchesQuery(
         searchQuery,
@@ -217,7 +221,7 @@ fun SettingsSheet(
         "about", "version", "credits", "instagram", "website", "preet", "legal",
     )
 
-    val anyVisible = matchAuthCard || matchPrivacyPolicy || matchAccountDeletionLink ||
+    val anyVisible = matchAuthCard || matchPrivacyPolicy || matchAccountDeletionLink || matchUsageAnalytics ||
         matchAutoStop || matchScreenCapture || matchCameraLens || matchSensitivity ||
         matchAutoDiscovery || matchAutoOpenPhotos || matchMaxFileSize ||
         matchTheme || matchSounds || matchHaptics || matchKeepAwake ||
@@ -366,7 +370,7 @@ fun SettingsSheet(
                     }
 
                     // Section 0: Google Account, Privacy & Data Deletion
-                    if (matchAuthCard || matchPrivacyPolicy || matchAccountDeletionLink) {
+                    if (matchAuthCard || matchPrivacyPolicy || matchAccountDeletionLink || matchUsageAnalytics) {
                         SettingsSection(icon = Icons.Filled.Security, title = "Account, Privacy & Data", isDark = isDark) {
                             if (matchAuthCard) {
                                 if (authUser != null) {
@@ -579,8 +583,21 @@ fun SettingsSheet(
                                 )
                             }
 
-                            if (matchAccountDeletionLink) {
+                            if (matchUsageAnalytics) {
                                 if (matchAuthCard || matchPrivacyPolicy) Spacer(Modifier.height(10.dp))
+                                SettingsToggleRow(
+                                    title = "Usage Analytics",
+                                    subtitle = "Share pseudonymous app usage events (launches, session length, transfer outcomes and offline status) with Firebase. No file names, contents, contacts or account data are sent. Local Wi-Fi transfers work either way.",
+                                    checked = settings.analyticsEnabled,
+                                    onCheckedChange = { enabled ->
+                                        updateSettings { runtime.settingsStore.setAnalyticsEnabled(enabled) }
+                                    },
+                                    isDark = isDark,
+                                )
+                            }
+
+                            if (matchAccountDeletionLink) {
+                                if (matchAuthCard || matchPrivacyPolicy || matchUsageAnalytics) Spacer(Modifier.height(10.dp))
                                 SettingsActionRow(
                                     icon = Icons.Filled.DeleteOutline,
                                     title = "Account & Data Deletion Guide",
@@ -801,7 +818,7 @@ fun SettingsSheet(
                                 SettingsActionRow(
                                     icon = Icons.Filled.Movie,
                                     title = "Replay Intro",
-                                    desc = "Watch the six-scene first-launch walkthrough again.",
+                                    desc = "Watch the seven-scene first-launch walkthrough again.",
                                     onClick = {
                                         onDismiss()
                                         onOpenGuide()
@@ -1027,11 +1044,11 @@ fun SettingsSheet(
                                         shape = RoundedCornerShape(10.dp),
                                         color = if (isDark) Color(0xFF19233C) else Color(0xFFE2E8F0),
                                         modifier = Modifier.clickable {
-                                            openExternalUrl(context, "https://www.instagram.com/_preert_/")
+                                            openExternalUrl(context, "https://www.instagram.com/latestinssan/")
                                         },
                                     ) {
                                         Text(
-                                            text = "📸 @_preert_",
+                                            text = "📸 @latestinssan",
                                             fontSize = 11.5.sp,
                                             fontWeight = FontWeight.SemiBold,
                                             color = Color(0xFFFF4081),

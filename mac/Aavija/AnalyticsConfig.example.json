@@ -1,0 +1,6 @@
+{
+  "firebaseAppId": "1:REPLACE_WITH_PROJECT_NUMBER:android:REPLACE_WITH_APP_ID",
+  "measurementId": "G-REPLACE_ME",
+  "apiSecret": "REPLACE_WITH_GA4_MEASUREMENT_PROTOCOL_SECRET",
+  "debugMode": false
+}

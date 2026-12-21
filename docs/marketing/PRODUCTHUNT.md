@@ -52,7 +52,7 @@ Hand-gesture file sharing across Android, Windows & Mac
 ### Description (495 / 500)
 
 ```text
-Grab a file mid-air, release it on another device. Aavija brings hand-gesture sharing to Android, Windows and Mac over local Wi-Fi — no cloud, no account required. Fists grab, open palms release; transfers run over TLS 1.3 with 6-digit PIN pairing; camera frames stay on-device. Free and open source (MIT), 100% native Swift, Kotlin and C#. Works on macOS 14+, Android 8.0+ and Windows 10 2004+ (gestures beta). Google Play and Microsoft Store: coming soon. Trailer: https://youtu.be/MzRZ1XpqWqM
+Grab a file mid-air, release it on another device. Aavija brings hand-gesture sharing to Android, Windows and Mac over local Wi-Fi — no cloud, no account required. Fists grab, open palms release; transfers run over TLS 1.3 with 6-digit PIN pairing; camera frames stay on-device. Free and open source (MIT), 100% native Swift, Kotlin and C#. Works on macOS 14+, Android 8.0+ and Windows 10 2004+ (gestures beta). Google Play and Microsoft Store: coming soon. Trailer: https://youtu.be/nfew-YIIiWk
 ```
 
 ### First maker comment (HTML: `<p>`, `<ul>`, `<li>`, `<strong>`, `<em>`, `<a>`, `<br>`)
@@ -65,7 +65,7 @@ Grab a file mid-air, release it on another device. Aavija brings hand-gesture sh
 <li><strong>Private by design:</strong> TLS 1.3 with certificate pinning, 6-digit PIN pairing, camera frames processed on-device and never recorded</li>
 <li><strong>Open source (MIT):</strong> 100% native — Swift/SwiftUI, Kotlin/Compose, C# WPF. No Flutter, no Electron</li>
 </ul>
-<p>Grab it at <a href="https://aavija.ponsrischool.in">aavija.ponsrischool.in</a> · <a href="https://github.com/preert/Aavija">source on GitHub</a> · <a href="https://youtu.be/MzRZ1XpqWqM">watch the trailer</a>. I'd love your feedback — especially on the gesture flow!</p>
+<p>Grab it at <a href="https://aavija.ponsrischool.in">aavija.ponsrischool.in</a> · <a href="https://github.com/Latestinssan/Aavija">source on GitHub</a> · <a href="https://youtu.be/nfew-YIIiWk">watch the trailer</a>. I'd love your feedback — especially on the gesture flow!</p>
 ```
 
 ### Other fields
@@ -74,12 +74,12 @@ Grab a file mid-air, release it on another device. Aavija brings hand-gesture sh
 | --- | --- |
 | Website | `https://aavija.ponsrischool.in` |
 | Pricing | `free` |
-| Open source | `true` (source: `github.com/preert/Aavija`) |
+| Open source | `true` (source: `github.com/Latestinssan/Aavija`) |
 | Solo maker | `true` |
-| Video URL | `https://youtu.be/MzRZ1XpqWqM` (official trailer) |
-| Additional links | `https://github.com/preert/Aavija` |
+| Video URL | `https://youtu.be/nfew-YIIiWk` (official trailer) |
+| Additional links | `https://github.com/Latestinssan/Aavija` |
 | Support email | `latestinssan@icloud.com` |
-| Twitter handle | none — do not invent one (Instagram `@_preert_` is the real channel) |
+| Twitter handle | none — do not invent one (Instagram `@latestinssan` is the real channel) |
 
 ---
 
@@ -142,7 +142,7 @@ gallery images are recommended.
 - [ ] Landing page live at `https://aavija.ponsrischool.in` (✅ deployed)
 - [ ] `/privacy` and `/account-deletion` pages live (PH asks for these)
 - [ ] `LICENSE` (MIT) in the repo so "open source (MIT)" is verifiable (✅ added)
-- [ ] Trailer public/unlisted on YouTube: `https://youtu.be/MzRZ1XpqWqM`
+- [ ] Trailer public/unlisted on YouTube: `https://youtu.be/nfew-YIIiWk`
 - [ ] Gallery images staged and attached (section 3) (✅ 6/6 attached)
 - [ ] Draft created and reviewed field-by-field (section 1) (✅ launch 1357750)
 - [ ] Launch day picked and confirmed with `get_launch_context` — **still open**
@@ -151,7 +151,7 @@ gallery images are recommended.
 ## 6. Launch-day plan (00:01 PT)
 
 1. Comment with the maker comment above the moment it goes live.
-2. Share the PH link on Instagram (`@_preert_`) and relevant communities —
+2. Share the PH link on Instagram (`@latestinssan`) and relevant communities —
    ask for feedback, **never ask for votes** (PH policy).
 3. Reply to every comment within the first hours; the FAQ answers in section 7
    cover the predictable questions.
@@ -171,7 +171,7 @@ gallery images are recommended.
   work today; Mac ↔ Windows is coming soon.
 - **Is it on Google Play / Microsoft Store?** Both are coming soon — today the
   downloads are the GitHub releases (DMG, APK, MSIX/EXE).
-- **Who made it?** Preet Patel (Instagram `@_preert_`), open source under MIT,
+- **Who made it?** Preet Patel (Instagram `@latestinssan`), open source under MIT,
   hosted on the Ponsri School domain.
 
 ## 8. Claims rules (non-negotiable)

@@ -33,6 +33,9 @@ public class AppSettings
     public bool GestureModeFollowsHold { get; set; } = true;
     public bool HasSeenSetupGuide { get; set; } = false;
     public bool CameraPermissionGranted { get; set; } = false;
+
+    /// <summary>Opt-out for pseudonymous usage analytics. No file data is ever collected.</summary>
+    public bool UsageAnalyticsEnabled { get; set; } = true;
 }
 
 public class AppSettingsStore

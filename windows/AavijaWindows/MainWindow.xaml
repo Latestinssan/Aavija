@@ -915,6 +915,14 @@
 
                       <Grid Margin="0,0,0,12">
                         <StackPanel>
+                          <TextBlock Text="Usage Analytics" FontSize="13.5" FontWeight="SemiBold" />
+                          <TextBlock Text="Share pseudonymous app opens, foreground session length, transfer outcomes and offline status. No file names, contents, contacts or account data. Windows local transfers work either way." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <CheckBox x:Name="AnalyticsToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AavijaToggleSwitchStyle}" Click="SettingsToggle_Click" />
+                      </Grid>
+
+                      <Grid Margin="0,0,0,12">
+                        <StackPanel>
                           <TextBlock Text="Gesture Sensitivity" FontSize="13.5" FontWeight="SemiBold" />
                           <TextBlock Text="Balance speed vs stability for mid-air GRAB and RELEASE detection." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
                         </StackPanel>
@@ -938,6 +946,19 @@
                           <ComboBoxItem Content="Unlimited" Tag="0" />
                         </ComboBox>
                       </Grid>
+                    </StackPanel>
+                  </Border>
+
+                  <Border Style="{StaticResource GlassCardStyle}">
+                    <StackPanel>
+                      <TextBlock Text="App updates" FontSize="13.5" FontWeight="SemiBold" />
+                      <TextBlock Text="Check the Microsoft Store version of Aavija using WinGet. Checking accepts the Microsoft Store source agreement." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,3,0,10" />
+                      <WrapPanel>
+                        <Button x:Name="CheckUpdateButton" Content="Check for updates" Click="CheckUpdate_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" />
+                        <Button x:Name="InstallUpdateButton" Content="Install update" Click="InstallUpdate_Click" IsEnabled="False" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,8" />
+                        <Button Content="Open Microsoft Store" Click="OpenStore_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" />
+                      </WrapPanel>
+                      <TextBlock x:Name="UpdateStatusText" Text="Ready to check." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
                     </StackPanel>
                   </Border>
 
@@ -970,6 +991,8 @@
                       <TextBlock x:Name="GuideTitle" Grid.Row="2" Text="Come here." FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,4"/>
                       <StackPanel Grid.Row="3">
                         <TextBlock x:Name="GuideBody" Text="Aavija brings files to you over your local Wi-Fi." FontSize="12.5" Foreground="#FFB9D0D8" TextWrapping="Wrap" TextAlignment="Center" Margin="12,2,12,12"/>
+                        <Button x:Name="GuideSignInButton" Content="Sign in with Google" Click="GuideSignIn_Click" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Center" Margin="0,0,0,10" Visibility="Collapsed"/>
+                        <TextBlock x:Name="GuideSignInStatus" FontSize="11.5" Foreground="#FF94A3B8" TextWrapping="Wrap" TextAlignment="Center" Margin="12,0,12,10" Visibility="Collapsed"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                           <Button x:Name="GuideBackButton" Content="Back" Click="GuideBack_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" Visibility="Collapsed"/>
                           <Button x:Name="GuideNextButton" Content="Begin" Click="GuideNext_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0"/>

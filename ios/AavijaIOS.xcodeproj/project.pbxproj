@@ -1,0 +1,450 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0CE94A4A05A2CCF163B870C6 /* GestureDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAC6060CEF757BAC522E628 /* GestureDetector.swift */; };
+		123F33872D27CD0162748DB8 /* DesktopAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE32AF4917AD283CD16E256A /* DesktopAnalytics.swift */; };
+		14972BDE9989F02E6D459F49 /* MacListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B2FE6256B11C3CE6C98016 /* MacListener.swift */; };
+		1893137B18A5C2DD23AC07B4 /* IOSPairingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BF30821B6331E43F46BC407 /* IOSPairingStore.swift */; };
+		24279BC3A358FEA38FA9FB0D /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235EB9FA478C17E752115E00 /* Browser.swift */; };
+		3C08EC5AF6677FA7C3869BA2 /* AavijaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BA601B590E685579C6E70F /* AavijaApp.swift */; };
+		3ED826010E725456005828B7 /* MacAdvertiser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D29F60C912803591C373F517 /* MacAdvertiser.swift */; };
+		4311F346369DBD2853F14AA4 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0912A03820DE9B43A3F7E5B8 /* RootView.swift */; };
+		4864F90A96F7A8897930CAAF /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 1436ACB23DB80B058170F722 /* FirebaseAuth */; };
+		59A7F7E76A53A424F37CFD9F /* IOSHandCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = F19B613060D06A0BF70AE542 /* IOSHandCamera.swift */; };
+		61872E5925FD71A8B2137117 /* TlsIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6FFFCAFB1A7B42DBDFBC49 /* TlsIdentity.swift */; };
+		639D8990026FD7547831D7D3 /* GestureMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F80C155F1E7A272C2767C7 /* GestureMatcher.swift */; };
+		6EE2AA2873DCA34A56C31FE3 /* AccountCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D6F6DC2D13B9B19C678FC1 /* AccountCard.swift */; };
+		77878FC60947FDA5F541BDF5 /* TransferHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D21040B46AB6A7B4B311842 /* TransferHistoryStore.swift */; };
+		9029096781E0A0D82F11348A /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9C3616CB73C21881B0834AE /* Pairing.swift */; };
+		92C8722FEEDE3B6C5F7F255F /* IOSSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B868953B4FE162F13A8A338 /* IOSSettingsStore.swift */; };
+		98D1B78AAF3376E555A07D22 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2406DF89E511DC03E60B1AAF /* FirebaseCore */; };
+		A5FBBC2970EB2D2DF6AEE7DE /* PlatformGlue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47FA70DD0F9DB961A7BFB9F7 /* PlatformGlue.swift */; };
+		AB0C2AD5C89A51206FAABB26 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BF1D56EC44FF8056D074DDC8 /* GoogleService-Info.plist */; };
+		B06DC0BB31021A424BC320E3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4028B3C9A074FFF43D8821 /* OnboardingView.swift */; };
+		BDD05C5E1D6EEBE607A59881 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D0FFB8AB362DFE6378A0AE41 /* FirebaseFirestore */; };
+		BF16F66CDD3F0FF9AC362C68 /* IOSBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFE09D6FACEBF2059C9B50D /* IOSBrowser.swift */; };
+		D5085CA6C12FFA1DA1383A86 /* FileReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2889198AC2FCBD436947F3 /* FileReceiver.swift */; };
+		D52A2B9BFE21CBBB2F75CF46 /* IOSFirebaseAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEF0092C810B4F1FD823D3F /* IOSFirebaseAccount.swift */; };
+		E5177C5A8A8BD8A025CC6324 /* IOSConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E9A434EC4846DB4653B2ED /* IOSConnector.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01B2FE6256B11C3CE6C98016 /* MacListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacListener.swift; sourceTree = "<group>"; };
+		0912A03820DE9B43A3F7E5B8 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		0B6FFFCAFB1A7B42DBDFBC49 /* TlsIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TlsIdentity.swift; sourceTree = "<group>"; };
+		0BF30821B6331E43F46BC407 /* IOSPairingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSPairingStore.swift; sourceTree = "<group>"; };
+		0D21040B46AB6A7B4B311842 /* TransferHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferHistoryStore.swift; sourceTree = "<group>"; };
+		1A2889198AC2FCBD436947F3 /* FileReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReceiver.swift; sourceTree = "<group>"; };
+		235EB9FA478C17E752115E00 /* Browser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
+		29061FDC34251A65A31C1FC3 /* Aavija.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Aavija.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B868953B4FE162F13A8A338 /* IOSSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSSettingsStore.swift; sourceTree = "<group>"; };
+		47FA70DD0F9DB961A7BFB9F7 /* PlatformGlue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformGlue.swift; sourceTree = "<group>"; };
+		5B4028B3C9A074FFF43D8821 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		64D6F6DC2D13B9B19C678FC1 /* AccountCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountCard.swift; sourceTree = "<group>"; };
+		6DEF0092C810B4F1FD823D3F /* IOSFirebaseAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSFirebaseAccount.swift; sourceTree = "<group>"; };
+		70F80C155F1E7A272C2767C7 /* GestureMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureMatcher.swift; sourceTree = "<group>"; };
+		8BAC6060CEF757BAC522E628 /* GestureDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureDetector.swift; sourceTree = "<group>"; };
+		A2E9A434EC4846DB4653B2ED /* IOSConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSConnector.swift; sourceTree = "<group>"; };
+		AAFE09D6FACEBF2059C9B50D /* IOSBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSBrowser.swift; sourceTree = "<group>"; };
+		AE32AF4917AD283CD16E256A /* DesktopAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopAnalytics.swift; sourceTree = "<group>"; };
+		B9C3616CB73C21881B0834AE /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
+		BF1D56EC44FF8056D074DDC8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		D29F60C912803591C373F517 /* MacAdvertiser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAdvertiser.swift; sourceTree = "<group>"; };
+		E76C123376191F23E467A071 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E8BA601B590E685579C6E70F /* AavijaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AavijaApp.swift; sourceTree = "<group>"; };
+		F19B613060D06A0BF70AE542 /* IOSHandCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSHandCamera.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ED2C63B2D2034DE252755F42 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98D1B78AAF3376E555A07D22 /* FirebaseCore in Frameworks */,
+				4864F90A96F7A8897930CAAF /* FirebaseAuth in Frameworks */,
+				BDD05C5E1D6EEBE607A59881 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		69D21111570C93F4DF006076 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				29061FDC34251A65A31C1FC3 /* Aavija.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		71D692963C93B7C8412544DB = {
+			isa = PBXGroup;
+			children = (
+				EE8577682FEFB7956FC310B0 /* Aavija */,
+				CF9CFC4FEE50031ADD8C6BDB /* Aavija */,
+				69D21111570C93F4DF006076 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CF9CFC4FEE50031ADD8C6BDB /* Aavija */ = {
+			isa = PBXGroup;
+			children = (
+				235EB9FA478C17E752115E00 /* Browser.swift */,
+				AE32AF4917AD283CD16E256A /* DesktopAnalytics.swift */,
+				1A2889198AC2FCBD436947F3 /* FileReceiver.swift */,
+				8BAC6060CEF757BAC522E628 /* GestureDetector.swift */,
+				70F80C155F1E7A272C2767C7 /* GestureMatcher.swift */,
+				D29F60C912803591C373F517 /* MacAdvertiser.swift */,
+				01B2FE6256B11C3CE6C98016 /* MacListener.swift */,
+				B9C3616CB73C21881B0834AE /* Pairing.swift */,
+				0B6FFFCAFB1A7B42DBDFBC49 /* TlsIdentity.swift */,
+				0D21040B46AB6A7B4B311842 /* TransferHistoryStore.swift */,
+			);
+			name = Aavija;
+			path = ../mac/Aavija;
+			sourceTree = "<group>";
+		};
+		EE8577682FEFB7956FC310B0 /* Aavija */ = {
+			isa = PBXGroup;
+			children = (
+				E8BA601B590E685579C6E70F /* AavijaApp.swift */,
+				64D6F6DC2D13B9B19C678FC1 /* AccountCard.swift */,
+				BF1D56EC44FF8056D074DDC8 /* GoogleService-Info.plist */,
+				E76C123376191F23E467A071 /* Info.plist */,
+				AAFE09D6FACEBF2059C9B50D /* IOSBrowser.swift */,
+				A2E9A434EC4846DB4653B2ED /* IOSConnector.swift */,
+				6DEF0092C810B4F1FD823D3F /* IOSFirebaseAccount.swift */,
+				F19B613060D06A0BF70AE542 /* IOSHandCamera.swift */,
+				0BF30821B6331E43F46BC407 /* IOSPairingStore.swift */,
+				3B868953B4FE162F13A8A338 /* IOSSettingsStore.swift */,
+				5B4028B3C9A074FFF43D8821 /* OnboardingView.swift */,
+				47FA70DD0F9DB961A7BFB9F7 /* PlatformGlue.swift */,
+				0912A03820DE9B43A3F7E5B8 /* RootView.swift */,
+			);
+			path = Aavija;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D3CB28861C51BD3A2FBAE684 /* Aavija */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1BE73CE0CFB802F0E6A15494 /* Build configuration list for PBXNativeTarget "Aavija" */;
+			buildPhases = (
+				6C1F1A1BE1D76691B8DF5611 /* Sources */,
+				790F22B8C9200CA094DB4A36 /* Resources */,
+				ED2C63B2D2034DE252755F42 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Aavija;
+			packageProductDependencies = (
+				2406DF89E511DC03E60B1AAF /* FirebaseCore */,
+				1436ACB23DB80B058170F722 /* FirebaseAuth */,
+				D0FFB8AB362DFE6378A0AE41 /* FirebaseFirestore */,
+			);
+			productName = Aavija;
+			productReference = 29061FDC34251A65A31C1FC3 /* Aavija.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		723E26DB92C313E7148D93C4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 580C05BE99959B67CD643BE1 /* Build configuration list for PBXProject "AavijaIOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 71D692963C93B7C8412544DB;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5171BE8FDBE96F172BC80C40 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 69D21111570C93F4DF006076 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D3CB28861C51BD3A2FBAE684 /* Aavija */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		790F22B8C9200CA094DB4A36 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB0C2AD5C89A51206FAABB26 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6C1F1A1BE1D76691B8DF5611 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C08EC5AF6677FA7C3869BA2 /* AavijaApp.swift in Sources */,
+				6EE2AA2873DCA34A56C31FE3 /* AccountCard.swift in Sources */,
+				24279BC3A358FEA38FA9FB0D /* Browser.swift in Sources */,
+				123F33872D27CD0162748DB8 /* DesktopAnalytics.swift in Sources */,
+				D5085CA6C12FFA1DA1383A86 /* FileReceiver.swift in Sources */,
+				0CE94A4A05A2CCF163B870C6 /* GestureDetector.swift in Sources */,
+				639D8990026FD7547831D7D3 /* GestureMatcher.swift in Sources */,
+				BF16F66CDD3F0FF9AC362C68 /* IOSBrowser.swift in Sources */,
+				E5177C5A8A8BD8A025CC6324 /* IOSConnector.swift in Sources */,
+				D52A2B9BFE21CBBB2F75CF46 /* IOSFirebaseAccount.swift in Sources */,
+				59A7F7E76A53A424F37CFD9F /* IOSHandCamera.swift in Sources */,
+				1893137B18A5C2DD23AC07B4 /* IOSPairingStore.swift in Sources */,
+				92C8722FEEDE3B6C5F7F255F /* IOSSettingsStore.swift in Sources */,
+				3ED826010E725456005828B7 /* MacAdvertiser.swift in Sources */,
+				14972BDE9989F02E6D459F49 /* MacListener.swift in Sources */,
+				B06DC0BB31021A424BC320E3 /* OnboardingView.swift in Sources */,
+				9029096781E0A0D82F11348A /* Pairing.swift in Sources */,
+				A5FBBC2970EB2D2DF6AEE7DE /* PlatformGlue.swift in Sources */,
+				4311F346369DBD2853F14AA4 /* RootView.swift in Sources */,
+				61872E5925FD71A8B2137117 /* TlsIdentity.swift in Sources */,
+				77878FC60947FDA5F541BDF5 /* TransferHistoryStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0215A834C0DAC18F8596C417 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.3.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		1E37460153968A25740E9733 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.3.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		207B1576073C32AC5D1A5F92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Aavija/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.ios;
+				PRODUCT_NAME = Aavija;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E3D6C993341E59C603EA06F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Aavija/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aartiq.aavija.ios;
+				PRODUCT_NAME = Aavija;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1BE73CE0CFB802F0E6A15494 /* Build configuration list for PBXNativeTarget "Aavija" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				207B1576073C32AC5D1A5F92 /* Debug */,
+				E3D6C993341E59C603EA06F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		580C05BE99959B67CD643BE1 /* Build configuration list for PBXProject "AavijaIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E37460153968A25740E9733 /* Debug */,
+				0215A834C0DAC18F8596C417 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5171BE8FDBE96F172BC80C40 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1436ACB23DB80B058170F722 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5171BE8FDBE96F172BC80C40 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		2406DF89E511DC03E60B1AAF /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5171BE8FDBE96F172BC80C40 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		D0FFB8AB362DFE6378A0AE41 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5171BE8FDBE96F172BC80C40 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 723E26DB92C313E7148D93C4 /* Project object */;
+}

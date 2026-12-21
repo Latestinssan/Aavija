@@ -66,6 +66,6 @@ Never claim an Android relay for Mac ↔ Windows. Mac ↔ Windows is "not yet".
 
 - India-first: Gujarati UI, made by Preet Patel (@preert), hosted on the Ponsri
   School domain
-- Privacy-first: nothing leaves your Wi-Fi; no telemetry in the app
+- Privacy-first: files never leave your Wi-Fi; Android has opt-in pseudonymous usage analytics, desktop apps send no telemetry
 - Gift/wow-factor: mid-air grab-and-release is the demo moment (trailer:
-  https://youtu.be/MzRZ1XpqWqM)
+  https://youtu.be/nfew-YIIiWk)
