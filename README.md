@@ -29,7 +29,6 @@
   <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="docs/download/microsoft-store.svg" width="250" alt="Get it from Microsoft Store"></a>
   <br>
   <a href="https://github.com/Latestinssan/homebrew-aartiq"><img src="docs/download/homebrew.svg" width="250" alt="Install with Homebrew"></a>
-  <a href="https://github.com/Latestinssan/Aavija"><img src="docs/download/source.svg" width="250" alt="View source on GitHub"></a>
 </p>
 
 <p align="center">
