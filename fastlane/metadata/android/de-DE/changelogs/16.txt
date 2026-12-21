@@ -1,0 +1,4 @@
+• Optionale Nutzungsanalyse mit neuem Schalter in den Einstellungen auf jeder Plattform.
+• Optionaler Google-Anmeldeschritt vor dem Koppeln in der Einrichtung.
+• Klarere Datenschutzerklärung: was erfasst wird und wie man es abschaltet.
+• Verbesserte Download- und Nutzungsstatistiken auf der Website.

@@ -1,0 +1,4 @@
+• Optional usage analytics with a new Settings toggle on every platform.
+• Optional Google sign-in step before pairing in the setup guide.
+• Clearer privacy policy: exactly what is collected and how to opt out.
+• Improved download and usage stats on the website.

@@ -1,0 +1,4 @@
+• Análisis de uso opcional con un nuevo interruptor en Ajustes en todas las plataformas.
+• Paso opcional de inicio de sesión con Google antes del emparejamiento.
+• Política de privacidad más clara: qué se recopila y cómo desactivarlo.
+• Mejores estadísticas de descargas y uso en el sitio web.

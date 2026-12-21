@@ -1,0 +1,4 @@
+• Analyse d'utilisation facultative avec un nouveau réglage dans Paramètres sur chaque plateforme.
+• Étape facultative de connexion Google avant l'appairage dans la configuration.
+• Politique de confidentialité plus claire : ce qui est collecté et comment le désactiver.
+• Meilleures statistiques de téléchargements et d'utilisation sur le site.
