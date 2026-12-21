@@ -52,7 +52,7 @@ Hand-gesture file sharing across Android, Windows & Mac
 ### Description (495 / 500)
 
 ```text
-Grab a file mid-air, release it on another device. Aavija brings hand-gesture sharing to Android, Windows and Mac over local Wi-Fi — no cloud, no account required. Fists grab, open palms release; transfers run over TLS 1.3 with 6-digit PIN pairing; camera frames stay on-device. Free and open source (MIT), 100% native Swift, Kotlin and C#. Works on macOS 14+, Android 8.0+ and Windows 10 2004+ (gestures beta). Google Play and Microsoft Store: coming soon. Trailer: https://youtu.be/MzRZ1XpqWqM
+Grab a file mid-air, release it on another device. Aavija brings hand-gesture sharing to Android, Windows and Mac over local Wi-Fi — no cloud, no account required. Fists grab, open palms release; transfers run over TLS 1.3 with 6-digit PIN pairing; camera frames stay on-device. Free and open source (MIT), 100% native Swift, Kotlin and C#. Works on macOS 14+, Android 8.0+ and Windows 10 2004+ (gestures beta). Google Play and Microsoft Store: coming soon. Trailer: https://youtu.be/nfew-YIIiWk
 ```
 
 ### First maker comment (HTML: `<p>`, `<ul>`, `<li>`, `<strong>`, `<em>`, `<a>`, `<br>`)
@@ -65,7 +65,7 @@ Grab a file mid-air, release it on another device. Aavija brings hand-gesture sh
 <li><strong>Private by design:</strong> TLS 1.3 with certificate pinning, 6-digit PIN pairing, camera frames processed on-device and never recorded</li>
 <li><strong>Open source (MIT):</strong> 100% native — Swift/SwiftUI, Kotlin/Compose, C# WPF. No Flutter, no Electron</li>
 </ul>
-<p>Grab it at <a href="https://aavija.ponsrischool.in">aavija.ponsrischool.in</a> · <a href="https://github.com/preert/Aavija">source on GitHub</a> · <a href="https://youtu.be/MzRZ1XpqWqM">watch the trailer</a>. I'd love your feedback — especially on the gesture flow!</p>
+<p>Grab it at <a href="https://aavija.ponsrischool.in">aavija.ponsrischool.in</a> · <a href="https://github.com/preert/Aavija">source on GitHub</a> · <a href="https://youtu.be/nfew-YIIiWk">watch the trailer</a>. I'd love your feedback — especially on the gesture flow!</p>
 ```
 
 ### Other fields
@@ -76,7 +76,7 @@ Grab a file mid-air, release it on another device. Aavija brings hand-gesture sh
 | Pricing | `free` |
 | Open source | `true` (source: `github.com/preert/Aavija`) |
 | Solo maker | `true` |
-| Video URL | `https://youtu.be/MzRZ1XpqWqM` (official trailer) |
+| Video URL | `https://youtu.be/nfew-YIIiWk` (official trailer) |
 | Additional links | `https://github.com/preert/Aavija` |
 | Support email | `latestinssan@icloud.com` |
 | Twitter handle | none — do not invent one (Instagram `@_preert_` is the real channel) |
@@ -142,7 +142,7 @@ gallery images are recommended.
 - [ ] Landing page live at `https://aavija.ponsrischool.in` (✅ deployed)
 - [ ] `/privacy` and `/account-deletion` pages live (PH asks for these)
 - [ ] `LICENSE` (MIT) in the repo so "open source (MIT)" is verifiable (✅ added)
-- [ ] Trailer public/unlisted on YouTube: `https://youtu.be/MzRZ1XpqWqM`
+- [ ] Trailer public/unlisted on YouTube: `https://youtu.be/nfew-YIIiWk`
 - [ ] Gallery images staged and attached (section 3) (✅ 6/6 attached)
 - [ ] Draft created and reviewed field-by-field (section 1) (✅ launch 1357750)
 - [ ] Launch day picked and confirmed with `get_launch_context` — **still open**

@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/MzRZ1XpqWqM">Trailer</a>
+  <a href="https://youtu.be/nfew-YIIiWk">Trailer</a>
   &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in">Website</a>
   &nbsp;|&nbsp; <a href="https://aavija.ponsrischool.in/docs">Documentation</a>
   &nbsp;|&nbsp; <a href="CHANGELOG.md">Changelog</a>

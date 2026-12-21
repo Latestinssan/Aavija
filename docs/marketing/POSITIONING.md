@@ -68,4 +68,4 @@ Never claim an Android relay for Mac ↔ Windows. Mac ↔ Windows is "not yet".
   School domain
 - Privacy-first: nothing leaves your Wi-Fi; no telemetry in the app
 - Gift/wow-factor: mid-air grab-and-release is the demo moment (trailer:
-  https://youtu.be/MzRZ1XpqWqM)
+  https://youtu.be/nfew-YIIiWk)

@@ -27,7 +27,7 @@ domain.
 | Source / releases | https://github.com/preert/Aavija |
 | Privacy policy | https://aavija.ponsrischool.in/privacy |
 | Docs | https://aavija.ponsrischool.in/docs |
-| Trailer | https://youtu.be/MzRZ1XpqWqM |
+| Trailer | https://youtu.be/nfew-YIIiWk |
 | Creator | Preet Patel — GitHub [@preert](https://github.com/preert), Instagram [@_preert_](https://www.instagram.com/_preert_/) |
 | Contact | latestinssan@icloud.com |
 
