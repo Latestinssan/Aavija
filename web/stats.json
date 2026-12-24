@@ -11,7 +11,7 @@
     "other": 75,
     "source": "GitHub release asset download counts by file type (includes the macOS install script's DMG download)"
   },
-  "generatedAt": "2026-12-24T01:30:06Z",
+  "generatedAt": "2026-12-24T12:55:12Z",
   "source": "GitHub releases + Firebase Analytics first_open",
   "dateRange": {
     "start": "2020-01-01",
