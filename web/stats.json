@@ -1,17 +1,17 @@
 {
-  "downloads": 2367,
-  "githubDownloads": 341,
-  "playInstalls": 26,
+  "downloads": 2374,
+  "githubDownloads": 346,
+  "playInstalls": 28,
   "baseline": 2000,
   "baselineApproximate": true,
   "platformDownloads": {
-    "macos": 133,
-    "windows": 59,
-    "android": 74,
+    "macos": 135,
+    "windows": 60,
+    "android": 76,
     "other": 75,
     "source": "GitHub release asset download counts by file type (includes the macOS install script's DMG download)"
   },
-  "generatedAt": "2026-12-24T12:55:12Z",
+  "generatedAt": "2026-12-25T12:46:44Z",
   "source": "GitHub releases + Firebase Analytics first_open",
   "dateRange": {
     "start": "2020-01-01",
@@ -20,13 +20,13 @@
   "property": "properties/563192952",
   "usage": {
     "appOpensByPlatform": {
-      "Android": 51
+      "Android": 57
     },
     "filesSharedByPlatform": {
       "Android": 1
     },
     "screenTimeSecondsByPlatform": {
-      "Android": 6340
+      "Android": 7056
     },
     "transfers": {
       "started": 21,
