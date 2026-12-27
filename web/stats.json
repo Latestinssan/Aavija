@@ -11,7 +11,7 @@
     "other": 75,
     "source": "GitHub release asset download counts by file type (includes the macOS install script's DMG download)"
   },
-  "generatedAt": "2026-12-26T12:03:35Z",
+  "generatedAt": "2026-12-27T12:17:46Z",
   "source": "GitHub releases + Firebase Analytics first_open",
   "dateRange": {
     "start": "2020-01-01",
@@ -20,18 +20,18 @@
   "property": "properties/563192952",
   "usage": {
     "appOpensByPlatform": {
-      "Android": 59
+      "Android": 60
     },
     "filesSharedByPlatform": {
       "Android": 1
     },
     "screenTimeSecondsByPlatform": {
-      "Android": 7149
+      "Android": 7229
     },
     "transfers": {
-      "started": 21,
+      "started": 23,
       "success": 1,
-      "failed": 15,
+      "failed": 17,
       "cancelled": 1
     },
     "note": "Pseudonymous aggregates from GA4. Not unique people; first opens may include reinstalls."
