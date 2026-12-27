@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.aartiq.aavija"><img src="docs/download/android.svg" width="250" alt="Get it for Android"></a>
-  <a href="https://apps.microsoft.com/detail/9PHCR9F31J06"><img src="docs/download/windows.svg" width="250" alt="Download for Windows"></a>
   <a href="https://github.com/Latestinssan/Aavija/releases/latest/download/Aavija-macOS.dmg"><img src="docs/download/macos.svg" width="250" alt="Download for macOS"></a>
   <br>
   <a href="https://aavija.ponsrischool.in/ios/altstore-source.json" style="display: inline-block;">
