@@ -1,17 +1,17 @@
 {
-  "downloads": 2381,
-  "githubDownloads": 353,
+  "downloads": 2426,
+  "githubDownloads": 398,
   "playInstalls": 28,
   "baseline": 2000,
   "baselineApproximate": true,
   "platformDownloads": {
-    "macos": 137,
-    "windows": 64,
-    "android": 76,
-    "other": 76,
+    "macos": 158,
+    "windows": 65,
+    "android": 77,
+    "other": 98,
     "source": "GitHub release asset download counts by file type (includes the macOS install script's DMG download)"
   },
-  "generatedAt": "2026-12-29T14:09:29Z",
+  "generatedAt": "2026-12-30T13:19:37Z",
   "source": "GitHub releases + Firebase Analytics first_open",
   "dateRange": {
     "start": "2020-01-01",
